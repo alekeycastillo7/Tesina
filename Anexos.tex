@@ -1,0 +1,174 @@
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}
+\clearpage
+
+% --- ANEXO 1 ---
+\section*{Anexo 1: Matriz Consolidada de Requerimientos Funcionales y No Funcionales}
+\addcontentsline{toc}{section}{Anexo 1: Matriz Consolidada de Requerimientos Funcionales y No Funcionales}
+
+En las Tablas A1 y A2 se especifica el catálogo técnico completo de requerimientos funcionales (RF) y no funcionales (RNF) desarrollados para el sistema multiplataforma \textit{Servicio Técnico J\&P}, alineados con el control de acceso basado en roles (RBAC) y la arquitectura cliente-servidor.
+
+\begin{table}[H]
+\centering
+\caption{Especificación Detallada de Requerimientos Funcionales (RF)}
+\label{tab:anexo-rf}
+\resizebox{\textwidth}{!}{%
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c p{4.2cm} p{8.0cm} c@{}}
+\toprule
+\textbf{Código} & \textbf{Nombre} & \textbf{Descripción funcional} & \textbf{Prioridad} \\
+\midrule
+RF-001 & Registro de usuarios & Registro de datos personales y roles (Cliente, Técnico, Sucursal). & Alta \\
+RF-002 & Autenticación y RBAC & Emisión de tokens JWT y restricción de endpoints por rol. & Alta \\
+RF-003 & Verificación OTP & Verificación de cuenta mediante código OTP enviado a correo. & Alta \\
+RF-004 & Gestión de perfiles & Carga de DNI, certificados, datos de tienda y cambio de clave. & Alta \\
+RF-005 & Publicación de solicitudes & Registro de averías con fotos, descripción, prioridad y ubicación GPS. & Alta \\
+RF-006 & Búsqueda de técnicos & Muestra proveedores en tiempo real por proximidad (15 km) y franjas. & Alta \\
+RF-007 & Propuestas y negociación & Intercambio de ofertas y contrapropuestas ($\pm 25\%$) entre partes. & Alta \\
+RF-008 & Cotización referencial & Algoritmo paramétrico con regla anti-1 sol (distancia y urgencia). & Alta \\
+RF-009 & Agenda y disponibilidad & Configuración de horarios libres y agendamiento restringido. & Media \\
+RF-010 & Trazabilidad de estados & Secuencia auditable: Pendiente $\rightarrow$ Asignado $\rightarrow$ En camino $\rightarrow$ Completado. & Alta \\
+RF-011 & Chat controlado & Candado síncrono inactivo hasta la aprobación formal del servicio. & Alta \\
+RF-012 & Notificaciones push/web & Alertas en tiempo real mediante Socket.IO y FCM ante eventos. & Media \\
+RF-013 & Catálogo e inventario & Gestión de repuestos, stock y garantías por sucursal física. & Media \\
+RF-014 & Carrito y pedidos & Carrito independiente por tienda e historial de pedidos. & Media \\
+RF-015 & Pasarela de pagos (Culqi) & Procesamiento seguro de tarjetas/QR solo para venta de productos. & Alta \\
+RF-016 & Calificación e incidencias & Valoración de 1 a 5 estrellas y reporte por conducta indebida. & Media \\
+RF-017 & Panel de administración & Auditoría web, validación de DNI/certificados y métricas globales. & Alta \\
+\bottomrule
+\end{tabular}%
+}
+\begin{flushleft}
+\textit{Nota.} Catálogo de requerimientos funcionales desarrollados para la plataforma Servicio Técnico J\&P. Elaboración propia.
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Especificación Detallada de Requerimientos No Funcionales (RNF)}
+\label{tab:anexo-rnf}
+\resizebox{\textwidth}{!}{%
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c p{4.2cm} p{8.0cm} c@{}}
+\toprule
+\textbf{Código} & \textbf{Nombre} & \textbf{Criterio técnico de calidad} & \textbf{Categoría} \\
+\midrule
+RNF-001 & Arquitectura multiplataforma & Operación homogénea en Android/iOS (Flutter) y Web (React). & Portabilidad \\
+RNF-002 & Latencia en consultas HTTP & Tiempo de respuesta medio del backend Node.js menor a 300 ms. & Rendimiento \\
+RNF-003 & Latencia en tiempo real & Retardo percibido en eventos Socket.IO menor a 1 segundo. & Rendimiento \\
+RNF-004 & Seguridad de credenciales & Hash Bcryptjs en claves y firmas criptográficas en tokens JWT. & Seguridad \\
+RNF-005 & Control de aprobación & Denegación de operaciones a perfiles no auditados por el Admin. & Seguridad \\
+RNF-006 & Sanitización de entradas & Validación de payloads HTTP en el backend mediante esquemas Zod. & Seguridad \\
+RNF-007 & Consistencia concurrente & Transacciones InnoDB (\texttt{FOR UPDATE}) para evitar carreras de stock. & Usabilidad \\
+RNF-008 & Integridad de pagos & Validación de firma Webhook de Culqi antes de confirmar el pedido. & Seguridad \\
+RNF-009 & Resiliencia ante fallos & Timeouts limpios ante caídas de proveedores de mapas o pasarela. & Fiabilidad \\
+RNF-010 & Operación concurrente & Estabilidad ante peticiones simultáneas en entorno de producción. & Escalabilidad \\
+RNF-011 & Copias de seguridad & Respaldos periódicos automáticos de la base de datos MySQL 8.x. & Mantenibilidad \\
+RNF-012 & Documentación técnica & Entrega de manuales de usuario, especificación OpenAPI y despliegue. & Soporte \\
+\bottomrule
+\end{tabular}%
+}
+\begin{flushleft}
+\textit{Nota.} Requerimientos no funcionales de arquitectura y calidad del software. Elaboración propia.
+\end{flushleft}
+\end{table}
+
+\clearpage
+
+% --- ANEXO 2 ---
+\section*{Anexo 2: Matriz de Trazabilidad entre Requerimientos y Épicas en Jira Software}
+\addcontentsline{toc}{section}{Anexo 2: Matriz de Trazabilidad entre Requerimientos y Épicas en Jira Software}
+
+La Tabla A3 detalla la correspondencia técnica entre los módulos del sistema, las épicas registradas en Jira Software (\texttt{JYP-1} a \texttt{JYP-6}) y la distribución de las 57 actividades planificadas a lo largo de los 9 Sprints de desarrollo.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de Trazabilidad de Épicas y Cobertura de Requerimientos en Jira}
+\label{tab:anexo-trazabilidad-jira}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c p{5.5cm} p{4.5cm} c c@{}}
+\toprule
+\textbf{Épica} & \textbf{Nombre de la Épica en Jira} & \textbf{Requerimientos Cubiertos} & \textbf{Sprints} & \textbf{Actividades} \\
+\midrule
+JYP-1 & Acceso, roles y seguridad & RF-001, RF-002, RF-003, RF-004 & S1 -- S2 & 13 \\
+JYP-2 & Solicitudes y negociación & RF-005, RF-006, RF-007 & S3, S8 & 8 \\
+JYP-3 & Cotización, agenda y trazabilidad & RF-008, RF-009, RF-010 & S4 & 6 \\
+JYP-4 & Chat y tiempo real & RF-011, RF-012 & S5 & 6 \\
+JYP-5 & Sucursales, catálogo y productos & RF-013, RF-014, RF-015 & S6 -- S7 & 9 \\
+JYP-6 & Administración, calificación y QA & RF-016, RF-017, RNF-001..RNF-012 & S8 -- S9 & 15 \\
+\midrule
+\textbf{Total} & & & \textbf{S1 -- S9} & \textbf{57} \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Nota.} Consolidado de la estructuración ágil del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
+\end{flushleft}
+\end{table}
+
+\clearpage
+
+% --- ANEXO 3 ---
+\section*{Anexo 3: Aprobación Formal y Firmas del Proyecto}
+\addcontentsline{toc}{section}{Anexo 3: Aprobación Formal y Firmas del Proyecto}
+
+Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y mejora denominado \textbf{“Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P”}. El equipo cuenta con la autoridad técnica para aplicar los recursos asignados en el presupuesto general de \textbf{S/ 55,249.50}.
+
+\vspace{3cm}
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{20pt}
+\begin{tabular}{cc}
+\textbf{\large J\&P PERIFÉRICOS S.A.C.} & \textbf{\large J\&P PERIFÉRICOS S.A.C.} \\[0.4cm]
+\begin{minipage}{6.5cm}
+    \centering
+    \includegraphics[width=4.8cm, height=1.8cm, keepaspectratio]{images/FirmaAnexosJYP.png} \\[-0.5cm]
+    \dotfill
+\end{minipage} & 
+\begin{minipage}{6.5cm}
+    \centering
+    \includegraphics[width=4.8cm, height=1.8cm, keepaspectratio]{images/FirmaAnexosJYP.png} \\[-0.5cm]
+    \dotfill
+\end{minipage} \\[0.3cm]
+\textbf{Firma} & \textbf{Firma} \\
+\textit{Patrocinador del Proyecto} & \textit{Jefe de Proyecto} \\
+Julio Flores Vicuña & Mg. Jose Armando Tiznado Ubillus \\
+Gerente General & Asesor de Proyecto \\
+\end{tabular}
+\end{table}
+
+\clearpage
+
+% --- ANEXO 4 ---
+\section*{Anexo 4: Documentación Institucional Escaneada (Anexos SENATI 19, 20 y 21)}
+\addcontentsline{toc}{section}{Anexo 4: Documentación Institucional Escaneada (Anexos SENATI 19, 20 y 21)}
+
+A continuación se adjuntan los documentos institucionales oficiales debidamente escaneados, foliados y visados, correspondientes a los formatos normativos exigidos por la Dirección Zonal Lima--Callao de SENATI para la sustentación del Proyecto de Innovación y Mejora en la empresa patrocinadora \textbf{Servicio Técnico J\&P (J\&P Periféricos S.A.C.)}:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Anexo 19 -- Carta de Presentación del Proyecto a la Empresa:} Expedida por SENATI y recepcionada con sello corporativo, firma de gerencia y fecha de conformidad por parte de la empresa patrocinadora.
+    
+    \item \textbf{Anexo 20 -- Fichas de Calificación del Proyecto de Innovación y Mejora:} Evaluaciones individuales y actas de notas asignadas a cada uno de los integrantes del equipo de desarrollo, suscritas por el asesor del proyecto y la jefatura académica de SENATI:
+    \begin{itemize}
+        \item Ficha de calificación del estudiante: \textbf{Josué David Ataulluco Alcántara}
+        \item Ficha de calificación del estudiante: \textbf{Alexander Gabriel Peralta Castillo}
+        \item Ficha de calificación del estudiante: \textbf{Alexsander Cipriano Gómez}
+    \end{itemize}
+    
+    \item \textbf{Anexo 21 -- Formatos de Seguimiento del Desarrollo del Proyecto:} Registro cronológico de control de avance, revisión de entregables por Sprint y conformidad técnica firmada por el representante legal de \textbf{J\&P Periféricos S.A.C.} (Gerente General: \textit{Julio Flores Vicuña}) y el Asesor de Proyecto de \textbf{SENATI} (\textit{Mg. José Armando Tiznado Ubillús}):
+    \begin{itemize}
+        \item Formato de seguimiento técnico individual: \textbf{Josué David Ataulluco Alcántara}.
+        \item Formato de seguimiento técnico individual: \textbf{Alexander Gabriel Peralta Castillo}.
+        \item Formato de seguimiento técnico individual: \textbf{Alexsander Cipriano Gómez}.
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\vfill
+
+% Inserción completa y sin errores del archivo PDF escaneado
+\includepdf[pages=-, pagecommand={\thispagestyle{plain}}]{Anexos19_20_21.pdf}

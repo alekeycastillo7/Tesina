@@ -1,0 +1,841 @@
+\chapter{Propuesta Técnica del Proyecto de Innovación / Mejora}
+\clearpage
+
+\section{Plan de acción de la mejora propuesta}
+
+El plan de acción organiza el diseño, desarrollo, integración y validación de un sistema multiplataforma de intermediación digital para la atención y asignación de solicitudes de soporte técnico a domicilio, orientado a Servicio Técnico J\&P. La propuesta atiende las causas identificadas en el capítulo anterior mediante un flujo bidireccional de contratación, cotización referencial, control de agenda, validación de identidad del técnico, trazabilidad de estados del servicio y un módulo comercial de sucursales con catálogo y pago digital exclusivo para productos.
+
+El trabajo se concentra en un producto mínimo viable (MVP) orientado a los perfiles de cliente, técnico independiente, sucursal/tienda y administrador. Se parte de la propuesta técnica previa de intermediación GIS móvil \cite{dimitrijevich2025}, cuyas limitaciones de diseño se corrigen y amplían en la presente mejora. Las actividades programadas comprenden el levantamiento y priorización de requerimientos, el modelado de base de datos, el desarrollo del backend y de los clientes móvil y web, la integración de geolocalización y comunicación en tiempo real, las pruebas funcionales y la preparación de la entrega documental.
+
+Para la ejecución del plan se adopta el marco de trabajo \textbf{Scrum}, por su enfoque iterativo e incremental, la priorización continua del backlog y la entrega de incrementos verificables al final de cada sprint. De manera complementaria, se utiliza un tablero \textbf{Kanban} para visualizar el flujo de trabajo (por hacer, en progreso, en prueba y terminado) y controlar el límite de trabajo en curso. Esta combinación permite mantener visibilidad del avance, reducir bloqueos y alinear cada incremento con las causas prioritarias del diagnóstico.
+
+En términos operativos, el plan de acción contempla las siguientes líneas de trabajo:
+\begin{itemize}
+    \item formalización del alcance, roles y criterios de aceptación del MVP;
+    \item elaboración del product backlog y de los sprint backlog a partir de las causas prioritarias;
+    \item implementación de la arquitectura cliente--servidor (Flutter, React, Node.js, MySQL);
+    \item desarrollo de los módulos de solicitud, propuesta, agenda, chat controlado, trazabilidad y catálogo de sucursales;
+    \item integración de autenticación segura, geolocalización de técnicos cercanos y eventos en tiempo real;
+    \item pruebas de funcionalidad, corrección de observaciones y consolidación de la documentación técnica.
+\end{itemize}
+
+La existencia de componentes previos de la propuesta 2025 se distingue de la validación del recorrido completo del usuario en la presente mejora: el plan no asume un sistema ya desplegado en la empresa, sino la construcción y verificación de una solución integral orientada a resolver el proceso manual vigente y las limitaciones de diseño identificadas.
+
+\subsection{Metodología de desarrollo}
+
+Se escogió la metodología \textbf{Scrum} porque permite construir el sistema por partes y ajustar las prioridades entre un sprint y otro. Al cierre de cada sprint, el Product Owner y los interesados revisan lo construido, y el orden del Product Backlog se actualiza según sus observaciones antes de iniciar el siguiente ciclo. De forma complementaria, el tablero Kanban de Jira permite visualizar el flujo de trabajo en las columnas \textit{Por hacer}, \textit{En curso} y \textit{Listo}.
+
+\subsubsection{Roles del equipo Scrum}
+
+El \textbf{Product Owner} decide el orden del Product Backlog y acepta o rechaza el incremento de cada sprint. Este rol lo ocupa la gerencia de Servicio Técnico J\&P. El \textbf{Scrum Master} conduce las ceremonias, mantiene el tablero y gestiona impedimentos. Los \textbf{desarrolladores} construyen las historias de usuario en backend, web y móvil. La Tabla~\ref{tab:roles-scrum} muestra la asignación de roles.
+
+\begin{table}[H]
+\centering
+\caption{Roles del equipo Scrum}
+\label{tab:roles-scrum}
+\footnotesize
+\begin{tabular}{p{3.3cm}p{4.4cm}p{6.5cm}}
+\toprule
+\textbf{Rol} & \textbf{Integrante} & \textbf{Responsabilidad en el proyecto} \\
+\midrule
+Product Owner & Julio Flores Vicuña (Gerente General de J\&P Periféricos S.A.C.) & Ordena las historias de usuario del Product Backlog, define los criterios de aceptación y aprueba el incremento de cada sprint. \\
+Scrum Master & Daniel Roman & Conduce las reuniones del equipo, mantiene actualizado el tablero en Jira y gestiona los bloqueos del sprint. \\
+Stakeholder & Angeri Tapia & Valida los avances del proyecto y verifica que la solución responda a las necesidades operativas del servicio técnico. \\
+Desarrollador & Josue David Ataulluco Alcantara & Desarrolla las historias y tareas asignadas en backend, integración de API y módulos del sistema. \\
+Desarrollador & Alexsander Cipriano Gomez & Desarrolla las historias y tareas asignadas en la aplicación móvil y su integración con el backend. \\
+Desarrollador & Alexander Gabriel Peralta Castillo & Desarrolla las historias y tareas asignadas en el panel web y componentes de interfaz. \\
+Desarrollador junior & Naydelin Noemi Hilario Tacuchi & Apoya en la construcción de vistas y componentes del frontend. \\
+Desarrollador junior & Jose Orlando Castillo Maita & Apoya en la construcción de vistas y componentes del frontend. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Roles asignados en la planificación Scrum del proyecto. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Eventos de Scrum}
+
+A lo largo del ciclo de desarrollo se ejecutaron los siguientes eventos:
+
+\begin{itemize}
+    \item \textbf{Sprint Planning:} al inicio de cada sprint se seleccionaron las historias prioritarias del Product Backlog y se comprometió el Sprint Backlog.
+    \item \textbf{Daily Scrum:} sincronizaciones breves para reportar avance, trabajo en curso e impedimentos, actualizando el tablero en Jira.
+    \item \textbf{Sprint Review:} al cierre del sprint se presentó el incremento al Product Owner para validar criterios de aceptación.
+    \item \textbf{Sprint Retrospective:} el equipo identificó mejoras de proceso para el siguiente ciclo.
+\end{itemize}
+
+\subsubsection{Artefactos y herramienta de gestión}
+
+El equipo trabaja con los tres artefactos de Scrum y los gestiona en \textbf{Jira Software}, dentro del proyecto \textit{Servicio Técnico J\&P} (clave \textbf{JYP}). El \textbf{Product Backlog} reúne las funciones del sistema ordenadas por prioridad; de él se obtiene el \textbf{Sprint Backlog}, con las actividades comprometidas en cada sprint. La versión funcional al cierre de cada sprint constituye el \textbf{incremento}.
+
+Cada actividad recibe un código (por ejemplo, \texttt{JYP-20}) utilizado en las tablas de este capítulo. La vista Backlog de Jira muestra los sprints planificados (Figura~\ref{fig:jira-backlog}). Cuando un sprint inicia, sus actividades avanzan por las columnas \textit{Por hacer}, \textit{En curso} y \textit{Listo}. Las actividades se agrupan en seis épicas, una por cada módulo principal del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraBacklogJYP.png}
+    \caption{Vista Backlog del proyecto en Jira Software}
+    \label{fig:jira-backlog}
+\end{figure}
+
+\begin{flushleft}
+\textit{Nota.} Captura del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Evidencia visual de los Sprints en Jira}
+
+A continuación se presentan las capturas detalladas de la planificación y distribución de tareas asignadas en cada uno de los sprints del proyecto dentro de Jira Software:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint1JYP.png}
+    \caption{Vista de actividades y tareas planificadas en el Sprint 1}
+    \label{fig:jira-sprint-1}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas de la epopeya de seguridad y arquitectura base en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint2JYP.png}
+    \caption{Vista de actividades y tareas planificadas en el Sprint 2}
+    \label{fig:jira-sprint-2}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de solicitudes y negociación técnica en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint3JYP.png}
+    \caption{Vista de actividades y tareas planificadas en el Sprint 3}
+    \label{fig:jira-sprint-3}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de cotización, agenda y trazabilidad en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint4JYP.png}
+    \caption{Vista de actividades y tareas planificadas en el Sprint 4}
+    \label{fig:jira-sprint-4}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de chat en tiempo real y notificaciones en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint5JYP.png}
+    \caption{Vista de actividades y tareas planificadas en el Sprint 5}
+    \label{fig:jira-sprint-5}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas de sucursales, catálogo y módulo de administración/QA en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Planificación de sprints}
+
+El desarrollo del sistema se organizó en nueve sprints programados entre el 2 de agosto y el 15 de diciembre de 2026. El orden sintáctico y cronológico sigue de forma estricta el recorrido real de la información en el proceso de soporte técnico a domicilio y comercio electrónico de sucursales: inicia con la arquitectura base, autenticación y gestión de usuarios; avanza hacia la publicación de solicitudes, negociación de propuestas y cierre de tratos; continúa con la cotización referencial, agendamiento y trazabilidad operativa; integra la comunicación síncrona y notificaciones; incorpora la gestión multi-sucursal y catálogo de productos; habilita la pasarela de pagos para el checkout; y concluye con el módulo administrativo, aseguramiento de calidad (QA) y el despliegue final del Producto Mínimo Viable (MVP).
+
+Esta secuenciación atiende de manera directa y prioritaria las causas raíz identificadas en el diagrama de Pareto (Capítulo 3): la falta de cotización automática (\textbf{CA1}), la asignación rígida de técnicos sin opción a negociación (\textbf{CA2}), la deficiente trazabilidad del estado del servicio (\textbf{CA3}) y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos. 
+
+La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objetivos específicos y el volumen de actividades comprometidas por cada ciclo de trabajo.
+
+\begin{table}[H]
+\centering
+\caption{Planificación y Distribución de Sprints del Proyecto}
+\label{tab:plan-sprints}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lp{2.6cm}p{6.0cm}c}
+\toprule
+\textbf{Sprint} & \textbf{Duración} & \textbf{Objetivo del sprint} & \textbf{Act.} \\
+\midrule
+Sprint 1: Fundación y acceso & 02/08 -- 15/08/2026 & Configurar el monorepo y habilitar el registro e inicio de sesión del cliente mediante JWT. & 6 \\
+Sprint 2: Perfiles y roles & 16/08 -- 29/08/2026 & Completar el registro de técnicos y sucursales, verificación OTP, recuperación de clave y gestión de perfil. & 7 \\
+Sprint 3: Solicitudes y propuestas & 30/08 -- 12/09/2026 & Implementar la publicación de solicitudes, envío e intercambio de propuestas y la aceptación del servicio. & 7 \\
+Sprint 4: Agenda, cotización y trazabilidad & 13/09 -- 26/09/2026 & Desarrollar el cotizador referencial, la agenda técnica, la trazabilidad de estados y la geolocalización. & 6 \\
+Sprint 5: Chat y tiempo real & 27/09 -- 10/10/2026 & Integrar Socket.IO para chat síncrono móvil/web y notificaciones push, restringido hasta la confirmación del trato. & 6 \\
+Sprint 6: Sucursales y catálogo & 11/10 -- 24/10/2026 & Habilitar el panel de gestión para sucursales, catálogo de repuestos/equipos, inventario y marketplace. & 5 \\
+Sprint 7: Pedidos y pagos & 25/10 -- 07/11/2026 & Implementar el carrito de compras, integración de pasarela Culqi para productos y seguimiento de pedidos. & 4 \\
+Sprint 8: Cierre, calificación y QA & 08/11 -- 21/11/2026 & Configurar reglas de cierre de servicio, sistema de valoraciones, panel administrativo y corrección de observaciones. & 7 \\
+Sprint 9: QA, despliegue y entrega & 22/11 -- 15/12/2026 & Ejecutar pruebas integrales de estrés/seguridad, depuración final, despliegue en servidor y entrega del MVP. & 9 \\
+\midrule
+\textbf{Total} & \textbf{02/08 -- 15/12/2026} & & \textbf{57} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{flushleft}
+\textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 se extiende a tres semanas (24 días) para abarcar las pruebas de aceptación, empaquetado y despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Product Backlog}
+
+El Product Backlog se estructuró a lo largo de nueve sprints de desarrollo, acumulando un total de 57 actividades compuestas por 41 historias de usuario, 13 tareas técnicas, 3 correcciones de errores (bugs) y 2 actividades de documentación formal. Estas actividades se organizan de forma modular en seis épicas (identificadas en Jira Software bajo los códigos del proyecto \texttt{JYP-1} al \texttt{JYP-6}).
+
+La épica de \textit{Acceso, roles y seguridad} (\texttt{JYP-1}) concentra 13 actividades debido a que los dos primeros sprints priorizan el establecimiento formal de la identidad y permisos de los actores del sistema antes de procesar operaciones de negocio. Por su parte, la épica de \textit{Administración, calificación y QA} (\texttt{JYP-6}) se extendió a 15 actividades para abarcar el cierre integral del proyecto, incorporando el plan de pruebas, la corrección de observaciones, la preparación del entorno de servidor, el despliegue del sistema y la entrega formal del MVP en el Sprint 9. La Tabla~\ref{tab:epicas} presenta la distribución de épicas y su volumen de actividades asociadas.
+
+\begin{table}[H]
+\centering
+\caption{Épicas y Distribución de Actividades del Product Backlog}
+\label{tab:epicas}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.6cm}p{4.2cm}p{6.4cm}c}
+\toprule
+\textbf{Código} & \textbf{Épica} & \textbf{Propósito principal} & \textbf{Act.} \\
+\midrule
+JYP-1 & Acceso, roles y seguridad & Registro e inicio de sesión, verificación OTP, autenticación JWT y control de acceso por rol. & 13 \\
+JYP-2 & Solicitudes y negociación & Publicación de solicitudes, envío de propuestas, contrapropuestas, aceptación y cierre de tratos. & 8 \\
+JYP-3 & Cotización, agenda y trazabilidad & Cotizador referencial, agenda técnica, trazabilidad de estados y servicios de geolocalización. & 6 \\
+JYP-4 & Chat y tiempo real & Comunicación síncrona mediante Socket.IO en web y móvil, restringida a tratos aceptados, y notificaciones. & 6 \\
+JYP-5 & Sucursales, catálogo y productos & Gestión de tiendas, catálogo de repuestos/equipos, inventario, checkout con Culqi y pedidos. & 9 \\
+JYP-6 & Administración, calificación y QA & Panel administrativo, valoraciones, corrección de observaciones, pruebas integrales, despliegue y entrega MVP. & 15 \\
+\midrule
+\textbf{Total} & & & \textbf{57} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{flushleft}
+\textit{Nota.} Recuento total de actividades programadas y ejecutadas a través de los Sprints 1 al 9 en Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\end{flushleft}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{p{1.3cm}p{7.2cm}p{2.0cm}p{1.4cm}c}
+\caption{Product Backlog Consolidado de los Sprints 1 al 9} \label{tab:product-backlog} \\
+
+\toprule
+\textbf{Código} & \textbf{Actividad} & \textbf{Tipo} & \textbf{Épica} & \textbf{Sprint} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{Continúa en la siguiente página}} \\
+\bottomrule
+\endfoot
+
+JYP-01 & Configurar monorepo y proyectos base & Tarea & JYP-1 & S1 \\
+JYP-02 & Implementar servidor backend con respuestas JSON & Tarea & JYP-1 & S1 \\
+JYP-03 & Registro e inicio de sesión de cliente & Historia & JYP-1 & S1 \\
+JYP-04 & Autenticación JWT y autorización por rol (RBAC) & Tarea & JYP-1 & S1 \\
+JYP-05 & Splash y navegación base de la app móvil & Historia & JYP-1 & S1 \\
+JYP-06 & Esqueleto web con paleta y datos mock & Historia & JYP-1 & S1 \\
+JYP-07 & Selección de tipo de cuenta al registrarse & Historia & JYP-1 & S2 \\
+JYP-08 & Registro de técnico con fotos y datos profesionales & Historia & JYP-1 & S2 \\
+JYP-09 & Registro de sucursal & Historia & JYP-1 & S2 \\
+JYP-10 & Verificación de cuenta con código OTP & Historia & JYP-1 & S2 \\
+JYP-11 & Recuperación y restablecimiento de contraseña & Historia & JYP-1 & S2 \\
+JYP-12 & Edición de perfil de usuario & Historia & JYP-1 & S2 \\
+JYP-13 & Registro completo en web (cliente, técnico y sucursal) & Historia & JYP-1 & S2 \\
+JYP-14 & Publicar solicitud de servicio & Historia & JYP-2 & S3 \\
+JYP-15 & Búsqueda de técnico disponible & Historia & JYP-2 & S3 \\
+JYP-16 & Envío de propuesta con precio estimado & Historia & JYP-2 & S3 \\
+JYP-17 & Contrapropuesta y negociación & Historia & JYP-2 & S3 \\
+JYP-18 & Aceptación de propuesta y asignación del servicio & Historia & JYP-2 & S3 \\
+JYP-19 & Auditoría técnica de propuestas & Tarea & JYP-2 & S3 \\
+JYP-20 & Resumen del servicio solicitado & Historia & JYP-2 & S3 \\
+JYP-21 & Cotizador referencial del servicio & Historia & JYP-3 & S4 \\
+JYP-22 & Agendado de cita con franjas horarias & Historia & JYP-3 & S4 \\
+JYP-23 & Estados del servicio y seguimiento & Historia & JYP-3 & S4 \\
+JYP-24 & Cancelación de cita con motivo & Historia & JYP-3 & S4 \\
+JYP-25 & Geolocalización, geocoding y lugares guardados & Historia & JYP-3 & S4 \\
+JYP-26 & Detalle de cita del cliente y del técnico & Historia & JYP-3 & S4 \\
+JYP-27 & Implementar Socket.IO en backend & Tarea & JYP-4 & S5 \\
+JYP-28 & Chat cliente--técnico en móvil & Historia & JYP-4 & S5 \\
+JYP-29 & Centro de chat unificado en web & Historia & JYP-4 & S5 \\
+JYP-30 & Puente de eventos en tiempo real móvil--web & Tarea & JYP-4 & S5 \\
+JYP-31 & Bloqueo del chat hasta aceptar la propuesta & Historia & JYP-4 & S5 \\
+JYP-32 & Notificaciones en tiempo real & Historia & JYP-4 & S5 \\
+JYP-33 & Dashboard y gestión de perfil de sucursal & Historia & JYP-5 & S6 \\
+JYP-34 & Gestión de catálogo de productos y categorías & Historia & JYP-5 & S6 \\
+JYP-35 & Control de inventario y stock & Historia & JYP-5 & S6 \\
+JYP-36 & Marketplace de tiendas y servicios disponibles & Historia & JYP-5 & S6 \\
+JYP-37 & Seed de productos realistas & Tarea & JYP-5 & S6 \\
+JYP-38 & Carrito de compras & Historia & JYP-5 & S7 \\
+JYP-39 & Checkout y pago de productos con Culqi & Historia & JYP-5 & S7 \\
+JYP-40 & Pedidos con estados e historial & Historia & JYP-5 & S7 \\
+JYP-41 & Billetera del técnico & Historia & JYP-5 & S7 \\
+JYP-42 & Reglas de cierre de flujo (oferta única y cancelación) & Historia & JYP-2 & S8 \\
+JYP-43 & Calificación del servicio & Historia & JYP-6 & S8 \\
+JYP-44 & Panel de administración & Historia & JYP-6 & S8 \\
+JYP-45 & Corrección de listado vacío de solicitudes & Error & JYP-6 & S8 \\
+JYP-46 & Corrección de excepción de fechas en agenda & Error & JYP-6 & S8 \\
+JYP-47 & Guía técnica del backend y base de datos & Documentación & JYP-6 & S8 \\
+JYP-48 & Especificación QA de backend, web y móvil & Documentación & JYP-6 & S8 \\
+JYP-66 & Plan de pruebas y casos de prueba del flujo completo & Tarea & JYP-6 & S9 \\
+JYP-67 & Pruebas funcionales del flujo completo & Historia & JYP-6 & S9 \\
+JYP-68 & Pruebas de roles, permisos y validación de identidad & Historia & JYP-6 & S9 \\
+JYP-69 & Corrección de errores bloqueantes detectados en QA & Error & JYP-6 & S9 \\
+JYP-70 & Regresión final y verificación del Definition of Done & Tarea & JYP-6 & S9 \\
+JYP-71 & Preparación del entorno de producción & Tarea & JYP-6 & S9 \\
+JYP-72 & Despliegue del backend, la web y la app móvil & Tarea & JYP-6 & S9 \\
+JYP-73 & Verificación integral del sistema en el ambiente desplegado & Historia & JYP-6 & S9 \\
+JYP-74 & Validación con el Product Owner y entrega formal del MVP & Historia & JYP-6 & S9 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\vspace{-1.0em}
+\begin{flushleft}
+\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (24 nov -- 15 dic). Elaboración propia.
+\end{flushleft}
+
+\subsection{Seguimiento y verificación de la mejora}
+
+\subsubsection{Criterios de aceptación y definición de Terminado}
+
+Los criterios de aceptación especifican las condiciones funcionales y operativas que debe cumplir cada historia de usuario para ser considerada aceptable. Como condición común de la entrega del proyecto, un elemento del backlog se considerará formalmente \textbf{Terminado} (\textit{Definition of Done - DoD}) cuando cumpla con lo siguiente:
+
+\begin{itemize}
+    \item La historia de usuario o tarea funciona adecuadamente integrada en el entorno de prueba y satisface la totalidad de sus criterios de aceptación.
+    \item Las validaciones de datos, los permisos de seguridad y el control de acceso basado en roles (RBAC) se han comprobado en la aplicación móvil, la plataforma web y el servidor backend.
+    \item El análisis de código fuente mediante herramientas de revisión estática (SonarQube) no reporta defectos bloqueantes ni vulnerabilidades críticas, manteniendo la estabilidad del código.
+    \item Las pruebas aplicables del flujo de soporte técnico (publicación, negociación, cotización y trazabilidad) y del módulo comercial tienen resultados reproducibles y no existen defectos bloqueantes para el recorrido comprometido.
+    \item Los eventos de comunicación en tiempo real (Socket.IO) y la integración de la pasarela de pagos (Culqi) para productos se han verificado mediante ejecuciones controladas en ambiente de prueba.
+    \item Se conservan las evidencias técnicas necesarias (registros de auditoría, capturas de pantalla y documentación en Jira Software) para demostrar el resultado obtenido.
+\end{itemize}
+
+La revisión del producto junto con la validación de los criterios de aceptación por parte del Product Owner permitirá confirmar la utilidad, el alcance y la conformidad de cada incremento entregado.
+
+\subsubsection{Evidencias del plan de acción}
+
+Se conservan capturas reales de las épicas, del Product Backlog general y del tablero de seguimiento en Jira Software; historias de usuario registradas con sus respectivos criterios de aceptación y responsables; resultados de pruebas del sistema; y registros de revisión. 
+
+El seguimiento del proyecto informa únicamente el trabajo seleccionado y efectivamente terminado, así como los defectos pendientes e impedimentos identificados, sin asignar porcentajes arbitrarios a las columnas del tablero. Asimismo, los resultados de rendimiento, disponibilidad, cifrado y protección de datos se reportan formalmente cuando se realiza una comprobación específica sobre el componente correspondiente.
+
+La Figura~\ref{fig:jira-epicas-evidencia} muestra la estructuración modular del proyecto agrupada en sus épicas principales dentro de Jira Software.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraEpicasJYP.png}
+    \caption{Vista de épicas del proyecto en Jira Software}
+    \label{fig:jira-epicas-evidencia}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Captura de la estructuración por épicas del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
+\end{flushleft}
+
+Por su parte, la Figura~\ref{fig:jira-board-evidencia} presenta la vista general del tablero Kanban/Scrum utilizado para el control y seguimiento continuo de las actividades durante el desarrollo del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraTableroJYP.png}
+    \caption{Vista del tablero de seguimiento de actividades en Jira Software}
+    \label{fig:jira-board-evidencia}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Captura del tablero de control de tareas del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\subsection{Análisis de requerimientos}
+
+\subsubsection{Relación entre requerimientos y causas raíz}
+
+Para fundamentar la pertinencia técnica del sistema propuesto y asegurar que el desarrollo responda de forma directa a la problemática operativa diagnosticada en Servicio Técnico J\&P, se construyó una matriz de trazabilidad entre las causas raíz identificadas en el Capítulo 3 (Diagrama de Ishikawa y Priorización de Pareto) y los Requerimientos Funcionales (\textit{RF}) del software.
+
+La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los códigos de las causas raíz prioritarias (\texttt{CA1} a \texttt{CA8}) y los requerimientos funcionales desarrollados para dar solución integral a cada deficiencia.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de Correspondencia entre Requerimientos Funcionales y Causas Raíz}
+\label{tab:req-causas}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{3.8cm}p{6.4cm}p{3.2cm}}
+\toprule
+\textbf{Rama de causa} & \textbf{Causa raíz (Capítulo 3)} & \textbf{Requerimiento(s)} \\
+\midrule
+Costos y pagos & \textbf{CA1.} Falta de cotización automática. & RF-005, RF-006 \\
+Gestión de contratación & \textbf{CA2.} Asignación rígida de técnicos / falta de negociación cliente--técnico. & RF-004, RF-005, RF-017 \\
+Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-008, RF-016 \\
+Gestión técnica y seguimiento & \textbf{CA4.} Falta de agenda y calendario de citas. & RF-007 \\
+Gestión técnica y seguimiento & \textbf{CA5.} Ausencia de validación de identidad del técnico. & RF-001, RF-002, RF-003 \\
+Gestión de contratación & \textbf{CA6.} Falta de comunicación directa mediante chat. & RF-009, RF-010 \\
+Sucursales y atención comercial & \textbf{CA7.} Ausencia de catálogo de productos y control de stock. & RF-011, RF-012, RF-013 \\
+Costos y pagos & \textbf{CA8.} Precios sin considerar distancia y prioridad. & RF-005, RF-006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{flushleft}
+\textit{Nota.} Correspondencia técnica entre las causas raíz identificadas en el diagnóstico del proceso actual (Capítulo 3) y los requerimientos funcionales del sistema para Servicio Técnico J\&P. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Requerimientos funcionales del proyecto}
+
+A continuación se presentan los requerimientos funcionales que rigen el comportamiento operativo de la solución tecnológica Servicio Técnico J\&P. La especificación técnica de cada requerimiento se fundamenta en la resolución de las causas raíz del diagnóstico operativo.
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{RF-001:}] \textbf{Registro de usuarios.} El sistema debe permitir el registro de datos personales (código, usuario, contraseña cifrada y tipo de acceso) para los roles de cliente, técnico y sucursal comercial.
+    \item[\textbf{RF-002:}] \textbf{Autenticación y RBAC.} El sistema debe autenticar credenciales de forma segura y emitir tokens JWT que restrinjan vistas y acciones según el rol asignado (Cliente, Técnico, Sucursal o Administrador).
+    \item[\textbf{RF-003:}] \textbf{Verificación OTP.} El sistema debe verificar la cuenta del usuario mediante un código de un solo uso (OTP) enviado antes de habilitar operaciones sensibles dentro de la plataforma.
+    \item[\textbf{RF-004:}] \textbf{Gestión de perfiles.} El sistema debe permitir la edición de perfiles diferenciados, incluyendo la carga de documentos de identidad, fotografías profesionales, datos de sucursal y flujo de recuperación de clave.
+    \item[\textbf{RF-005:}] \textbf{Publicación de solicitudes.} El sistema debe permitir al cliente registrar requerimientos de servicio detallando título, descripción del fallo, categoría, prioridad, ubicación geográfica y presupuesto estimado.
+    \item[\textbf{RF-006:}] \textbf{Búsqueda de técnicos y tiendas.} El sistema debe mostrar técnicos y sucursales disponibles en tiempo real según criterios de proximidad geográfica y franjas de atención libres.
+    \item[\textbf{RF-007:}] \textbf{Propuestas y negociación.} El sistema debe habilitar el intercambio de propuestas económicas y contrapropuestas entre cliente y técnico/tienda hasta la aceptación formal del servicio.
+    \item[\textbf{RF-008:}] \textbf{Cotización referencial.} El sistema debe calcular un presupuesto estimado considerando la distancia, categoría, tipo de trabajo, nivel de prioridad y precios base declarados por los especialistas.
+    \item[\textbf{RF-009:}] \textbf{Agenda y disponibilidad.} El sistema debe permitir agendar citas de atención exclusivamente en franjas horarias válidas y libres configuradas en la agenda del técnico.
+    \item[\textbf{RF-010:}] \textbf{Trazabilidad de estados.} El sistema debe registrar y visualizar en tiempo real la secuencia de estados de la atención (\textit{Publicada}, \textit{Con propuesta}, \textit{Aceptada}, \textit{En camino}, \textit{En atención} y \textit{Finalizada}).
+    \item[\textbf{RF-011:}] \textbf{Chat controlado.} El sistema debe habilitar la mensajería síncrona cliente--técnico únicamente tras la confirmación y aceptación formal de la propuesta económica.
+    \item[\textbf{RF-012:}] \textbf{Notificaciones en tiempo real.} El sistema debe despachar alertas push y notificaciones web sobre eventos clave (recepción de propuesta, aceptación de cita y cambios de estado).
+    \item[\textbf{RF-013:}] \textbf{Catálogo e inventario.} El sistema debe permitir a las sucursales administrar la publicación de repuestos y equipos, categorías, control de stock disponible y plazos de garantía.
+    \item[\textbf{RF-014:}] \textbf{Carrito y pedidos.} El sistema debe gestionar el almacenamiento temporal en carrito de compras, confirmación de pedidos por sucursal e historial de atenciones comerciales.
+    \item[\textbf{RF-015:}] \textbf{Pasarela de pagos (Culqi).}] El sistema debe procesar transacciones electrónicas mediante Culqi en entorno seguro, aplicando exclusivamente para la adquisición de productos de catálogo.
+    \item[\textbf{RF-016:}] \textbf{Calificación e incidencias.} El sistema debe permitir al cliente valorar el trabajo técnico al finalizar la atención y registrar incidencias operativas para revisión administrativa.
+    \item[\textbf{RF-017:}] \textbf{Panel de administración.} El sistema debe permitir al Administrador auditar la plataforma, validar perfiles de técnicos y sucursales, gestionar incidencias y consultar métricas de uso.
+\end{description}
+
+\subsubsection{Requerimientos no funcionales del proyecto}
+
+A continuación se detallan los requerimientos no funcionales orientados a garantizar el rendimiento, la seguridad, la consistencia y la resiliencia del sistema.
+
+\begin{description}[leftmargin=2.0cm, style=sameline]
+    \item[\textbf{RNF-001:}] \textbf{Arquitectura multiplataforma.} El sistema debe operar de forma integrada y homogénea en aplicaciones móviles (Android/iOS) y en la plataforma web de administración.
+    \item[\textbf{RNF-002:}] \textbf{Latencia en consultas HTTP.} El sistema debe responder peticiones de lectura y mutaciones livianas en el backend con una latencia media inferior a 300\,ms.
+    \item[\textbf{RNF-003:}] \textbf{Latencia en tiempo real.} El sistema debe entregar mensajes de chat y actualizaciones síncronas de estado vía Socket.IO con un retardo percibido menor a 1 segundo.
+    \item[\textbf{RNF-004:}] \textbf{Seguridad de credenciales.} El sistema debe almacenar claves mediante hash criptográfico y controlar el acceso con tokens JWT de expiración configurada.
+    \item[\textbf{RNF-005:}] \textbf{Control de aprobación de perfiles.} El sistema debe denegar operaciones transaccionales a técnicos y sucursales cuyos documentos no hayan sido validados por el Administrador.
+    \item[\textbf{RNF-006:}] \textbf{Sanitización de entradas.} El sistema debe validar, filtrar y sanitizar todos los datos recibidos en las peticiones HTTP antes de persistirlos en la base de datos.
+    \item[\textbf{RNF-007:}] \textbf{Consistencia concurrente.} El sistema debe evitar condiciones de carrera, garantizando la consistencia del stock de productos y la transición única de estados del servicio.
+    \item[\textbf{RNF-008:}] \textbf{Integridad de pagos.} El sistema debe validar la autenticidad y firma criptográfica de las notificaciones webhook enviadas por Culqi antes de autorizar un pedido.
+    \item[\textbf{RNF-009:}] \textbf{Resiliencia ante fallos externos.} El sistema debe implementar esquemas de timeout e interrupción limpia ante caídas o demoras de la API de Culqi o proveedores de mapas.
+    \item[\textbf{RNF-010:}] \textbf{Operación concurrente.} El sistema debe mantener su estabilidad al recibir peticiones simultáneas desde múltiples clientes móviles y navegadores web.
+    \item[\textbf{RNF-011:}] \textbf{Copias de seguridad.} El sistema debe programar respaldos periódicos automáticos de la base de datos relacional MySQL para prevenir pérdidas de información.
+    \item[\textbf{RNF-012:}] \textbf{Documentación y manuales.} Se deben proporcionar manuales de usuario y guías técnicas de despliegue para garantizar la correcta operación del sistema.
+\end{description}
+
+\section{Consideraciones técnicas, operativas y ambientales para la implementación de la mejora}
+
+\subsection{Stack tecnológico y arquitectura del sistema}
+
+En esta sección se detalla por completo el stack tecnológico, las medidas de seguridad, los protocolos de tiempo real y el diseño arquitectónico elegidos para el desarrollo del proyecto \textit{Servicio Técnico J\&P}. La solución tecnológica fue estructurada bajo el modelo de monorepo desacoplado en tres capas (servidor backend REST/WebSocket, cliente web SPA y aplicación móvil nativa) compartiendo una base de datos relacional centralizada en MySQL.
+
+\subsubsection{Tecnologías del Backend}
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{Node.js (LTS):}] Entorno de ejecución asíncrono basado en el motor V8 de JavaScript. Se seleccionó por su arquitectura orientada a eventos e I/O no bloqueante, óptima para manejar la concurrencia de peticiones en tiempo real, servicios de geolocalización y la emisión de eventos WebSocket sin saturar el hilo principal de ejecución.
+    \item[\textbf{Express (v5.2.1):}] Framework web minimalista utilizado para el enrutamiento y la creación de la API RESTful. Proporciona la estructura base para los controladores, middlewares de seguridad y la separación modular de dominios (\textit{auth}, \textit{services}, \textit{technicians}, \textit{chat}, \textit{store}, \textit{admin}, \textit{ratings}). Su elección responde a la necesidad de un framework ligero y flexible que no imponga una estructura rígida, permitiendo organizar el backend bajo Clean Architecture sin sobreingeniería.
+    \item[\textbf{TypeScript (v7.x):}] Lenguaje de programación con tipado estático fuertemente tipado que añade seguridad en tiempo de compilación a la lógica del backend, reduciendo errores en la manipulación de datos transaccionales y alineando los contratos de datos entre el servidor y los clientes.
+    \item[\textbf{TSX:}] Herramienta de ejecución en entorno de desarrollo (\texttt{tsx watch src/index.ts}) que habilita la recarga en caliente y compilación al vuelo de TypeScript en el servidor Node.js, acelerando el ciclo de desarrollo y pruebas durante la implementación del backend.
+    \item[\textbf{Driver MySQL2 (v3.14.3):}] Cliente de conexión nativo a MySQL que ejecuta consultas SQL directas optimizadas con sentencias preparadas (\textit{prepared statements}) bajo Clean Architecture. Esta elección evita la sobrecarga de memoria y la abstracción innecesaria de los ORM tradicionales, garantizando la protección estricta ante inyecciones SQL y un control preciso sobre las transacciones InnoDB.
+    \item[\textbf{Socket.IO (v4.8.4):}] Motor de comunicación bidireccional mediante WebSockets para la emisión de eventos síncronos en tiempo real: notificación de nuevas solicitudes en un radio de 15 km, intercambio de propuestas y contrapropuestas, trazabilidad GPS del técnico en ruta y mensajería del chat habilitado tras la aceptación del servicio.
+    \item[\textbf{Bcryptjs (v3.x) y JsonWebToken (v9.x):}] Estándares criptográficos para la seguridad de la aplicación. \texttt{Bcryptjs} genera el hash unidireccional con sal de las contraseñas, mientras que JWT emite tokens firmados para la autorización basada en roles (RBAC) sin recargar la base de datos en cada petición, reduciendo la carga de consultas de autenticación.
+    \item[\textbf{Zod (v4.x):}] Librería de declaración y validación de esquemas utilizada en los middlewares del backend para filtrar, sanitizar y estructurar los payloads de las peticiones HTTP entrantes antes de comprometer la capa de negocio, garantizando la integridad de los datos de entrada.
+    \item[\textbf{Helmet y CORS:}] Middlewares de protección perimetral. \texttt{Helmet} configura cabeceras de seguridad HTTP contra vulnerabilidades XSS, MIME-sniffing y clickjacking; \texttt{CORS} restringe las solicitudes cruzadas únicamente a los clientes web y móviles autorizados.
+    \item[\textbf{Nodemailer (v10.x) y Multer (v2.5.0):}] \texttt{Nodemailer} gestiona el envío asíncrono de correos transaccionales con códigos de verificación OTP hacia Gmail. \texttt{Multer} administra la ingesta y almacenamiento multipart de archivos de imagen (DNI, certificados profesionales, avatares y productos del catálogo).
+    \item[\textbf{Swagger (swagger-jsdoc + swagger-ui-express):}] Documentación técnica interactiva y automática de los endpoints REST del servidor bajo la especificación OpenAPI, facilitando la integración y el mantenimiento del contrato de API.
+    \item[\textbf{Dotenv:}] Gestión de variables de entorno para aislar claves de API, secretos JWT, credenciales SMTP y datos de conexión a la base de datos fuera del repositorio de código fuente.
+\end{description}
+
+\subsubsection{Tecnologías del Frontend Web}
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{React (v19.x):}] Librería declarativa basada en componentes reutilizables y virtual DOM, orientada a la creación del panel de administración centralizado y vistas reactivas para cliente, técnico y sucursal. Su arquitectura basada en componentes permite mantener la interfaz sincronizada con el estado de la aplicación de manera eficiente.
+    \item[\textbf{TypeScript (~v6.0):}] Garantiza la integridad de tipos en la interfaz web, alineando la estructura de los componentes y llamadas a la API con las respuestas del servidor, reduciendo errores de tipado en tiempo de ejecución.
+    \item[\textbf{Vite (v8.x):}] Servidor de desarrollo y empaquetador frontend de alto rendimiento para compilación rápida mediante módulos ES nativos, optimizando los tiempos de carga en desarrollo y la generación del bundle de producción.
+    \item[\textbf{Socket.IO Client (v4.8.4):}] Cliente WebSocket integrado para la recepción síncrona de notificaciones web en tiempo real (alertas administrativas, pedidos y cambios de estado), manteniendo una conexión persistente con el servidor para actualizaciones inmediatas sin polling.
+    \item[\textbf{Lucide React (v1.55.0):}] Colección de iconografía vectorial ligera para la orientación gráfica del usuario dentro del panel web, mejorando la usabilidad y la consistencia visual de la interfaz administrativa.
+\end{description}
+
+\subsubsection{Tecnologías del Frontend Móvil}
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{Flutter Framework (v3.x):}] Toolkit de código abierto de Google para la compilación de aplicaciones móviles nativas multiplataforma (Android e iOS) desde una única base de código en Dart. Se eligió por su rendimiento cercano al nativo, su motor de renderizado propio y su capacidad de acceder a APIs del dispositivo (cámara, GPS, almacenamiento) sin capas de abstracción adicionales.
+    \item[\textbf{Flutter Riverpod (v2.5.1) y Riverpod Annotation (v2.3.5):}] Gestor de estado reactivo y contenedor de inyección de dependencias con generación de código que desacopla la lógica de negocio de la interfaz gráfica, permitiendo que los providers sean testeables y que la UI reaccione automáticamente a cambios en los datos del backend o del MockDatabase.
+    \item[\textbf{GoRouter (v14.0.0):}] Sistema de enrutamiento declarativo para la gestión de rutas nombradas, paso de parámetros y protección de acceso por token JWT, permitiendo navegación anidada y control de rutas protegidas según el rol del usuario autenticado.
+    \item[\textbf{Dio (v5.4.3):}] Cliente HTTP avanzado para la realización de peticiones REST al backend, con interceptores automáticos para el token JWT y manejo de reintentos por falla de red, garantizando la resiliencia de las comunicaciones cliente-servidor.
+    \item[\textbf{Socket.IO Client Mobile (v2.0.3):}] Cliente WebSocket optimizado para dispositivos móviles que sostiene la comunicación síncrona en el chat y el seguimiento de estados del servicio, con soporte para reconexión automática ante pérdida de conectividad.
+    \item[\textbf{Pinput:}] Componente especializado de interfaz móvil para la captación e ingreso fluido de códigos de verificación OTP durante la autenticación y recuperación de clave, mejorando la experiencia de usuario en flujos de verificación por correo.
+    \item[\textbf{Google Maps SDK, Geolocator y Geocoding:}] Integración de mapas interactivos, captura de coordenadas GPS y geocodificación inversa para visualizar al técnico en ruta, marcar la ubicación del servicio y calcular distancias de cobertura para el despacho geográfico.
+    \item[\textbf{Firebase Services (Core v3.4, Auth v5.2, Firestore v5.4, Messaging v15.1, Storage v12.2):}] Servicios en la nube para autenticación auxiliar de dispositivos, almacenamiento seguro de archivos de soporte e ingesta de notificaciones push móviles (\textit{Firebase Cloud Messaging - FCM}). Firebase Storage aloja las imágenes de DNI, certificados y avatares con reglas de acceso controladas.
+    \item[\textbf{Librerías de UI/UX (google\_fonts, flutter\_animate, cached\_network\_image):}] Suite de dependencias para la renderización de tipografías, microinteracciones animadas y almacenamiento en caché de imágenes remotas para optimizar el rendimiento visual en dispositivos móviles.
+\end{description}
+
+\subsubsection{Validación y Capa de Esquemas}
+
+En la arquitectura del proyecto, \textbf{Zod} opera exclusivamente en el servidor backend para la validación y sanitización estricta de las entradas HTTP en la capa perimetral (formatos de DNI, estructura del cotizador referencial, coordenadas de geolocalización y campos de catálogo). Por su parte, los clientes móvil y web gestionan las validaciones de interfaz de usuario de forma independiente a través de controles nativos y la seguridad de tipos provista por TypeScript y Dart, evitando duplicación de lógica de validación en capas que no comparten el mismo entorno de ejecución.
+
+\subsubsection{Bases de Datos y Persistencia}
+
+Se seleccionó un motor de base de datos relacional para garantizar la persistencia de registros históricos, transaccionalidad ACID, integridad referencial y trazabilidad de operaciones.
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{MySQL (v8.x):}] Motor relacional configurado bajo el esquema \texttt{servicio\_tecnico} con codificación de caracteres \texttt{utf8mb4} y cotejo \texttt{utf8mb4\_unicode\_ci}. El motor InnoDB soporta las claves foráneas y la atomicidad de transacciones. El alcance incluye 30 tablas relacionales y 6 vistas analíticas para reportes de servicio, permitiendo consultas complejas de negocio sin comprometer la integridad de los datos.
+    \item[\textbf{Claves Primarias Indexadas (AUTO\_INCREMENT):}] Identificación secuencial de entidades que optimiza las búsquedas e inserciones en los índices B-Tree de MySQL, mejorando la velocidad de lectura en consultas de alta frecuencia como la búsqueda de solicitudes, productos y perfiles de usuarios.
+\end{description}
+
+\subsubsection{Criptografía, Pasarela de Pagos y Seguridad de Datos}
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{Pasarela de Pagos (Culqi API v2):}] Integrada exclusivamente para el pago de repuestos y productos del catálogo e-commerce de las sucursales. Valida tarjetas de crédito/débito y pagos QR mediante firmas criptográficas de webhook. \textit{Nota de diseño:} los servicios técnicos a domicilio no utilizan Culqi y se saldan por cobro directo entre las partes (efectivo, Yape/Plin), eliminando fricción financiera en la plataforma de intermediación de servicios.
+    \item[\textbf{Candado de Chat Síncrono:}] Mecanismo de privacidad que bloquea la comunicación síncrona por chat entre cliente y técnico hasta que el servicio pase al estado de \texttt{ACEPTADO}, evitando spam, acoso y negociaciones fuera de la plataforma antes de la asignación formal del servicio.
+    \item[\textbf{Protección Criptográfica:}] Las contraseñas se almacenan procesadas con sal binaria mediante \texttt{Bcryptjs}. Los datos sensibles de sesión se encapsulan en tokens JWT firmados, y las credenciales del servidor se protegen mediante variables de entorno aisladas en el archivo \texttt{.env}, evitando la exposición de secretos en el repositorio de código.
+\end{description}
+
+\subsubsection{Diagrama de Arquitectura de Software}
+
+La solución tecnológica adopta un patrón arquitectónico de \textbf{Monorepo Modular Orientado a Casos de Uso} (\textit{Use-Case Driven Modular Monolith}), estructurado bajo los principios de desacoplamiento de capas, Clean Architecture y separación de responsabilidades (Figura~\ref{fig:diagrama-arquitectura}):
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Capa de Presentación y Acceso (Clientes Móvil y Web):} 
+    \begin{itemize}
+        \item \textit{Cliente Web (React 19, TypeScript, Vite):} SPA declarativa para usuarios web y el administrador central. Administra la interfaz mediante componentes reactivos e iconografía vectorial de Lucide, comunicándose con la API mediante peticiones HTTP/REST y escuchando eventos síncronos vía Socket.IO Web Client.
+        \item \textit{Cliente Móvil (Flutter 3.x, Riverpod, GoRouter):} App nativa compilada para Android/iOS. Gestiona el estado de forma reactiva con Riverpod y Riverpod Annotation, la navegación nombrada con GoRouter, el consumo de API REST mediante Dio con interceptores JWT, la captura de credenciales con Pinput y la visualización espacial con el SDK de Google Maps.
+    \end{itemize}
+
+    \item \textbf{Capa de Aplicación y Núcleo Transaccional (Node.js Engine):} Servidor backend construido sobre Express con TypeScript v7.x y ejecución en desarrollo mediante \texttt{tsx}. El procesamiento HTTP/WebSocket atraviesa un pipeline perimetral parametrizado:
+    \begin{itemize}
+        \item \textit{Middlewares de Seguridad y RBAC:} Verifican la validez criptográfica del token JWT en la cabecera \texttt{Authorization: Bearer} y contrastan los permisos del usuario contra la matriz de roles registrada en la base de datos (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}). La adscripción de técnicos pertenecientes a tiendas físicas se gestiona mediante la vinculación con la sucursal correspondiente.
+        \item \textit{Pipes de Validación de Datos (Zod):} Validan y filtran los payloads entrantes contra los esquemas de backend antes de ejecutar la lógica de negocio.
+        \item \textit{Módulos de Dominio (Clean Architecture):} La lógica del servidor se divide en módulos desacoplados: Módulo de Autenticación/Seguridad (\texttt{auth}), Módulo de Solicitudes y Cotización Algorítmica (\texttt{services}), Módulo de Gestión Técnica (\texttt{technicians}), Módulo de Chat y Tiempo Real (\texttt{chat}), Módulo E-Commerce de Sucursales (\texttt{store}), Módulo de Administración (\texttt{admin}) y Módulo de Calificaciones (\texttt{ratings}).
+    \end{itemize}
+
+    \item \textbf{Capa de Tiempo Real y Servicios Externos:}
+    \begin{itemize}
+        \item \textit{Servidor Socket.IO (v4.8.4):} Mantiene las conexiones en tiempo real para notificar a técnicos en un radio de 15 km sobre nuevas solicitudes, enviar ofertas, actualizar estados del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PUNTO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}) y habilitar el chat síncrono tras la aceptación.
+        \item \textit{Pasarela Culqi \& Nodemailer:} Culqi procesa el checkout seguro del e-commerce; Nodemailer gestiona la emisión asíncrona de códigos OTP al correo Gmail.
+    \end{itemize}
+
+    \item \textbf{Capa de Persistencia e Infraestructura Relacional:} Soporta la estructura en el motor \textbf{MySQL 8.x}, utilizando el driver de alta velocidad \texttt{mysql2} para la ejecución de consultas preparadas directas bajo transacciones InnoDB, protegiendo la integridad referencial en las 30 tablas del esquema y 6 vistas analíticas.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/DiagramaArquitecturaJYP.png}
+    \caption{Diagrama de arquitectura general del sistema Servicio Técnico J\&P}
+    \label{fig:diagrama-arquitectura}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Estructura modular desacoplada en monorepo (Flutter, React y Node.js) con persistencia en MySQL y servicios en tiempo real con Socket.IO. Elaboración propia.
+\end{flushleft}
+
+\subsection{Consideraciones operativas y ambientales}
+
+\subsubsection{Entornos de desarrollo, pruebas y producción}
+El proyecto dispone de tres entornos diferenciados: desarrollo local (con \texttt{MockDatabase} en móvil y web para validar flujos sin depender de la API en vivo), entorno de pruebas (staging con base de datos MySQL poblada con semillas realistas de Lima, Perú) y entorno de producción (despliegue del backend en servidor VPS o cloud, frontend web en hosting estático o contenedor, y aplicaciones móviles firmadas para distribución).
+
+\subsubsection{Conectividad y requisitos de red}
+El sistema requiere conexión estable a internet para autenticación, consumo de API REST, comunicación WebSocket en tiempo real, mapas de Google y pasarela Culqi. Se estima un consumo de datos moderado (entre 50 KB y 200 KB por acción típica de API) y se recomienda conectividad 3G/4G o Wi-Fi para uso óptimo, especialmente en el panel de administrador web que maneja gran volumen de datos analíticos.
+
+\subsubsection{Escalabilidad y mantenimiento}
+La arquitectura modular por dominio permite escalar horizontalmente el backend adicionando instancias del servidor Node.js detrás de un balanceador de carga. La base de datos MySQL puede migrarse a una instancia gestionada (RDS) para incrementar la disponibilidad. El uso de Docker para el backend y la base de datos garantiza consistencia entre entornos de desarrollo y producción.
+
+\subsubsection{Seguridad operativa}
+Las claves de API de Culqi, secretos JWT y credenciales SMTP se gestionan mediante variables de entorno (\texttt{.env}) y nunca se versionan en el repositorio. Las subidas de archivos (DNI, certificados) se validan por extensión y tamaño antes de almacenarse en Firebase Storage. El candado de chat y la penalización por cancelaciones operativas se aplican en la capa de backend para prevenir abusos del sistema.
+
+\section{Recursos técnicos para la implementación de la mejora}
+
+Para el desarrollo, codificación, prototipado y posterior despliegue del sistema \textit{Servicio Técnico J\&P}, se utilizaron estaciones de trabajo portátiles asignadas a cada integrante del equipo Scrum, así como herramientas de diseño asistido, servicios de gestión en la nube y entornos de contenedorización para el empaquetado final. Las Tablas 4.2 y 4.3 detallan los recursos empleados.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribución de Equipos de Cómputo para el Desarrollo de la Aplicación}
+    \label{tab:equipos-computo}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}p{3.4cm}p{5.4cm}p{4.2cm}@{}}
+        \toprule
+        \textbf{Integrante} & \textbf{Equipo de cómputo asignado} & \textbf{Rol técnico} \\
+        \midrule
+        Julio Flores Vicuña & Equipo de oficina estándar (de escritorio) & Product Owner \\
+        Daniel Roman & HP Omen 16-C0501LA (AMD Ryzen 5-5600H, 16 GB RAM, SSD 512 GB, GTX 1650) & Scrum Master \& Backend Lead \\
+        Angeri Tapia & Equipo de oficina estándar (de escritorio) & Stakeholder \\
+        Josue David Ataulluco Alcantara & Pantalla Teros, AMD Ryzen 5 5500, 32 GB RAM, NVIDIA GeForce RTX 3050 & Desarrollador Backend \\
+        Alexsander Cipriano Gomez & Lenovo LOQ 15IAX9 (Intel Core i5-12450HX, 24 GB RAM, Windows 11 Home, UEFI) & Desarrollador Móvil \\
+        Alexander Gabriel Peralta Castillo & Lenovo LOQ 15IAX9 (Intel Core i5-12450HX, 24 GB RAM, Windows 11 Home, UEFI) & Desarrollador Web \\
+        Naydelin Noemi Hilario Tacuchi & Lenovo IdeaPad Slim 3 (Intel Core i5-13420H, 16 GB RAM, SSD 512 GB, Intel UHD) & Desarrollador Junior Frontend \\
+        Jose Orlando Castillo Maita & Lenovo IdeaPad Slim 3 (Intel Core i5-13420H, 16 GB RAM, SSD 512 GB, Intel UHD) & Desarrollador Junior Frontend \\
+        \bottomrule
+    \end{tabular}
+    \begin{flushleft}
+    \textit{Nota.} Los equipos utilizados para el desarrollo del sistema tienen la capacidad de ejecutar el entorno de desarrollo y pruebas. Elaboración propia.
+    \end{flushleft}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Recursos de Software, Herramientas y Servicios Tecnológicos Utilizados}
+    \label{tab:recursos-software}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}p{3.4cm}p{5.4cm}p{6.4cm}@{}}
+        \toprule
+        \textbf{Categoría} & \textbf{Herramienta / Tecnología} & \textbf{Uso y propósito en el proyecto} \\
+        \midrule
+        Entorno y Despliegue & Node.js (LTS), npm, Docker, Docker Compose & Gestión del monorepositorio y dependencias en desarrollo local; contenedorización aislada del backend y MySQL orientada al despliegue final en producción. \\
+        Desarrollo Backend & Node.js, Express 5.2.1, TypeScript 7.x, mysql2 3.14.3, Socket.IO 4.8.4, tsx & Construcción de API REST y servidor WebSocket con arquitectura modular por dominio (Clean Architecture), consultas SQL preparadas y comunicación en tiempo real. \\
+        Desarrollo Frontend Web & React 19.x, TypeScript ~6.0, Vite 8.x, Socket.IO Client 4.8.4, Lucide React 1.55.0 & Interfaz SPA moderna para cliente, técnico, sucursal y administrador; recepción de notificaciones en tiempo real e iconografía vectorial. \\
+        Desarrollo Frontend Móvil & Flutter 3.x, Dart, Riverpod 2.5.1, Riverpod Annotation 2.3.5, GoRouter 14.0.0, Dio 5.4.3, Socket.IO Client Mobile 2.0.3, Pinput, Google Maps SDK, Geolocator, Geocoding, Firebase (Core, Auth, Firestore, Messaging, Storage), google\_fonts, flutter\_animate, cached\_network\_image & App nativa multiplataforma (Android/iOS), gestión de estado reactivo, navegación nombrada, peticiones REST, WebSocket móvil, verificación OTP, mapas y geolocalización, autenticación y almacenamiento de archivos en la nube. \\
+        Validación y Capa de Esquemas & Zod 4.x & Validación y sanitización de payloads HTTP en el backend; contratos de datos de entrada. \\
+        Procesamiento en Tiempo Real & Socket.IO (servidor y clientes) & Eventos bidireccionales: notificación de solicitudes, propuestas, estados del servicio y mensajería de chat. \\
+        Pasarela de Pagos & Culqi API v2 & Procesamiento seguro de pagos con tarjeta y QR exclusivamente para productos del e-commerce de sucursales. \\
+        Seguridad y Criptografía & Bcryptjs, JsonWebToken, Helmet, CORS, Dotenv & Hash de contraseñas, tokens JWT para RBAC, cabeceras de seguridad HTTP, control de CORS y variables de entorno para secretos. \\
+        Correo y Almacenamiento & Nodemailer, Multer, Firebase Storage & Envío de códigos OTP por Gmail, ingesta de archivos multipart (DNI, certificados, avatares) y almacenamiento de imágenes en la nube. \\
+        Bases de Datos & MySQL 8.x, motor InnoDB & Almacenamiento relacional transaccional (ACID), 30 tablas y 6 vistas analíticas, codificación utf8mb4. \\
+        Calidad y Pruebas & flutter analyze, tsc --noEmit, oxlint, Postman / Insomnia & Análisis estático de Flutter, verificación de tipos TypeScript, linting de React y pruebas de endpoints de la API. \\
+        Gestión y Colaboración & Git, GitHub, Jira Software, Google Stitch, MySQL Workbench & Control de versiones, seguimiento ágil de sprints bajo Scrum, prototipado UI/UX con Google Stitch y administración de la base de datos. \\
+        \bottomrule
+    \end{tabular}
+    \begin{flushleft}
+    \textit{Nota.} Herramientas, librerías y entornos tecnológicos aplicados durante el diseño, implementación y despliegue del sistema. Elaboración propia.
+    \end{flushleft}
+\end{table}
+
+\section{Diagrama del proceso, mapa del flujo de valor y diagrama de operación de la situación mejorada}
+
+En este apartado se describe el funcionamiento de los procesos operativos con la intervención del sistema propuesto (escenario TO-BE). A diferencia del flujo manual analizado en el Capítulo 3, la propuesta centraliza los registros en una única base de datos relacional (MySQL), segrega los permisos según el rol del usuario (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación en tiempo real mediante Socket.IO. La mejora operativa se estructura en tres flujos principales que atienden directamente las causas raíz identificadas en el diagnóstico: (1) solicitud y ejecución de servicios técnicos bajo modelo tipo inDrive, (2) compra de productos y repuestos en sucursales con pasarela Culqi, y (3) verificación y acreditación de perfiles por parte del administrador en entorno web.
+
+\subsection{Flujo de solicitud y ejecución de servicios técnicos (modelo inDrive)}
+
+Este flujo reemplaza la asignación rígida de técnicos y la falta de negociación de tarifas del sistema anterior, permitiendo que el cliente publique una solicitud con cotización algorítmica y que técnicos y tiendas cercanas postulen con ofertas o contrapropuestas dentro de un margen regulado.
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Registro y publicación de la solicitud:} El cliente inicia sesión en la aplicación móvil o web y valida su token de acceso JWT. Cuando requiere un servicio técnico, registra la solicitud adjuntando categoría de avería, descripción del problema, fotografías del equipo y ubicación GPS. El sistema ejecuta el cotizador algorítmico, que combina el promedio de tarifas base declaradas por los técnicos de la zona para esa especialidad ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado registrado en la tabla \texttt{ReferenciaPrecioMercado} ($P_{\text{mercado}}$), la distancia calculada mediante la fórmula de Haversine desde el punto del servicio hasta las bases técnicas más cercanas, y un multiplicador de urgencia (Baja/Normal: 1.0x, Alta: 1.25x, Urgente: 1.50x). Como resultado, el sistema devuelve un precio sugerido con rango mínimo y máximo aplicando la regla anti-1 sol: el margen mínimo es $\max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y el margen máximo es $\text{Precio Estimado} \times 1.40$. El cliente ajusta el presupuesto dentro de este intervalo y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}.
+    \item \textbf{Notificación geográfica en tiempo real:} El backend busca técnicos independientes y tiendas verificadas con disponibilidad activada (\texttt{disponible = 1}) dentro de un radio de cobertura de 15 km, calculando la distancia mediante la fórmula de Haversine entre las coordenadas del cliente y los técnicos. Se emite el evento Socket.IO \texttt{service:new\_request} a los dispositivos móviles y web dentro del área de alcance, utilizando las salas \texttt{user\_<id>} y \texttt{role\_tecnico} para dirigir la notificación únicamente a los usuarios relevantes.
+    \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($\pm 25\%$). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
+    \item \textbf{Aceptación y desbloqueo del chat:} El cliente acepta la oferta de su elección. La solicitud pasa al estado \texttt{ASIGNADO}, se fija el \texttt{Tecnico\_id} o \texttt{Sucursal\_id} responsable y se registra el \texttt{precio\_final} acordado. Las demás ofertas pasan al estado \texttt{RECHAZADA}. Se crea y activa la sala de chat (\texttt{ChatSala}) asociada a la solicitud con el campo \texttt{chat\_habilitado = 1}, desbloqueando la comunicación síncrona entre cliente y proveedor asignado. El backend emite el evento \texttt{service:offer\_accepted} al proveedor ganador para notificarle la asignación.
+    \item \textbf{Ejecución del servicio a domicilio:} El proveedor asignado actualiza los estados operativos de forma secuencial y controlada. Primero marca \texttt{EN\_CAMINO} con trazabilidad GPS en vivo mediante el evento \texttt{technician:location\_update}. Al llegar a la puerta del cliente, marca \texttt{EN\_PUNTO}, lo que activa una cuenta regresiva visible de espera de 10 minutos para evitar tiempos muertos. El cliente confirma el inicio efectivo de la labor (\texttt{EN\_DIAGNOSTICO}), y ambas partes validan el avance mediante doble confirmación para pasar a \texttt{EN\_PROGRESO}. Finalmente, el proveedor marca el trabajo como \texttt{COMPLETADO} y se registra la \texttt{fecha\_completada}.
+    \item \textbf{Pago directo y calificación mutua:} El pago del servicio se realiza directamente entre cliente y proveedor fuera de la plataforma (efectivo, Yape o Plin), sin intervención de Culqi, tal como ocurre en el modelo inDrive. Al concluir, el cliente califica al proveedor y el proveedor califica al cliente en una escala de 1 a 5 estrellas con reseña opcional. El sistema actualiza los campos \texttt{calificacion\_promedio} y \texttt{total\_calificaciones} en la tabla \texttt{Usuario}, calculando la calificación efectiva como el promedio menos los puntos de penalización acumulados.
+    \item \textbf{Cancelación con penalización:} Si alguna de las partes cancela el servicio después de la aceptación, debe ingresar obligatoriamente un motivo detallado de al menos 10 caracteres. El sistema registra la penalización en la tabla \texttt{PenalizacionCancelacion}, resta 0.20 estrellas a la calificación promedio del usuario responsable y suma uno a su contador de cancelaciones (\texttt{total\_cancelaciones}). Esta información es visible para el administrador en el panel web y el proveedor liberado queda disponible inmediatamente para otras solicitudes mediante el evento \texttt{service:cancelled}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/FlujoServicioTecnicoJYP.jpeg}
+    \caption{Proceso mejorado de solicitud y ejecución de servicio técnico (modelo inDrive)}
+    \label{fig:flujo-servicio-tecnico}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Publicación de solicitud, notificación geográfica, ofertas y contrapropuestas, desbloqueo de chat, ejecución con estados GPS y calificación mutua. Elaboración propia.
+\end{flushleft}
+
+\subsection{Flujo de compra de productos y repuestos en sucursales (e-commerce con Culqi)}
+
+Este flujo canaliza la venta de partes, piezas y repuestos a través del catálogo virtual de cada tienda física, diferenciando claramente el pago de productos (vía Culqi) del pago de servicios técnicos (cobro directo).
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Selección de sucursal y catálogo:} El cliente accede al listado de tiendas más cercanas y explora el catálogo exclusivo de la sucursal seleccionada. Cada sucursal gestiona su propio inventario, precios, SKU, marca, garantía y términos de despacho, almacenados en las tablas \texttt{Sucursal} y \texttt{Producto}.
+    \item \textbf{Gestión del carrito independiente:} El cliente agrega productos al carrito de la tienda seleccionada. El sistema no permite mezclar productos de distintas sucursales en un mismo carrito; si el cliente intenta añadir un producto de otra tienda, se le notifica que debe procesar carritos independientes para salvaguardar la logística de despacho y evitar confusiones en la entrega.
+    \item \textbf{Checkout y tipo de entrega:} El cliente selecciona el modo de entrega: recojo en tienda (costo de envío S/ 0.00) o delivery express, cuyo costo es definido por la sucursal según el distrito y la distancia (rango estimado entre S/ 8.00 y S/ 15.00), nunca por el cliente.
+    \item \textbf{Pago con Culqi o contraentrega:} En el checkout el cliente elige el método de pago: Culqi online (tarjeta de crédito/débito o pago QR) o contraentrega (efectivo o POS al recibir). Si selecciona Culqi, el sistema genera el cargo seguro mediante la API de Culqi y, al confirmarse el cobro, crea el pedido con estado \texttt{PAGADO}, registra el \texttt{culqi\_charge\_id}, descuenta el stock del producto en transacción con \texttt{SELECT ... FOR UPDATE} para evitar condiciones de carrera, y envía el comprobante al correo del cliente mediante Nodemailer. Si selecciona contraentrega, el pedido queda en estado \texttt{PENDIENTE\_PAGO} con el stock reservado desde el checkout.
+    \item \textbf{Trazabilidad del despacho:} La sucursal recibe la notificación en tiempo real del nuevo pedido mediante el evento \texttt{order:new} y gestiona el despacho mediante los estados: \texttt{EN\_PREPARACION} (empaque y revisión de garantía), \texttt{EN\_CAMINO} o \texttt{LISTO\_PARA\_RECOJO} (la tienda entrega el paquete al motorizado o personal de reparto y notifica al cliente), \texttt{EN\_PUNTO\_ENTREGA} (el repartidor llega a la dirección de entrega y el cliente es avisado para recibir su paquete) y \texttt{ENTREGADO} (cliente y tienda confirman la recepción conforme).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/FlujoEcommerceCulqiJYP.jpeg}
+    \caption{Proceso mejorado de compra de productos en sucursal con pasarela Culqi}
+    \label{fig:flujo-ecommerce}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Selección de tienda, carrito independiente, checkout con Culqi o contraentrega, y trazabilidad de despacho por la sucursal. Elaboración propia.
+\end{flushleft}
+
+\subsection{Flujo de verificación y acreditación de perfiles (panel de administración web)}
+
+Este flujo centraliza en el administrador, acceso exclusivo desde el entorno web, la validación de identidades, certificados y tiendas externas, justificado por el alto volumen de datos y documentación que requiere revisión visual detallada, lo cual degradaría la ergonomía en una interfaz móvil.
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Registro de solicitudes de acreditación:} Los técnicos se registran con tres niveles de certificado: alto prestigio (instituciones reconocidas como SENATI, UNMSM, UNI, CIBERTEC o TECSUP), otros certificados de menor reconocimiento (institutos técnicos locales, centros ocupacionales o cursos independientes), o sin certificado (técnico empírico u oficio), caso en el que debe completar obligatoriamente una caja de texto con su biografía y experiencia. Las sucursales externas se registran con RUC, razón social, dirección, coordenadas GPS, horario de atención, foto de fachada y licencia de funcionamiento. Las cuentas quedan en estado \texttt{PENDIENTE} hasta su revisión. Las sedes propias de Servicio Técnico J\&P son creadas directamente por el administrador desde la interfaz web, sin requerir proceso de solicitud ni aprobación previa.
+    \item \textbf{Revisión documental por el administrador:} El administrador accede al panel web y revisa los expedientes de cada solicitante, incluyendo fotografías del DNI (frontal y dorsal), certificados adjuntos y datos comerciales. Las solicitudes de alto prestigio entran en una cola de revisión prioritaria y rápida; las demás siguen una cola de revisión extendida, donde el administrador dispone de herramientas para corroborar la autenticidad de los documentos antes de autorizar el perfil. Las acciones disponibles son: aprobar acreditación, solicitar subsanación o rechazar con motivo justificado.
+    \item \textbf{Gestión de tiendas externas y técnicos de sucursal:} El administrador revisa el RUC, las fotos de fachada física y las licencias de funcionamiento de las tiendas externas para activar su pasarela de pago y permisos de venta. Además, gestiona la vinculación de técnicos de sucursal (\texttt{tecnico\_sucursal}), personal adscrito a una tienda específica que solo recibe órdenes delegadas por su sucursal y no concursa libremente en el marketplace de solicitudes abiertas.
+    \item \textbf{Panel de métricas y business intelligence:} El administrador supervisa métricas globales de la plataforma: cantidad de tiendas, técnicos y clientes activos, servicios solicitados y completados, categorías más demandadas, historial de cancelaciones con motivos recurrentes y reportes de incidencia por conducta indebida o acoso. También mantiene el catálogo maestro de categorías y servicios, incluidas las tarifas base referenciales que alimentan el cotizador algorítmico.
+    \item \textbf{Mejora continua de perfiles:} Un técnico activo puede subir nuevos certificados en cualquier momento para aumentar su nivel de acreditación; cada nueva subida queda en estado \texttt{PENDIENTE} hasta que el administrador la apruebe en la web, garantizando que solo perfiles verificados accedan a solicitudes de mayor complejidad.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/FlujoAcreditacionAdminJYP.jpeg}
+    \caption{Proceso de verificación y acreditación de perfiles en el panel de administración}
+    \label{fig:flujo-acreditacion}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Registro de solicitudes, revisión documental por el administrador, aprobación o rechazo, y creación directa de sedes propias. Elaboración propia.
+\end{flushleft}
+
+\section{Cronograma de ejecución de la mejora}
+
+Para la planificación, programación y seguimiento del proyecto de software \textit{Servicio Técnico J\&P}, se utilizó la herramienta de gestión de proyectos Microsoft Project. En dicho entorno se registraron las 42 actividades distribuidas en 6 fases operativas, asignando los responsables por rol técnico, estimando las duraciones en días laborables y estableciendo la secuencia lógica de precedencias (secuencialidad fin a inicio y solapamientos controlados). 
+
+El proyecto contempla una duración total de 136 días laborables continuos, iniciando formalmente el 2 de agosto de 2026 y concluyendo el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se desarrollaron durante la segunda quincena de noviembre; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedaron programados para la primera quincena de diciembre de 2026.
+
+Las Figuras~\ref{fig:fase1-actividades} a \ref{fig:fase6-gantt} presentan el desglose detallado del cronograma de ejecución por fases. Para cada una de las 6 fases del proyecto se exhibe secuencialmente la tabla de actividades con sus duraciones, fechas de inicio, fechas de fin y porcentaje de avance a la fecha de corte, seguida de su correspondiente Diagrama de Gantt exportado desde Microsoft Project.
+
+\subsection{Fase 1: Análisis y planificación del proyecto}
+
+La primera fase del cronograma (28 días laborables, del 02/08/2026 al 29/08/2026) se orientó al diagnóstico de la situación operativa inicial de la empresa Servicio Técnico J\&P (caracterizada por la asignación manual de técnicos, la falta de precios estandarizados y la opacidad en la trazabilidad del servicio a domicilio). Durante esta etapa se realizaron entrevistas con los actores clave, el levantamiento de diagramas de causa-efecto (Ishikawa) y análisis de Pareto, la definición formal de las reglas de negocio (algoritmo cotizador anti-1 sol y candado de chat) y el diseño de la arquitectura monorepo. La fase concluye con el hito de aprobación del análisis por parte del Product Owner.
+
+A continuación, la Figura~\ref{fig:fase1-actividades} detalla el listado de actividades de la Fase 1, y la Figura~\ref{fig:fase1-gantt} ilustra el flujo de trabajo y la ruta crítica en el Diagrama de Gantt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase1_Actividades.png}
+    \caption{Actividades de la Fase 1: Análisis y planificación del proyecto}
+    \label{fig:fase1-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Estructuración de tareas de diagnóstico, definición de requerimientos e hito de aprobación. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase1_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 1: Análisis y planificación del proyecto}
+    \label{fig:fase1-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Secuencia temporal y ruta crítica de la fase de análisis. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Fase 2: Backend y base de datos (MVP)}
+
+La segunda fase (35 días laborables, del 30/08/2026 al 03/10/2026) comprendió la construcción del núcleo transaccional del sistema en el servidor Node.js con Express y TypeScript, así como el modelado e implementación de las 30 tablas relacionales en MySQL 8.x con el motor InnoDB. En esta etapa se desarrollaron los endpoints de la API REST para el control de acceso basado en roles (RBAC), el envío de códigos de verificación OTP vía Nodemailer, la lógica de cotización algorítmica para servicios técnicos y la gestión del catálogo del e-commerce. La fase finaliza con las pruebas de integración del backend y el hito del MVP del servidor operativo.
+
+La Figura~\ref{fig:fase2-actividades} presenta las actividades correspondientes al desarrollo de la capa de datos y servidor, mientras que la Figura~\ref{fig:fase2-gantt} expone el Diagrama de Gantt de la Fase 2.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase2_Actividades.png}
+    \caption{Actividades de la Fase 2: Backend y base de datos (MVP)}
+    \label{fig:fase2-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Programación de endpoints REST, esquema de base de datos MySQL y seguridad JWT. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase2_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 2: Backend y base de datos (MVP)}
+    \label{fig:fase2-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Cronograma de barras e hitos de avance del desarrollo del backend. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Fase 3: Frontend móvil y web (MVP)}
+
+La tercera fase representa el bloque de mayor carga de trabajo en el proyecto (40 días laborables, del 04/10/2026 al 12/11/2026). En ella se construyó simultáneamente la aplicación móvil nativa multiplataforma en Flutter (para clientes y técnicos independientes) y el panel web SPA en React 19 con Vite y TypeScript (para la administración central y las sucursales físicas). Se codificaron los módulos de autenticación, publicación de solicitudes, tablero de propuestas en tiempo real, seguimiento del ciclo de vida del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}), catálogo e-commerce con carrito de compra independiente por sucursal y el panel de auditoría.
+
+Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la planificación de actividades y el Diagrama de Gantt correspondiente a la interfaz de usuario de las aplicaciones móvil y web.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase3_Actividades.png}
+    \caption{Actividades de la Fase 3: Frontend móvil y web (MVP)}
+    \label{fig:fase3-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Construcción de interfaces en Flutter y React, gestión de estado con Riverpod e integración con API REST. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase3_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 3: Frontend móvil y web (MVP)}
+    \label{fig:fase3-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trazabilidad del desarrollo de vistas de cliente, técnico, sucursal y administrador. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
+
+La cuarta fase del cronograma (18 días laborables, del 13/11/2026 al 30/11/2026) se enfocó en la interconexión del sistema con servicios externos y comunicación bidireccional. Se configuró el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se integraron los mapas interactivos y la captura GPS con Google Maps SDK, finalizando con la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo.
+
+La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración con proveedores externos, y la Figura~\ref{fig:fase4-gantt} representa el avance temporal en el Diagrama de Gantt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase4_Actividades.png}
+    \caption{Actividades de la Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
+    \label{fig:fase4-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Implementación de WebSockets en tiempo real, mapas GPS y checkout transaccional de pagos. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase4_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
+    \label{fig:fase4-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Secuencia de integración de APIs externas y eventos en tiempo real. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Fase 5: QA, correcciones y estabilización}
+
+La quinta fase (10 días laborables, del 01/12/2026 al 10/12/2026) estuvo dedicada al aseguramiento de la calidad del software (QA). Se ejecutó el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culmina con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}).
+
+A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de actividades de pruebas y depuración, mientras que la Figura~\ref{fig:fase5-gantt} expone el Diagrama de Gantt de la Fase 5.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase5_Actividades.png}
+    \caption{Actividades de la Fase 5: QA, correcciones y estabilización}
+    \label{fig:fase5-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Pruebas end-to-end, pruebas de roles, corrección de fallos y auditoría de calidad. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase5_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 5: QA, correcciones y estabilización}
+    \label{fig:fase5-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Programación de pruebas funcionales y estabilización de la plataforma. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Fase 6: Despliegue y entrega}
+
+La sexta y última fase del proyecto (5 días laborables, del 11/12/2026 al 15/12/2026) contempló la preparación de los entornos de producción en servidores VPS con contenedores Docker, la configuración del dominio web, certificados de seguridad SSL y variables de entorno cifradas. Se realizó la prueba de humo en el entorno desplegado, culminando el 15 de diciembre de 2026 con la validación final junto al Product Owner y la entrega formal del Producto Mínimo Viable (MVP).
+
+Las Figuras~\ref{fig:fase6-actividades} y \ref{fig:fase6-gantt} concluyen el cronograma presentando las tareas de despliegue y el Diagrama de Gantt final de la Fase 6.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase6_Actividades.jpeg}
+    \caption{Actividades de la Fase 6: Despliegue y entrega}
+    \label{fig:fase6-actividades}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Preparación del VPS en producción, dockerización, verificación con PO y entrega formal. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/Fase6_Gantt.png}
+    \caption{Diagrama de Gantt de la Fase 6: Despliegue y entrega}
+    \label{fig:fase6-gantt}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Hito final de cierre y entrega del sistema desplegado en producción. Elaborado en Microsoft Project. Elaboración propia.
+\end{flushleft}
+
+\subsection{Aspectos limitantes para la implementación de la mejora}
+
+Durante las fases de diagnóstico, diseño y desarrollo del sistema multiplataforma para el proyecto \textit{Servicio Técnico J\&P}, se identificaron factores limitantes de carácter técnico, de infraestructura y operativos que delimitan el alcance de la solución y deben ser considerados para su óptimo despliegue y continuidad:
+
+\begin{description}[leftmargin=1.8cm, style=sameline]
+    \item[\textbf{Infraestructura tecnológica local restringida:}] La empresa Servicio Técnico J\&P y las sucursales asociadas no disponen de servidores físicos locales dedicados ni de centros de datos propios con redundancia eléctrica o de red para albergar la base de datos MySQL o el servidor backend Node.js. Esta limitación justifica técnicamente la adopción de un esquema de despliegue en la nube mediante un servidor privado virtual (VPS) empaquetado en contenedores Docker.
+
+    \item[\textbf{Conectividad a Internet y servicios de geolocalización:}] La plataforma opera bajo un modelo de intermediación en tiempo real basado en WebSockets (Socket.IO) y mapas interactivos (Google Maps Platform). El flujo de negociación inDrive y el seguimiento GPS dependen estrictamente de la disponibilidad de conexión a redes móviles (3G/4G/5G) tanto en los dispositivos de los clientes como en los de los técnicos a domicilio. En zonas con baja cobertura de red, la actualización de coordenadas en vivo y la recepción síncrona de solicitudes pueden presentar latencia o requerir reconexión automática.
+
+    \item[\textbf{Dependencia de pasarelas de pago de terceros:}] Para el módulo e-commerce de sucursales, el procesamiento de pagos con tarjeta de crédito/débito y código QR está condicionado a la disponibilidad operativa y tiempos de respuesta de la API v2 de Culqi. Eventuales caídas de servicio o ventanas de mantenimiento en la infraestructura de la pasarela escapan al control directo de la aplicación, requiriendo habilitar la modalidad de cobro contraentrega como mecanismo de contingencia.
+
+    \item[\textbf{Delimitación del flujo financiero en servicios a domicilio:}] El sistema no actúa como pasarela de cobro ni custodia fondos (\textit{escrow}) para las solicitudes de soporte técnico a domicilio. El pago del servicio se efectúa por cobro directo fuera de la plataforma (efectivo, Yape o Plin) entre el cliente y el proveedor asignado. Por lo tanto, la plataforma no procesa transacciones bancarias automáticas para servicios ni realiza retenciones de comisión en la aplicación móvil, limitando su responsabilidad financiera a la intermediación de la oferta y la demanda.
+
+    \item[\textbf{Verificación manual de perfiles y acreditaciones:}] Si bien el sistema automatiza el registro de técnicos y solicitudes de sucursales externas, la validación final de la autenticidad de los documentos (fotografías de DNI, certificados técnicos de instituciones como SENATI o licencias de funcionamiento) recae de forma exclusiva en la revisión visual por parte del administrador a través del panel web, representando un cuello de botella operativo sujeto a la disponibilidad del personal administrativo.
+\end{description}

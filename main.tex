@@ -1,0 +1,138 @@
+\documentclass[12pt, a4paper, oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+% Configuración de márgenes según Norma APA 7
+\usepackage[margin=2.54cm]{geometry}
+
+% Formato de párrafos según APA 7
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+
+% Capítulo grande, centrado y más abajo en la página
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{180pt}{60pt}
+
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+
+\titleformat{\subsection}[block]
+  {\normalfont\bfseries\itshape}{\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}[block]
+  {\normalfont\itshape}{\thesubsubsection.}{0.5em}{}
+
+% Numeración hasta subsubsection (4.1.1.2, etc.)
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Tipografía y columnas para tablas APA 7
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+% --- PORTADA ---
+\begin{titlepage}
+    \centering
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.8\linewidth]{images/SENATI Logo.png}
+    \end{figure}
+        
+    {\large\textbf{\uppercase{Servicio Nacional de Adiestramiento en Trabajo Industrial}}}\\[0.2cm]
+    \vspace{0.5em}
+    \large{\textbf{\uppercase{Direccion Zonal: Lima - Callao}}}\\[0.5cm]
+    {\uppercase{Escuela de Tecnología de la Información}\\[0.3cm]
+    CFP. Luis Caceres Graziani\\[0.3cm]
+    Desarrollo de Software}\\[0.5cm]
+    {Proyecto de Innovación y/o Mejora}\\
+    Nivel Profesional Técnico / Técnico Operativo\\[2em]
+    \uppercase{\textbf{{\large{Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P}}}}\\[2em]
+    \textbf{Autores:}\\
+    {JOSUE DAVID, ATAULLUCO ALCANTARA\\
+    ALEXANDER GABRIAL, PERALTA CASTILLO\\
+    ALEXSANDER, CIPRIANO GOMEZ}\\[2em]
+    \textbf{Asesor:}\\
+    {Mg. Jose Armando Tiznado Ubillus}\\[1em]
+    \textbf{Lima - Peru\\
+    \the\year}
+\end{titlepage}
+
+% --- AGRADECIMIENTO ---
+\chapter*{Agradecimiento}
+\addcontentsline{toc}{chapter}{Agradecimiento}
+En primer lugar, expresamos nuestra profunda gratitud a Dios, por ser nuestra guía constante, darnos la salud, la sabiduría y la fortaleza necesarias para superar cada obstáculo a lo largo de este camino formativo y permitirnos culminar con éxito esta etapa profesional.
+A nuestros padres y familiares, por su amor incondicional, sus sacrificios diarios y su apoyo moral y económico. Sus consejos, paciencia y confianza ciega en nosotros han sido el motor fundamental para mantenernos firmes en la consecución de nuestras metas académicas y personales.
+A nuestros profesores e instructores de SENATI, en especial a la Escuela de Tecnología de la Información, por compartir con nosotros sus conocimientos, experiencia académica y valores profesionales. Su exigencia y orientación técnica no solo moldearon nuestro perfil académico en el desarrollo de software, sino que también nos impulsaron a buscar siempre la excelencia en cada proyecto.
+Asimismo, queremos agradecer de manera muy especial a cada uno de los integrantes de este equipo de trabajo: Josue David Ataulluco Alcantara, Alexsander Cipriano Gomez y Alexander Gabriel Peralta Castillo. Agradecemos la dedicación, el compromiso, la tolerancia y el trabajo en equipo demostrados a lo largo de toda la elaboración de esta tesis. La buena comunicación, las largas jornadas de análisis y el esfuerzo conjunto hicieron posible transformar esta idea en un proyecto de innovación sólido y de alto valor.
+Finalmente, extendemos nuestro reconocimiento a la empresa Servicio Técnico J\&P, por abrirnos sus puertas, brindarnos la información necesaria y permitirnos aplicar nuestros conocimientos técnicos en beneficio de su gestión operativa.
+
+% --- DEDICATORIA ---
+\chapter*{Dedicatoria}
+\addcontentsline{toc}{chapter}{Dedicatoria}
+Dedicamos el presente trabajo de investigación, en primer lugar, a Dios, por concedernos salud, fortaleza y la perseverancia necesarias para culminar con éxito esta etapa de nuestra formación técnica profesional.
+A nuestros padres y familiares, por su amor incondicional, su comprensión durante las largas jornadas de estudio y por constituir el pilar fundamental que impulsa nuestros proyectos de vida.
+A nuestros profesores e instructores de SENATI, por sus enseñanzas, su exigencia académica y la valiosa orientación técnica que nos brindaron en el ámbito del desarrollo de software.
+Finalmente, a nuestro equipo de trabajo ---Josue David Ataulluco Alcantara, Alexsander Cipriano Gomez y Alexander Gabriel Peralta Castillo---, por el esfuerzo compartido, la constancia y el compromiso que hicieron posible la realización de este proyecto de mejora.
+
+% --- RESUMEN ---
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+El presente proyecto de mejora tiene como objetivo optimizar y ampliar las funcionalidades de un sistema GIS móvil previamente desarrollado para la intermediación de soporte técnico informático a domicilio, orientado a la empresa Servicio Técnico J\&P. El sistema anterior, titulado \textit{Sistema GIS móvil para intermediación segura de soporte técnico informático} \cite{dimitrijevich2025}, permitía la geolocalización de técnicos y la asignación básica de solicitudes; sin embargo, presentaba limitaciones relevantes: asignación rígida sin negociación directa, ausencia de un cotizador automático, falta de gestión de agendas técnicas, inexistencia de un catálogo comercial para sucursales y deficiente trazabilidad de los estados del servicio.
+Para superar estas deficiencias se desarrolló una solución multiplataforma. Se implementó una aplicación móvil con Flutter (Dart) y una versión web con React y TypeScript, respaldadas por un backend en Node.js con Express, Socket.IO y base de datos MySQL. El sistema incorpora un flujo de intermediación inspirado en modelos de economía colaborativa (tipo InDrive): el cliente publica una solicitud estructurada; el sistema estima un monto referencial mediante un algoritmo que considera los precios base declarados por los técnicos, la distancia y otros factores de mercado; y los técnicos independientes o las tiendas cercanas pueden enviar propuestas y contrapropuestas. Una vez aceptada una propuesta, se habilitan el chat, el agendamiento y el seguimiento de estados del servicio (en camino, en punto, en atención y finalizado), con calificación mutua al término y penalización por cancelaciones injustificadas.
+Adicionalmente, se incorporó un módulo de tiendas y sucursales que permite la publicación de productos, la gestión de un carrito por tienda y el procesamiento de pagos únicamente para la compra de productos a través de la pasarela Culqi, manteniendo el pago de los servicios técnicos fuera de la plataforma (coordinación directa entre las partes). El sistema contempla los roles de cliente, técnico independiente, tienda/sucursal, técnico de sucursal y administrador (este último solo en la versión web), con procesos de verificación de identidad, certificados profesionales y datos empresariales a cargo del administrador.
+Con la implementación de estas mejoras se espera reducir el tiempo promedio de atención, eliminar los registros manuales, mejorar la trazabilidad de los servicios y de los pedidos de productos, y dotar a la empresa de un panel centralizado de monitoreo. De esta manera se incrementa la eficiencia operativa, la transparencia de los procesos y la satisfacción de clientes, técnicos y tiendas participantes.
+
+\tableofcontents
+
+% --- INTRODUCCIÓN ---
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+En el entorno actual, el soporte técnico informático a domicilio se ha convertido en un servicio esencial tanto para hogares como para pequeñas y medianas empresas. La creciente dependencia de equipos de cómputo y dispositivos conectados exige respuestas rápidas, transparentes y confiables. Sin embargo, en muchas organizaciones del sector todavía predominan procesos manuales o semi-digitales: solicitudes registradas de forma informal, cotizaciones calculadas sin criterios estandarizados, asignación rígida de técnicos y escasa trazabilidad del estado del servicio.
+Esta situación genera demoras, pérdida de oportunidades comerciales, desconfianza del cliente y dificultades para controlar la operación. En el caso de Servicio Técnico J\&P, existía ya un sistema GIS móvil orientado a la intermediación de soporte técnico \cite{dimitrijevich2025}; no obstante, mantenía limitaciones relevantes, entre ellas la ausencia de negociación bidireccional entre cliente y técnico, la falta de un cotizador automático, la inexistencia de un catálogo comercial para sucursales y una trazabilidad incompleta de los estados del servicio.
+Frente a este escenario, el presente proyecto de mejora propone el desarrollo de una plataforma multiplataforma que optimice la intermediación, la geolocalización de técnicos cercanos y la gestión transaccional de los servicios a domicilio. La solución integra una aplicación móvil desarrollada con \textbf{Flutter}, un panel web construido con \textbf{React} y \textbf{TypeScript}, y un backend en \textbf{Node.js} con \textbf{Express}, \textbf{Socket.IO} y base de datos \textbf{MySQL}. Asimismo, incorpora un flujo de propuestas y contrapropuestas inspirado en modelos de economía colaborativa, un algoritmo de estimación paramétrica de costos, control de agenda, chat habilitado solo tras la aceptación de la propuesta, seguimiento de estados del servicio y un módulo de tiendas con carrito y pagos digitales a través de \textbf{Culqi}, exclusivamente para la compra de productos.
+El documento se organiza de la siguiente manera. El Capítulo I presenta las generalidades de la empresa. El Capítulo II formaliza el plan del proyecto, incluyendo el problema, los objetivos, los antecedentes, la justificación y el marco teórico. El Capítulo III analiza la situación actual mediante diagramas de proceso, causa-efecto y priorización de causas. El Capítulo IV describe la propuesta técnica y la metodología de desarrollo. El Capítulo V detalla los costos de implementación y el Capítulo VI evalúa los beneficios y la relación costo-beneficio de la mejora.
+
+% --- CAPÍTULO I ---
+\include{capitulos/Capitulo_1}
+
+% --- CAPÍTULO II ---
+\include{capitulos/Capitulo_2}
+
+% --- CAPÍTULO III ---
+\include{capitulos/Capitulo_3}
+
+% --- CAPÍTULO IV ---
+\include{capitulos/Capitulo_4}
+
+% --- CAPÍTULO V ---
+\include{capitulos/Capitulo_5}
+
+% --- CAPÍTULO VI ---
+\include{capitulos/Capitulo_6}
+
+\bibliographystyle{alpha}
+\bibliography{referencias}
+
+% --- ANEXOS ---
+\include{Anexos}
+
+\end{document}
