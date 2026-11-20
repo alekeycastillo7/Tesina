@@ -668,6 +668,32 @@ El proyecto contempla una duración total de 136 días laborables continuos, ini
 
 Las Figuras~\ref{fig:fase1-actividades} a \ref{fig:fase6-gantt} presentan el desglose detallado del cronograma de ejecución por fases. Para cada una de las 6 fases del proyecto se exhibe secuencialmente la tabla de actividades con sus duraciones, fechas de inicio, fechas de fin y porcentaje de avance a la fecha de corte, seguida de su correspondiente Diagrama de Gantt exportado desde Microsoft Project.
 
+Con el fin de facilitar la visión global del proyecto, la Tabla~\ref{tab:cronograma-general} consolida en una sola vista las duraciones y fechas de las seis fases que se detallan más adelante.
+
+\begin{table}[H]
+\centering
+\caption{Cronograma general consolidado de ejecución del proyecto}
+\label{tab:cronograma-general}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c p{5.2cm} c c c@{}}
+\toprule
+\textbf{Fase} & \textbf{Denominación} & \textbf{Duración (días)} & \textbf{Inicio} & \textbf{Fin} \\
+\midrule
+1 & Análisis y planificación del proyecto & 28 & 02/08/2026 & 29/08/2026 \\
+2 & Backend y base de datos (MVP) & 35 & 30/08/2026 & 03/10/2026 \\
+3 & Frontend móvil y web (MVP) & 40 & 04/10/2026 & 12/11/2026 \\
+4 & Integraciones (Socket.IO, Maps, Culqi) & 18 & 13/11/2026 & 30/11/2026 \\
+5 & QA, correcciones y estabilización & 10 & 01/12/2026 & 10/12/2026 \\
+6 & Despliegue y entrega & 5 & 11/12/2026 & 15/12/2026 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total del cronograma}} & \textbf{136} & \textbf{02/08/2026} & \textbf{15/12/2026} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:cronograma-general} reproduce las duraciones y fechas ya declaradas en el cronograma de Microsoft Project. El total de 136 días corresponde a la suma de las seis fases y coincide con el periodo comprendido entre el 2 de agosto y el 15 de diciembre de 2026.
+
 \subsection{Fase 1: Análisis y planificación del proyecto}
 
 La primera fase del cronograma (28 días laborables, del 02/08/2026 al 29/08/2026) se orientó al diagnóstico de la situación operativa inicial de la empresa Servicio Técnico J\&P (caracterizada por la asignación manual de técnicos, la falta de precios estandarizados y la opacidad en la trazabilidad del servicio a domicilio). Durante esta etapa se realizaron entrevistas con los actores clave, el levantamiento de diagramas de causa-efecto (Ishikawa) y análisis de Pareto, la definición formal de las reglas de negocio (algoritmo cotizador anti-1 sol y candado de chat) y el diseño de la arquitectura monorepo. La fase concluye con el hito de aprobación del análisis por parte del Product Owner.
