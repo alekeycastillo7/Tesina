@@ -1,0 +1,138 @@
+\chapter{Conclusiones}
+\clearpage
+
+\section{Conclusiones respecto a los objetivos del Proyecto de Mejora / Innovación / Creatividad}
+
+\subsection{Resultados}
+
+La implementación del sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P produjo resultados verificables en cada uno de los objetivos específicos formulados en el Capítulo II. La solución integra un frontend móvil desarrollado en Flutter 3.x con Riverpod (39 pantallas de interfaz), una aplicación web construida en React 18 con TypeScript y Vite (17 vistas especializadas con panel de administración exclusivo en entorno web), y un backend centralizado en Node.js con Express, Socket.IO y MySQL 8.x bajo una arquitectura limpia (Clean Architecture) dividida en módulos de dominio. A continuación, se presenta el impacto concreto del software sobre la operación de la empresa y los beneficios obtenidos tras su puesta en marcha.
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos por objetivo específico}
+\label{tab:resultados-objetivos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.8cm} p{4.2cm} p{4.5cm} p{4.5cm}@{}}
+\toprule
+\textbf{OE} & \textbf{Objetivo específico} & \textbf{Resultado alcanzado} & \textbf{Beneficio para la empresa} \\
+\midrule
+OE1 & Implementar un flujo bidireccional de contratación (publicación--propuesta) & Se desarrolló el flujo tipo InDrive con postulación abierta y contrapropuestas dentro del margen regulado ($-25\,\%$ a $+40\,\%$); el cliente visualiza reputación comunitaria (1.00 a 5.00 estrellas), fotografías de trabajos y certificados validados antes de contratar & Eliminación de la asignación rígida e informal de técnicos (CA2); reducción de 16 horas mensuales en reasignaciones, fricciones de precios y coordinaciones verbales \\
+\midrule
+OE2 & Desarrollar un algoritmo de estimación paramétrica de costos & Se implementó el cotizador algorítmico que combina tarifas base declaradas ($\bar{P}_{\text{técnicos}}$), precios de mercado ($P_{\text{mercado}}$), distancia geográfica por Haversine y factor de urgencia (1.0x a 1.50x), incorporando la regla anti-1 sol (mínimo de S/\,35.00) & Estandarización técnica de presupuestos (CA1 y CA8); eliminación de 19 horas mensuales de cotizaciones manuales, reprocesos y reclamos por montos inconsistentes \\
+\midrule
+OE3 & Integrar validación de identidad (DNI) y control dinámico de horarios & Se implementó la subida obligatoria de fotos de DNI (frontal y dorsal), categorización de acreditaciones en tres niveles (Alto Prestigio: SENATI/UNI/UNMSM/TECSUP, Otros Institutos y Empírico por oficio) y agenda configurable por franjas horarias & Fortalecimiento de la seguridad ciudadana (CA5) y eliminación de solapamientos de citas (CA4); reducción de 18 horas mensuales de verificaciones manuales y reprogramaciones \\
+\midrule
+OE4 & Implementar catálogo comercial digital para sucursales con carrito y pasarela Culqi & Módulo e-commerce con catálogo por tienda física, control transaccional de existencias (\texttt{SELECT ... FOR UPDATE}), carritos de compra independientes por sede y pasarela Culqi exclusiva para productos de hardware y repuestos & Apertura del canal digital comercial 24/7 (CA7); erradicación de consultas presenciales de stock y generación de un margen de contribución proyectado de S/\,4\,200.00 mensuales \\
+\midrule
+OE5 & Incorporar trazabilidad de estados y chat habilitado tras aceptación & Flujo de 7 estados en tiempo real (Pendiente $\rightarrow$ Ofertado $\rightarrow$ Asignado $\rightarrow$ En camino $\rightarrow$ En punto con espera de 10 min $\rightarrow$ En progreso $\rightarrow$ Completado), candado estricto de chat por privacidad y penalización de $-0.2$ estrellas por cancelación & Transparencia del servicio (CA3 y CA6); reducción de 19 horas mensuales de llamadas de seguimiento, prevención de acoso y disciplina operativa mediante penalización auditada \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Los datos de tiempos, horas y montos provienen del diagnóstico operativo del Capítulo III y de la evaluación financiera del Capítulo VI. Elaboración propia.
+\end{flushleft}
+
+En términos económicos consolidados, la implementación del software genera un ahorro operativo anual de \textbf{S/\,5\,736.28} (correspondiente al 85\,\% de las pérdidas operativas identificadas en el Capítulo III) y un margen de beneficio neto proyectado por ventas de catálogo de \textbf{S/\,50\,400.00}, alcanzando un beneficio anual consolidado de \textbf{S/\,56\,136.28}. Al contrastar este rendimiento con la inversión total de implementación de \textbf{S/\,55\,249.50}, la relación beneficio/costo asciende a \textbf{B/C\,=\,1.02} y el periodo de recuperación de la inversión (PRI) se sitúa en \textbf{11 meses y 24 días}, demostrando la plena rentabilidad y sostenibilidad económica del proyecto dentro de su primer año fiscal de operación.
+
+\subsection{Discusión}
+
+La presente sección discute y contrasta los resultados alcanzados por el proyecto frente a las investigaciones nacionales e internacionales documentadas en los antecedentes del Capítulo II. Para contextualizar el aporte de la solución desarrollada, se analiza el grado de cumplimiento de los indicadores cuantitativos y la cobertura funcional de cada propuesta analizada, aplicando las directrices de citación en prosa conforme a la norma APA 7.
+
+\subsubsection{Comparación con antecedentes nacionales}
+
+\begin{table}[H]
+\centering
+\caption{Comparación de resultados con antecedentes nacionales}
+\label{tab:discusion-nacionales}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.0cm} p{3.1cm} p{3.4cm} p{4.9cm}@{}}
+\toprule
+\textbf{Antecedente nacional} & \textbf{Indicador reportado} & \textbf{Resultado del proyecto} & \textbf{Análisis comparativo} \\
+\midrule
+Padilla Gonzales (2022) \cite{padilla2022} --- Sistema web para Celerity S.A.C. & Reducción del tiempo de registro en 71.81\,\% y de búsqueda de datos en 93.79\,\% & Reducción del 85\,\% de pérdidas por procesos manuales (S/\,5\,736.28 recuperados de S/\,6\,748.56) & Según reporta Padilla Gonzales (2022) \cite{padilla2022}, un sistema web optimiza sustancialmente el registro administrativo. No obstante, dicho estudio se limitó al registro en oficina sin geolocalización, negociación colaborativa ni pasarela de pagos, aspectos que nuestra solución integra de forma integral en entornos móvil y web. \\
+\midrule
+Martínez Panduro et al. (2024) \cite{martinez2024} --- Solución Hogar 365 & VAN = S/\,146\,107.81; TIR = 78\,\% & B/C = 1.02; PRI = 11 meses y 24 días & De acuerdo con Martínez Panduro et al. (2024) \cite{martinez2024}, las plataformas para servicios del hogar son financieramente viables; sin embargo, su propuesta consistió en un plan de negocios multiservicio sin software funcional que incorporase cotizador paramétrico, candado de chat ni e-commerce con inventario por sucursal. \\
+\midrule
+García Custodio y Rojas Mesía (2024) \cite{garcia2024} --- APP de servicio técnico automotriz & TIR = 62\,\% (validación comercial con Lean Startup) & Inversión amortizada en 11 meses y 24 días (B/C = 1.02) & Como demuestran García Custodio y Rojas Mesía (2024) \cite{garcia2024}, los servicios técnicos a domicilio cuentan con alta demanda. Si bien validaron el sector automotriz, su trabajo no implementó trazabilidad con cuenta regresiva, verificación por niveles académicos ni Socket.IO en tiempo real, elementos logrados en este proyecto. \\
+\midrule
+Dimitrijevich Linares et al. (2025) \cite{dimitrijevich2025} --- Sistema GIS móvil previo (SENATI) & Propuesta técnica inicial sin métricas de impacto económico & Superación total de las 8 causas raíz (CA1--CA8) con retorno financiero probado & Tal como formularon Dimitrijevich Linares et al. (2025) \cite{dimitrijevich2025}, la geolocalización GIS acerca al técnico con el cliente. No obstante, el presente proyecto supera su asignación rígida y vulnerabilidad de privacidad, agregando negociación inDrive, cotizador algorítmico, e-commerce Culqi y panel administrativo web exclusivo. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Comparación elaborada a partir de los antecedentes citados en el Capítulo II. Formato de cita en prosa aplicado bajo directrices APA 7. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Comparación con antecedentes internacionales}
+
+\begin{table}[H]
+\centering
+\caption{Comparación de resultados con antecedentes internacionales}
+\label{tab:discusion-internacionales}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.0cm} p{3.1cm} p{3.4cm} p{4.9cm}@{}}
+\toprule
+\textbf{Antecedente internacional} & \textbf{Indicador reportado} & \textbf{Resultado del proyecto} & \textbf{Análisis comparativo} \\
+\midrule
+Ambejogaikar et al. (2025) \cite{ambejogaikar2025} --- CareAtHome (India) & Tiempo de reserva $<$ 10 s; 0\,\% de fallos en pruebas controladas con usuarios & Flujo reactivo síncrono publicación--propuesta--aceptación con Socket.IO & En el estudio de Ambejogaikar et al. (2025) \cite{ambejogaikar2025} se destaca la velocidad de reserva mediante Firebase; sin embargo, su arquitectura carece de un cotizador con márgenes regulados (anti-1 sol), contrapropuestas de especialistas y penalizaciones por cancelación de servicio. \\
+\midrule
+Muhsina et al. (2025) \cite{muhsina2025} --- Smart On-Demand Home Service (India) & Plataforma con agendamiento y chatbot; mejora de satisfacción cualitativa & Agenda por franjas, trazabilidad de 7 estados y chat privado condicional & Según sostienen Muhsina et al. (2025) \cite{muhsina2025}, el agendamiento formal previene colisiones de horario. Nuestra propuesta coincide en la relevancia de la agenda, pero innova al implementar un candado estricto que restringe el chat hasta la confirmación formal del trato, resguardando la privacidad. \\
+\midrule
+Chowdhury et al. (2025) \cite{chowdhury2025} --- Think Tank (Bangladesh) & Aceptación favorable en más del 60\,\% de los usuarios evaluados & Rentabilidad B/C = 1.02 y reducción del 85\,\% de pérdidas operativas & De acuerdo con Chowdhury et al. (2025) \cite{chowdhury2025}, la intermediación de reparaciones requiere transparencia en las tarifas. El presente trabajo responde a esta premisa con un algoritmo paramétrico fundamentado en Haversine y tarifas de mercado, restringiendo ofertas arbitrarias. \\
+\midrule
+Merecí Gualotuña (2017) \cite{mereci2017} --- Gestión de productos y servicios, Solaris (Ecuador) & Optimización cualitativa en registro de pedidos y catálogo web & E-commerce con carritos independientes por sucursal física y pasarela Culqi & Conforme indica Merecí Gualotuña (2017) \cite{mereci2017}, un catálogo digital centraliza la oferta de productos. Nuestra solución expande este aporte mediante aislamiento transaccional por tienda física, despacho a cargo del local y procesamiento seguro con Culqi API v2. \\
+\midrule
+Ogunrinde et al. (2023) \cite{ogunrinde2023} --- Plataforma handyman (Nigeria) & Validación de comunicación mediante encuestas estructuradas & Trazabilidad de 7 estados con geolocalización continua e interactiva & Como explican Ogunrinde et al. (2023) \cite{ogunrinde2023}, las plataformas colaborativas aumentan la confianza del consumidor. Nuestra solución profundiza la seguridad mediante verificación de DNI frontal/dorsal y categorización de certificados técnicos antes de habilitar postulaciones. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Comparación elaborada a partir de los antecedentes citados en el Capítulo II. Formato de cita en prosa aplicado bajo directrices APA 7. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Síntesis de la discusión}
+
+Al analizar de manera integral los hallazgos de la literatura académica, se confirma la premisa planteada en este estudio: tal como argumentan la corporación Research and Markets (2024) \cite{onDemandHomeRepair2024} en su estudio global sobre el mercado de reparaciones del hogar, y la firma FIELDBOSS (2025) \cite{fieldboss2025} en su análisis sobre la experiencia del consumidor, la digitalización transparente de la intermediación de soporte técnico a domicilio es el factor primordial para mitigar la informalidad, eliminar cobros ocultos y recuperar la confianza de los usuarios.
+
+No obstante, a diferencia de los antecedentes revisados donde las funcionalidades aparecen de forma aislada, el presente proyecto integra de manera coherente y en una sola solución multiplataforma seis pilares tecnológicos y operativos que superan el estado del arte previo:
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Mecanismo de negociación bidireccional (modelo inDrive):} Supera la asignación rígida de algoritmos convencionales, permitiendo a técnicos independientes y talleres enviar ofertas y contrapropuestas justificadas según su disponibilidad.
+    \item \textbf{Algoritmo de cotización paramétrica con regla anti-1 sol:} Protege la viabilidad del mercado imponiendo un piso técnico mínimo (S/\,35.00) y tolerancias de margen estrictas ($-25\,\%$ a $+40\,\%$) calculadas mediante la fórmula de Haversine y referencias de mercado.
+    \item \textbf{Acreditación rigurosa de perfiles en tres niveles:} Introduce una taxonomía estructurada de cualificación técnica (SENATI/universidades de prestigio, otros institutos y empíricos experimentados) validada documentalmente desde la web de administración.
+    \item \textbf{Candado de privacidad y mensajería condicional:} Elimina el riesgo de acoso y dispersión informativa al mantener bloqueada la comunicación hasta la aceptación formal del servicio.
+    \item \textbf{Trazabilidad auditable y control de tiempos muertos:} Secuencia completa de siete estados con geolocalización en mapa y cuenta regresiva de 10 minutos al marcar la llegada a la puerta del cliente.
+    \item \textbf{E-commerce de sucursales con carritos independientes y Culqi:} Modelo de comercio electrónico que respeta la autonomía de inventario de cada tienda física, procesando compras con tarjeta o QR bajo estándares de seguridad informática y manteniendo el pago de los servicios técnicos libre de comisiones directas.
+\end{enumerate}
+
+Desde el enfoque de control de calidad y métodos estadísticos, la priorización de Pareto sobre la muestra de 35 encuestados en el Capítulo III evidenció que las primeras cinco causas raíz (CA1 a CA5) concentraban el 77.14\,\% de la problemática operativa, validando el principio 80/20. Al atacar dichas causas con los módulos funcionales desarrollados, se logró un índice B/C de 1.02 y un retorno en menos de doce meses, garantizando la solvencia del proyecto de mejora.
+
+\subsection{Conclusiones}
+
+Fundamentadas en los resultados empíricos obtenidos, en la evaluación económica realizada y en la discusión comparativa con los antecedentes, se formulan las siguientes conclusiones del proyecto:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Cumplimiento del objetivo general:} Se diseñó, construyó e implementó satisfactoriamente el sistema multiplataforma de intermediación digital con soporte GIS para Servicio Técnico J\&P. El sistema optimiza de extremo a extremo las fases de solicitud, cotización, negociación, asignación y seguimiento de soporte informático a domicilio, resolviendo de manera integral las ocho causas raíz (CA1 a CA8) diagnosticadas en el Capítulo III.
+
+    \item \textbf{Materialización de los objetivos específicos:} Los cinco objetivos específicos quedaron plasmados en módulos de software 100\,\% operativos y verificables:
+    \begin{itemize}
+        \item OE1: Flujo bidireccional de negociación colaborativa tipo inDrive con libertad de postulación y contrapropuestas dentro del margen permitido.
+        \item OE2: Algoritmo cotizador paramétrico basado en Haversine, tarifas base y multiplicadores de urgencia, con protección anti-1 sol.
+        \item OE3: Registro seguro con verificación de DNI frontal/dorsal, padrón de técnicos acreditados por nivel académico y control de agendas horarias.
+        \item OE4: Catálogo de e-commerce con inventario por sucursal, carrito independiente por tienda física y pasarela Culqi exclusiva para la venta de productos.
+        \item OE5: Trazabilidad integral de estados con cuenta regresiva en punto, chat seguro con candado de privacidad y política de penalización por cancelación ($-0.2$ estrellas).
+    \end{itemize}
+
+    \item \textbf{Demostración de viabilidad y rentabilidad económica:} La evaluación financiera consolidada confirmó una relación beneficio/costo de \textbf{B/C\,=\,1.02} y un periodo de recuperación de la inversión de \textbf{11 meses y 24 días}, amortizando íntegramente la inversión inicial de S/\,55\,249.50 durante el primer año. A partir del segundo año, al cesar los costos de desarrollo inicial, el ratio B/C anualizado alcanza \textbf{9.86}, consolidando la solvencia financiera de Servicio Técnico J\&P.
+
+    \item \textbf{Superación técnica del sistema GIS previo:} La solución desarrollada constituye un salto evolutivo frente a la propuesta inicial documentada por Dimitrijevich Linares et al. (2025) \cite{dimitrijevich2025}, al reemplazar la asignación rígida por negociación directa, subsanar la opacidad en presupuestos mediante cotización algorítmica, añadir salvaguardas de privacidad en el chat, e integrar el canal comercial de tiendas físicas con Culqi.
+
+    \item \textbf{Aporte metodológico e ingenieril transferible:} La arquitectura desacoplada implementada (Flutter con Riverpod en mobile, React con TypeScript en web exclusiva para administración y gestión, y backend modular bajo Clean Architecture con Node.js, Express, Socket.IO y MySQL) representa un estándar de ingeniería de software robusto, escalable y transferible para la modernización de servicios técnicos a domicilio en MIPYMES del sector tecnológico peruano.
+
+    \item \textbf{Impacto positivo en la productividad operativa:} La automatización de los flujos de trabajo eliminó 78 horas mensuales de ineficiencias y demoras manuales (en cotización verbal, reasignaciones imprevistas, consultas de stock y seguimiento telefónico), traduciéndose en una recuperación económica anual de S/\,5\,736.28 y elevando la calidad de atención y confianza percibida por clientes y técnicos.
+\end{enumerate}

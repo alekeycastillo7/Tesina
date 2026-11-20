@@ -109,7 +109,7 @@ Con la implementación de estas mejoras se espera reducir el tiempo promedio de 
 En el entorno actual, el soporte técnico informático a domicilio se ha convertido en un servicio esencial tanto para hogares como para pequeñas y medianas empresas. La creciente dependencia de equipos de cómputo y dispositivos conectados exige respuestas rápidas, transparentes y confiables. Sin embargo, en muchas organizaciones del sector todavía predominan procesos manuales o semi-digitales: solicitudes registradas de forma informal, cotizaciones calculadas sin criterios estandarizados, asignación rígida de técnicos y escasa trazabilidad del estado del servicio.
 Esta situación genera demoras, pérdida de oportunidades comerciales, desconfianza del cliente y dificultades para controlar la operación. En el caso de Servicio Técnico J\&P, existía ya un sistema GIS móvil orientado a la intermediación de soporte técnico \cite{dimitrijevich2025}; no obstante, mantenía limitaciones relevantes, entre ellas la ausencia de negociación bidireccional entre cliente y técnico, la falta de un cotizador automático, la inexistencia de un catálogo comercial para sucursales y una trazabilidad incompleta de los estados del servicio.
 Frente a este escenario, el presente proyecto de mejora propone el desarrollo de una plataforma multiplataforma que optimice la intermediación, la geolocalización de técnicos cercanos y la gestión transaccional de los servicios a domicilio. La solución integra una aplicación móvil desarrollada con \textbf{Flutter}, un panel web construido con \textbf{React} y \textbf{TypeScript}, y un backend en \textbf{Node.js} con \textbf{Express}, \textbf{Socket.IO} y base de datos \textbf{MySQL}. Asimismo, incorpora un flujo de propuestas y contrapropuestas inspirado en modelos de economía colaborativa, un algoritmo de estimación paramétrica de costos, control de agenda, chat habilitado solo tras la aceptación de la propuesta, seguimiento de estados del servicio y un módulo de tiendas con carrito y pagos digitales a través de \textbf{Culqi}, exclusivamente para la compra de productos.
-El documento se organiza de la siguiente manera. El Capítulo I presenta las generalidades de la empresa. El Capítulo II formaliza el plan del proyecto, incluyendo el problema, los objetivos, los antecedentes, la justificación y el marco teórico. El Capítulo III analiza la situación actual mediante diagramas de proceso, causa-efecto y priorización de causas. El Capítulo IV describe la propuesta técnica y la metodología de desarrollo. El Capítulo V detalla los costos de implementación y el Capítulo VI evalúa los beneficios y la relación costo-beneficio de la mejora.
+El documento se organiza de la siguiente manera. El Capítulo I presenta las generalidades de la empresa. El Capítulo II formaliza el plan del proyecto, incluyendo el problema, los objetivos, los antecedentes, la justificación y el marco teórico. El Capítulo III analiza la situación actual mediante diagramas de proceso, causa-efecto y priorización de causas. El Capítulo IV describe la propuesta técnica y la metodología de desarrollo. El Capítulo V detalla los costos de implementación. El Capítulo VI evalúa los beneficios y la relación costo-beneficio de la mejora. El Capítulo VII presenta las conclusiones, la discusión comparativa con los antecedentes y los resultados del proyecto. Finalmente, el Capítulo VIII formula las recomendaciones para la empresa y las líneas de trabajo futuro.
 
 % --- CAPÍTULO I ---
 \include{capitulos/Capitulo_1}
@@ -128,6 +128,12 @@ El documento se organiza de la siguiente manera. El Capítulo I presenta las gen
 
 % --- CAPÍTULO VI ---
 \include{capitulos/Capitulo_6}
+
+% --- CAPÍTULO VII ---
+\include{capitulos/Capitulo_7}
+
+% --- CAPÍTULO VIII ---
+\include{capitulos/Capitulo_8}
 
 \bibliographystyle{alpha}
 \bibliography{referencias}

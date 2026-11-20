@@ -1,0 +1,56 @@
+\chapter{Recomendaciones}
+\clearpage
+
+\section{Recomendaciones para la empresa del Proyecto de Mejora / Innovación / Creatividad}
+
+\subsection{Recomendaciones}
+
+Para garantizar que el sistema multiplataforma de intermediación de soporte técnico a domicilio y e-commerce de sucursales opere con la máxima eficiencia técnica, confiabilidad y rentabilidad en Servicio Técnico J\&P, se formulan las siguientes recomendaciones operativas:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Capacitación continua del personal y actores de la plataforma.} Implementar un programa formativo mensual estructurado para el personal administrativo, los técnicos adscritos y los administradores de sucursal. Esta instrucción debe abordar la operación del panel web centralizado de administración (exclusivo para la revisión de DNI, acreditaciones y métricas), la utilización de la aplicación móvil en Flutter por parte de los técnicos de campo, y la gestión del catálogo de productos y pedidos e-commerce por tienda. La apropiación del sistema por parte de todos los usuarios resulta determinante para consolidar las mejoras operativas.
+
+    \item \textbf{Mantenimiento y supervisión de la infraestructura de servidores.} Garantizar la asignación presupuestal anual estimada en S/\,5\,694.00 (Capítulo VI) destinada a la renovación del servidor VPS (Node.js, Express, Socket.IO, MySQL 8.x) y del dominio institucional. Se sugiere establecer un protocolo de monitoreo de disponibilidad del backend y del servidor WebSocket, asegurando que los eventos de geolocalización, despacho de órdenes y mensajería en tiempo real mantengan una tasa de disponibilidad superior al 99.5\,\%.
+
+    \item \textbf{Política de respaldos periódicos y automatizados de la base de datos.} Configurar copias de seguridad automáticas diarias de la base de datos MySQL 8.x (\texttt{Servicio\_tecnico.sql}) en un repositorio de almacenamiento seguro externo e independiente del servidor principal. Este procedimiento debe salvaguardar no solo las tablas transaccionales de solicitudes, ofertas y pedidos, sino también las vistas analíticas (\texttt{vw\_admin\_resumen\_tecnicos} y \texttt{vw\_admin\_metricas\_servicios}), previniendo cualquier contingencia de pérdida de información histórica.
+
+    \item \textbf{Protocolo riguroso de acreditación y verificación de técnicos.} Mantener activo y sin excepciones el flujo de validación documental desde el panel web de administración. Los expedientes deben someterse a la taxonomía definida: revisión prioritaria para egresados de instituciones de alto prestigio (SENATI, UNI, UNMSM, TECSUP, CIBERTEC), verificación exhaustiva para otros centros técnicos, y entrevista o solicitud de referencias para técnicos empíricos. Asimismo, se recomienda auditar semestralmente la vigencia de los certificados registrados.
+
+    \item \textbf{Monitoreo, conciliación y auditoría de la pasarela Culqi.} Establecer una rutina de conciliación contable mensual que contraste los reportes de cobros procesados a través de la pasarela de pagos Culqi (API v2) frente a los pedidos registrados en el módulo de e-commerce de las sucursales. Esto permitirá auditar las comisiones financieras aplicadas, verificar la efectividad de las transacciones con tarjeta o código QR, y detectar precozmente cualquier intento de pago fraudulento.
+
+    \item \textbf{Gestión descentralizada del catálogo de productos por sucursal.} Designar formalmente a un encargado de inventario en cada tienda física de Servicio Técnico J\&P con la responsabilidad de mantener sincronizados en tiempo real los precios de venta, descripciones técnicas y niveles de existencias (\textit{stock}) en la plataforma. Gracias al bloqueo transaccional a nivel de fila (\texttt{SELECT ... FOR UPDATE}) implementado en el backend, la rigurosidad en el ingreso de inventario físico impedirá cancelaciones por sobreventa y protegerá la reputación comercial de cada sede.
+
+    \item \textbf{Aplicación estricta de la política de cancelaciones y penalizaciones.} Comunicar de manera visible y transparente en los términos y condiciones de la plataforma las penalizaciones por cancelaciones injustificadas una vez que el servicio técnico ha sido asignado. Tanto el cliente como el técnico deben tener claridad de que cancelar una orden confirmada acarrea el ingreso obligatorio de un motivo y una reducción automática de $-0.20$ estrellas en su reputación comunitaria, protegiendo el tiempo y desplazamiento del personal técnico.
+
+    \item \textbf{Mantenimiento de la seguridad informática y protección de datos.} Ejecutar auditorías trimestrales de vulnerabilidades en las librerías del backend y los frontends mediante herramientas como \texttt{npm audit}, aplicando con prontitud las actualizaciones y parches de seguridad de la comunidad. Asimismo, en cumplimiento estricto de la Ley N.º 29733 (Ley de Protección de Datos Personales), se debe garantizar el almacenamiento cifrado de credenciales (Bcryptjs), el control estricto de tokens JWT y la reserva absoluta de las imágenes de DNI de los usuarios.
+\end{enumerate}
+
+\subsection{Trabajo Futuro}
+
+Para los equipos de ingeniería y desarrollo que den continuidad a esta plataforma tecnológica en futuras etapas de innovación, se plantean las siguientes líneas de trabajo e investigación aplicada:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Integración de pasarela de pagos Culqi para servicios técnicos bajo esquema de custodia temporal (\textit{escrow}).} En la versión actual del proyecto, el pago de la mano de obra de los servicios técnicos a domicilio se efectúa de manera directa entre cliente y especialista (efectivo o billeteras digitales personales al concluir el trabajo), restringiendo la pasarela Culqi a la compra de productos para evitar fricciones. Una línea de desarrollo futuro consiste en habilitar pagos digitales para los servicios técnicos mediante un mecanismo de retención en custodia (\textit{escrow}), donde el monto negociado quede retenido en la plataforma y se libere automáticamente al técnico cuando el cliente confirme la conformidad del servicio, incorporando además un flujo automatizado de dispersión de comisiones.
+
+    \item \textbf{Cuadro de mando analítico avanzado con inteligencia de negocios (BI).} Extender el panel web del Administrador mediante la incorporación de un módulo de Business Intelligence que visualice mapas de calor de demanda geográfica por distritos de Lima Metropolitana, ratios de conversión de propuestas por categoría técnica, tiempos medios de respuesta por zona y análisis predictivo de rotación de repuestos informáticos.
+
+    \item \textbf{Sistema de notificaciones push móviles enriquecidas (FCM).} Integrar la infraestructura de Firebase Cloud Messaging (FCM) para complementar las conexiones WebSocket de Socket.IO, garantizando la entrega de notificaciones sonoras y alertas en segundo plano cuando la aplicación móvil se encuentre cerrada o en reposo, particularmente ante nuevas solicitudes publicadas en el radio del técnico o mensajes en el chat de citas asignadas.
+
+    \item \textbf{Compilación y publicación en el ecosistema iOS (Apple App Store).} Aprovechando que la aplicación móvil fue desarrollada íntegramente sobre el framework Flutter de Google, se recomienda gestionar la certificación de cuenta de desarrollador en Apple Developer Program y realizar las adaptaciones de interfaz para compilar y desplegar la aplicación en dispositivos iPhone e iPad, ampliando el alcance comercial de la plataforma en sectores de nivel socioeconómico medio y alto.
+
+    \item \textbf{Validación de identidad biométrica automatizada con APIs oficiales.} Reemplazar la inspección visual humana de fotografías de DNI mediante la integración directa con la API de RENIEC o proveedores especializados de validación de identidad digital y reconocimiento facial biométrico (liveness detection), automatizando la acreditación de clientes y técnicos en tiempo real con cero margen de error por suplantación.
+
+    \item \textbf{Módulo de emisión de órdenes de trabajo y garantías técnicas digitales.} Desarrollar un sistema de emisión automática de comprobantes y hojas de servicio digitales en formato PDF firmadas electrónicamente por el técnico y el cliente desde la pantalla del dispositivo móvil al momento de concluir la intervención, vinculando un periodo de garantía auditable que permita al cliente generar reclamos formales dentro de la plataforma.
+
+    \item \textbf{Escalamiento horizontal y contenedorización de la arquitectura.} Ante el incremento proyectado en el volumen de concurrencia y transacciones simultáneas, se plantea migrar la arquitectura actual del backend Node.js hacia contenedores orquestados con Docker y Kubernetes, integrando balanceadores de carga (Nginx) y una capa de almacenamiento en caché en memoria con Redis para las sesiones de Socket.IO.
+
+    \item \textbf{Incorporación de algoritmos de inteligencia artificial para recomendación de especialistas.} Diseñar y entrenar un modelo de aprendizaje automático (Machine Learning) que evalúe variables multidimensionales (índice de satisfacción histórica, proximidad en tiempo real, especialidad técnica, tasa de puntualidad y precio promedio ofertado) para sugerir automáticamente al cliente los tres técnicos idóneos para su requerimiento, acelerando el proceso de selección.
+
+    \item \textbf{Diversificación del modelo colaborativo hacia servicios técnicos multirubro.} Aprovechar el patrón de diseño desacoplado del sistema para parametrizar las categorías y expandir el modelo de intermediación hacia oficios complementarios del mantenimiento técnico (redes de fibra óptica, domótica, sistemas de videovigilancia corporativa y climatización de centros de cómputo), convirtiendo la solución en un portal integral de servicios tecnológicos.
+
+    \item \textbf{Evaluación longitudinal de usabilidad y satisfacción del usuario (NPS).} Realizar un estudio longitudinal de campo a los 6 y 12 meses del despliegue productivo, evaluando el índice Net Promoter Score (NPS), la tasa de recurrencia de compras en el e-commerce y las métricas de retención de técnicos independientes, con el fin de alimentar un proceso de mejora continua basado en la experiencia real del usuario.
+\end{enumerate}
+
+\begin{flushleft}
+\textit{Nota.} Las recomendaciones de trabajo futuro orientan la evolución tecnológica y comercial del sistema en sucesivas iteraciones de ingeniería. Elaboración propia.
+\end{flushleft}
