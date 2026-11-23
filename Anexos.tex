@@ -1,9 +1,11 @@
 \chapter*{Anexos}
+\phantomsection
 \addcontentsline{toc}{chapter}{Anexos}
 \clearpage
 
 % --- ANEXO 1 ---
 \section*{Anexo 1: Matriz Consolidada de Requerimientos Funcionales y No Funcionales}
+\phantomsection
 \addcontentsline{toc}{section}{Anexo 1: Matriz Consolidada de Requerimientos Funcionales y No Funcionales}
 
 En las Tablas A1 y A2 se especifica el catálogo técnico completo de requerimientos funcionales (RF) y no funcionales (RNF) desarrollados para el sistema multiplataforma \textit{Servicio Técnico J\&P}, alineados con el control de acceso basado en roles (RBAC) y la arquitectura cliente-servidor.
@@ -79,6 +81,7 @@ RNF-012 & Documentación técnica & Entrega de manuales de usuario, especificaci
 
 % --- ANEXO 2 ---
 \section*{Anexo 2: Matriz de Trazabilidad entre Requerimientos y Épicas en Jira Software}
+\phantomsection
 \addcontentsline{toc}{section}{Anexo 2: Matriz de Trazabilidad entre Requerimientos y Épicas en Jira Software}
 
 La Tabla A3 detalla la correspondencia técnica entre los módulos del sistema, las épicas registradas en Jira Software (\texttt{JYP-1} a \texttt{JYP-6}) y la distribución de las 57 actividades planificadas a lo largo de los 9 Sprints de desarrollo.
@@ -111,18 +114,120 @@ JYP-6 & Administración, calificación y QA & RF-016, RF-017, RNF-001..RNF-012 &
 \clearpage
 
 % --- ANEXO 3 ---
-\section*{Anexo 3: Aprobación Formal y Firmas del Proyecto}
-\addcontentsline{toc}{section}{Anexo 3: Aprobación Formal y Firmas del Proyecto}
+\section*{Anexo 3: Acta de Constitución del Proyecto (Aprobación Formal y Firmas)}
+\phantomsection
+\label{anexo:acta}
+\addcontentsline{toc}{section}{Anexo 3: Acta de Constitución del Proyecto (Aprobación Formal y Firmas)}
 
-Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y mejora denominado \textbf{“Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P”}. El equipo cuenta con la autoridad técnica para aplicar los recursos asignados en el presupuesto general de \textbf{S/ 55,249.50}.
+El presente documento formaliza la constitución del Proyecto de Innovación y Mejora \textit{Servicio Técnico J\&P}. La información se organiza en tres cuadros: identificación y propósito (Cuadro~\ref{tab:anexo-acta-general}), objetivos y alcance (Cuadro~\ref{tab:anexo-acta-objs}) y responsables, recursos y condiciones de aprobación (Cuadro~\ref{tab:anexo-acta-condiciones}). El acta rige desde su fecha de emisión hasta la entrega formal del Producto Mínimo Viable (MVP), prevista para el 15 de diciembre de 2026.
 
-\vspace{3cm}
+\begingroup
+\captionsetup{
+    format=plain,
+    justification=raggedright,
+    singlelinecheck=off,
+    labelfont=bf,
+    textfont=it,
+    labelsep=newline,
+    aboveskip=8pt,
+    belowskip=4pt
+}
 
 \begin{table}[H]
 \centering
+\caption{Acta de Constitución del Proyecto: Información General}
+\label{tab:anexo-acta-general}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{p{3.5cm}p{12.2cm}}
+\toprule
+\textbf{Componente} & \textbf{Detalle del Proyecto} \\
+\midrule
+\textbf{Nombre del proyecto} & Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P. \\
+\textbf{Breve descripción} & Solución multiplataforma desarrollada con Flutter 3.x (Android/iOS), React 19, Node.js con TypeScript y Express, y MySQL 8.x. Integra Socket.IO para comunicación en tiempo real, Google Maps y Geolocator para geolocalización, Nodemailer para verificación OTP, Firebase Cloud Messaging para notificaciones y Culqi para los pagos del catálogo. Centraliza la publicación de solicitudes, la negociación de propuestas, el cotizador referencial por distancia y urgencia, la agenda de citas, la trazabilidad de estados y el canal comercial de sucursales, con autenticación JWT y control de acceso por roles (Cliente, Técnico, Sucursal y Administrador). \\
+\textbf{Propósito del proyecto} & Reemplazar el flujo presencial y manual de atención de Servicio Técnico J\&P ---cotizaciones verbales, asignación rígida de técnicos, seguimiento por llamadas y consulta de stock presencial--- por una plataforma digital centralizada que estandarice presupuestos, formalice acuerdos y registre cada estado del servicio. Se busca eliminar las 78 horas mensuales de reprocesos diagnosticadas en el Capítulo III, recuperar el 85\,\% de la pérdida operativa anual de S/\,6\,748.56 (ahorro de S/\,5\,736.28) y dotar a J\&P Periféricos S.A.C. de un activo tecnológico escalable con un nuevo canal de ingresos por e-commerce de sucursales. \\
+\textbf{Justificación del proyecto} & El diagnóstico del Capítulo III cuantificó 78 horas mensuales de reprocesos y una pérdida operativa de S/\,562.38 mensuales (S/\,6\,748.56 anuales), originada en cotizaciones manuales, reasignaciones verbales, seguimiento telefónico y reprogramaciones. La inversión total de S/\,55\,249.50 (Capítulo V) se contrasta con un beneficio anual consolidado de S/\,56\,136.28, lo que arroja una relación beneficio/costo de 1.02 y un periodo de recuperación de 11 meses y 24 días (Capítulo VI). Por ello, la ejecución del proyecto resulta técnica y económicamente sostenible para la empresa patrocinadora. \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Nota.} Identificación, propósito y justificación del Proyecto de Innovación y Mejora Servicio Técnico J\&P. Elaboración propia a partir de los Capítulos II, III, V y VI.
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Acta de Constitución del Proyecto: Objetivos y Alcance}
+\label{tab:anexo-acta-objs}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{p{3.5cm}p{12.2cm}}
+\toprule
+\textbf{Componente} & \textbf{Detalle del Proyecto} \\
+\midrule
+\textbf{Objetivos del proyecto} &
+\begin{enumerate}[leftmargin=1.1em,label=\arabic*.,topsep=0pt,partopsep=0pt,itemsep=4pt,parsep=0pt]
+    \item Desarrollar un sistema multiplataforma de intermediación digital con soporte GIS para optimizar la solicitud, negociación, asignación y seguimiento del soporte técnico a domicilio.
+    \item Implementar un flujo bidireccional de contratación (publicación--propuesta) que mejore la negociación y el agendamiento entre clientes, técnicos y tiendas.
+    \item Desarrollar un algoritmo de estimación paramétrica de costos que incremente la transparencia de los presupuestos según distancia, categoría y prioridad.
+    \item Integrar la validación de identidad del técnico, el control dinámico de horarios, la trazabilidad de estados y un chat habilitado únicamente tras la aceptación de la propuesta.
+    \item Implementar un catálogo comercial digital para sucursales, con control de stock, garantías, carrito por tienda y pasarela de pagos Culqi exclusivamente para productos.
+\end{enumerate} \\
+\textbf{Alcance del proyecto} &
+\begin{enumerate}[leftmargin=1.1em,label=\arabic*.,topsep=0pt,partopsep=0pt,itemsep=4pt,parsep=0pt]
+    \item Análisis de procesos y levantamiento formal de requerimientos (RF-001 a RF-017 y RNF-001 a RNF-012) bajo el marco Scrum.
+    \item Diseño de la arquitectura modular (monorepo, Clean Architecture) y del modelo de datos relacional (30 tablas y 6 vistas analíticas).
+    \item Desarrollo del backend Node.js/TypeScript/Express y de los clientes móvil Flutter y web React.
+    \item Integración de Socket.IO, geolocalización, OTP por correo, notificaciones push y pasarela Culqi con validación de firma de webhook.
+    \item Planificación y ejecución de 9 sprints (57 actividades) con seguimiento en Jira Software (clave \texttt{JYP}) y seis épicas.
+    \item Pruebas funcionales, QA, regresión final, despliegue del MVP en servidor y entrega formal al Product Owner.
+\end{enumerate} \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Nota.} Objetivos generales y específicos del Capítulo II y alcance técnico definido en el Capítulo IV. Elaboración propia.
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Acta de Constitución del Proyecto: Responsables y Condiciones de Aprobación}
+\label{tab:anexo-acta-condiciones}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{p{3.5cm}p{12.2cm}}
+\toprule
+\textbf{Componente} & \textbf{Detalle del Proyecto} \\
+\midrule
+\textbf{Patrocinador} & Julio Flores Vicuña --- Gerente General de J\&P Periféricos S.A.C. Actúa como Product Owner y autoriza la aplicación de los recursos asignados. \\
+\textbf{Asesoría del proyecto} & Mg. José Armando Tiznado Ubillús --- Asesor de Proyecto de SENATI. Supervisa el cumplimiento técnico y la conformidad de los entregables. \\
+\textbf{Equipo de trabajo} & Daniel Roman (Scrum Master); Angeri Tapia (stakeholder); Josué David Ataulluco Alcántara, Alexsander Cipriano Gómez y Alexander Gabriel Peralta Castillo (desarrolladores); Naydelin Noemi Hilario Tacuchi y Jose Orlando Castillo Maita (desarrolladores junior). \\
+\textbf{Metodología} & Scrum con tablero Kanban en Jira Software: Product Backlog, Sprint Backlog, incremento por sprint, Daily Scrum, Sprint Review y Sprint Retrospective. \\
+\textbf{Duración} & 9 sprints comprendidos entre el 02 de agosto y el 15 de diciembre de 2026 (136 días calendario), según la planificación del Capítulo IV. \\
+\textbf{Presupuesto} & S/\,55\,249.50 (US\$ 14\,932.30), conforme al presupuesto general consolidado de inversión del Capítulo V. \\
+\textbf{Criterios de aceptación} & Cumplimiento de la Definition of Done del Capítulo IV: funcionamiento integrado en ambiente de prueba, validación de control de acceso por roles en móvil, web y backend, ausencia de defectos bloqueantes en SonarQube, resultados reproducibles en el flujo completo y evidencias técnicas conservadas en Jira Software. \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Nota.} Responsables, recursos y condiciones que rigen la ejecución y la aceptación del MVP. Elaboración propia a partir de los Capítulos IV y V.
+\end{flushleft}
+\end{table}
+
+\endgroup
+
+\clearpage
+
+Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y mejora denominado \textbf{“Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P”}. El equipo cuenta con la autoridad técnica para aplicar los recursos asignados en el presupuesto general de \textbf{S/\,55\,249.50}, conforme a lo detallado en los Cuadros~\ref{tab:anexo-acta-general} a \ref{tab:anexo-acta-condiciones}.
+
+\vspace{0.6cm}
+
+\noindent\begin{minipage}{\textwidth}
+\centering
 \setlength{\tabcolsep}{20pt}
 \begin{tabular}{cc}
-\textbf{\large J\&P PERIFÉRICOS S.A.C.} & \textbf{\large J\&P PERIFÉRICOS S.A.C.} \\[0.4cm]
+\textbf{\large J\&P PERIFÉRICOS S.A.C.} & \textbf{\large SENATI} \\[0.4cm]
 \begin{minipage}{6.5cm}
     \centering
     \includegraphics[width=4.8cm, height=1.8cm, keepaspectratio]{images/FirmaAnexosJYP.png} \\[-0.5cm]
@@ -130,20 +235,21 @@ Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y
 \end{minipage} & 
 \begin{minipage}{6.5cm}
     \centering
-    \includegraphics[width=4.8cm, height=1.8cm, keepaspectratio]{images/FirmaAnexosJYP.png} \\[-0.5cm]
+    \phantom{\includegraphics[width=4.8cm, height=1.8cm, keepaspectratio]{images/FirmaAnexosJYP.png}} \\[-0.5cm]
     \dotfill
 \end{minipage} \\[0.3cm]
 \textbf{Firma} & \textbf{Firma} \\
-\textit{Patrocinador del Proyecto} & \textit{Jefe de Proyecto} \\
-Julio Flores Vicuña & Mg. Jose Armando Tiznado Ubillus \\
-Gerente General & Asesor de Proyecto \\
+\textit{Patrocinador del Proyecto} & \textit{Asesor de Proyecto} \\
+Julio Flores Vicuña & Mg. José Armando Tiznado Ubillús \\
+Gerente General & Asesor de Proyecto --- SENATI \\
 \end{tabular}
-\end{table}
+\end{minipage}
 
 \clearpage
 
 % --- ANEXO 4 ---
 \section*{Anexo 4: Documentación Institucional Escaneada (Anexos SENATI 19, 20 y 21)}
+\phantomsection
 \addcontentsline{toc}{section}{Anexo 4: Documentación Institucional Escaneada (Anexos SENATI 19, 20 y 21)}
 
 A continuación se adjuntan los documentos institucionales oficiales debidamente escaneados, foliados y visados, correspondientes a los formatos normativos exigidos por la Dirección Zonal Lima--Callao de SENATI para la sustentación del Proyecto de Innovación y Mejora en la empresa patrocinadora \textbf{Servicio Técnico J\&P (J\&P Periféricos S.A.C.)}:

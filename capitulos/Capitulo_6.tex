@@ -12,19 +12,19 @@ A diferencia de la operativa manual tradicional evaluada en el Capítulo 3, la s
 La implementación del sistema aporta las siguientes mejoras tangibles, respondiendo directamente a las causas raíz identificadas y evaluadas en el diagnóstico operacional:
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Formalización digital y cotización algorítmica paramétrica (CA1 y CA8):} El cliente registra su solicitud adjuntando fotos de la avería, descripción y ubicación GPS nativa. El sistema calcula un precio sugerido considerando las tarifas base promedio de la zona ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado ($P_{\text{mercado}}$), la distancia espacial mediante la fórmula de Haversine y un multiplicador por nivel de urgencia. Se aplica estrictamente la regla anti-1 sol: $\text{Margen Mínimo} = \max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y $\text{Margen Máximo} = \text{Precio Estimado} \times 1.40$, erradicando ofertas irrisorias y cobros desproporcionados.
+    \item \textbf{Formalización digital y cotización algorítmica paramétrica (CA1):} El cliente registra su solicitud adjuntando fotos de la avería, descripción y ubicación GPS nativa. El sistema calcula un precio sugerido considerando las tarifas base promedio de la zona ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado ($P_{\text{mercado}}$), la distancia espacial mediante la fórmula de Haversine y un multiplicador por nivel de urgencia. Se aplica estrictamente la regla anti-1 sol: $\text{Margen Mínimo} = \max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y $\text{Margen Máximo} = \text{Precio Estimado} \times 1.40$, erradicando ofertas irrisorias y cobros desproporcionados.
     
     \item \textbf{Negociación síncrona tipo inDrive sin asignación rígida (CA2):} Reemplaza la asignación manual por parte del personal de tienda. Permite a los técnicos verificados y tiendas de la red dentro de un radio de 15 km enviar ofertas o contrapropuestas justificadas ($\pm 25\%$). El cliente visualiza en tiempo real la reputación, fotos y certificados validados antes de aceptar.
     
     \item \textbf{Despacho geográfico eficiente sin servicios de pago por uso:} Mediante WebSockets y eventos de red, el servidor notifica instantáneamente la nueva solicitud a los dispositivos móviles dentro del radio de alcance de 15 km (calculado mediante la fórmula de Haversine con el GPS nativo del dispositivo), optimizando los tiempos de llegada sin generar costos de licencias comerciales de mapas.
     
-    \item \textbf{Candado de seguridad en la comunicación e inmutabilidad del chat (CA6):} La sala de chat síncrona (\texttt{ChatSala}) permanece inactiva (\texttt{chat\_habilitado = 0}) hasta que el cliente aprueba la propuesta. Esta regla previene el spam, las coordinaciones informales fuera del sistema y la filtración no autorizada de datos de contacto.
+    \item \textbf{Candado de seguridad en la comunicación e inmutabilidad del chat (CA2):} La sala de chat síncrona (\texttt{ChatSala}) permanece inactiva (\texttt{chat\_habilitado = 0}) hasta que el cliente aprueba la propuesta. Esta regla previene el spam, las coordinaciones informales fuera del sistema y la filtración no autorizada de datos de contacto.
     
     \item \textbf{Trazabilidad en tiempo real del ciclo de vida del servicio (CA3):} El sistema exige la transición secuencial y auditable de los estados operativos: \texttt{PENDIENTE} $\rightarrow$ \texttt{ASIGNADO} $\rightarrow$ \texttt{EN\_CAMINO} (trazabilidad GPS en vivo) $\rightarrow$ \texttt{EN\_PUNTO} (con cuenta regresiva de tolerancia de 10 minutos) $\rightarrow$ \texttt{EN\_DIAGNOSTICO} $\rightarrow$ \texttt{EN\_PROGRESO} (con validación de doble confirmación) $\rightarrow$ \texttt{COMPLETADO}.
     
     \item \textbf{Acreditación documental de perfiles e identidades (CA5):} Los técnicos registrados cargan fotografías de su DNI (frontal y dorsal) y sus certificados técnicos categorizados en tres niveles (alto prestigio como SENATI, UNMSM, UNI, CIBERTEC o TECSUP; otros institutos; o empíricos con sustentación de experiencia). El acceso a la plataforma es estrictamente controlado y requiere la aprobación explícita por parte del administrador desde el panel web tras la auditoría visual del expediente.
     
-    \item \textbf{Canal e-commerce para sucursales con pagos integrados (CA7):} Las sucursales gestionan su propio catálogo de productos y repuestos con control de inventario. El cliente compra seleccionando entregas por recojo en tienda o delivery express. Los pagos de productos se procesan de forma segura mediante la API v2 de Culqi (tarjetas y QR) o contraentrega, con control transaccional de stock (\texttt{SELECT ... FOR UPDATE}). El pago de los servicios técnicos a domicilio se mantiene por cobro directo fuera de la pasarela (efectivo, Yape o Plin).
+    \item \textbf{Canal e-commerce para sucursales con pagos integrados (CA6):} Las sucursales gestionan su propio catálogo de productos y repuestos con control de inventario. El cliente compra seleccionando entregas por recojo en tienda o delivery express. Los pagos de productos se procesan de forma segura mediante la API v2 de Culqi (tarjetas y QR) o contraentrega, con control transaccional de stock (\texttt{SELECT ... FOR UPDATE}). El pago de los servicios técnicos a domicilio se mantiene por cobro directo fuera de la pasarela (efectivo, Yape o Plin).
 \end{enumerate}
 
 \subsection{Viabilidad económica e impacto operacional en Servicio Técnico J\&P}
@@ -40,7 +40,7 @@ A diferencia de modelos de comercialización hacia terceros, la viabilidad econ�
 
 \subsection{Identificación de la pérdida económica (Datos del Capítulo III)}
 
-En la Tabla 6.1 se transcribe de forma exacta la consolidación de pérdidas económicas mensuales y anuales identificadas en el diagnóstico del Capítulo 3 (Cuadro 3.12). Dicho cálculo se fundamenta en un costo horario de **S/ 7.21**, obtenido a partir de una remuneración mensual de referencia de **S/ 1,500.00** para el personal de coordinación y una jornada laboral estándar de **208 horas mensuales** ($\text{S/ 1,500.00} / 208\text{ h}$).
+En la Tabla 6.1 se transcribe de forma exacta la consolidación de pérdidas económicas mensuales y anuales identificadas en el diagnóstico del Capítulo 3 (Tabla~\ref{tab:resumen-perdidas}). Dicho cálculo se fundamenta en un costo horario de **S/ 7.21**, obtenido a partir de una remuneración mensual de referencia de **S/ 1,500.00** para el personal de coordinación y una jornada laboral estándar de **208 horas mensuales** ($\text{S/ 1,500.00} / 208\text{ h}$).
 
 \begin{table}[H]
 \centering
@@ -53,21 +53,19 @@ En la Tabla 6.1 se transcribe de forma exacta la consolidación de pérdidas eco
 \toprule
 \textbf{Código} & \textbf{Descripción de la causa raíz} & \textbf{Mensual (S/)} & \textbf{Anual (S/)} \\
 \midrule
-CA1 & Falta de cotización automática & S/ 100.94 & S/ 1,211.28 \\
-CA2 & Asignación rígida / falta de negociación & S/ 115.36 & S/ 1,384.32 \\
+CA1 & Falta de cotización automática dinámica & S/ 136.99 & S/ 1,643.88 \\
+CA2 & Asignación rígida y falta de negociación/comunicación directa & S/ 165.83 & S/ 1,989.96 \\
 CA3 & Deficiente trazabilidad de estados & S/ 86.52 & S/ 1,038.24 \\
 CA4 & Falta de agenda y calendario de citas & S/ 72.10 & S/ 865.20 \\
 CA5 & Ausencia de validación de identidad & S/ 57.68 & S/ 692.16 \\
-CA6 & Falta de comunicación mediante chat & S/ 50.47 & S/ 605.64 \\
-CA7 & Ausencia de catálogo y control de stock & S/ 43.26 & S/ 519.12 \\
-CA8 & Precios sin distancia ni prioridad & S/ 36.05 & S/ 432.60 \\
+CA6 & Ausencia de catálogo y control de stock & S/ 43.26 & S/ 519.12 \\
 \midrule
  & \textbf{Total Pérdida Operativa} & \textbf{S/ 562.38} & \textbf{S/ 6,748.56} \\
 \bottomrule
 \end{tabular}%
 }
 \begin{flushleft}
-\textit{Nota.} Estimación con costo horario de S/ 7.21, obtenido de una remuneración mensual de S/ 1,500.00 y 208 horas laborables (1,500/208). No incluye ingresos potenciales del módulo de catálogo digital. Transcripción exacta del Cuadro 3.12 del Capítulo III. Elaboración propia.
+\textit{Nota.} Estimación con costo horario de S/ 7.21, obtenido de una remuneración mensual de S/ 1,500.00 y 208 horas laborables (1,500/208). No incluye ingresos potenciales del módulo de catálogo digital. Transcripción exacta de la Tabla~\ref{tab:resumen-perdidas} del Capítulo III. Elaboración propia.
 \end{flushleft}
 \end{table}
 

@@ -5,7 +5,9 @@
 
 El plan de acción organiza el diseño, desarrollo, integración y validación de un sistema multiplataforma de intermediación digital para la atención y asignación de solicitudes de soporte técnico a domicilio, orientado a Servicio Técnico J\&P. La propuesta atiende las causas identificadas en el capítulo anterior mediante un flujo bidireccional de contratación, cotización referencial, control de agenda, validación de identidad del técnico, trazabilidad de estados del servicio y un módulo comercial de sucursales con catálogo y pago digital exclusivo para productos.
 
-El trabajo se concentra en un producto mínimo viable (MVP) orientado a los perfiles de cliente, técnico independiente, sucursal/tienda y administrador. Se parte de la propuesta técnica previa de intermediación GIS móvil \cite{dimitrijevich2025}, cuyas limitaciones de diseño se corrigen y amplían en la presente mejora. Las actividades programadas comprenden el levantamiento y priorización de requerimientos, el modelado de base de datos, el desarrollo del backend y de los clientes móvil y web, la integración de geolocalización y comunicación en tiempo real, las pruebas funcionales y la preparación de la entrega documental.
+El trabajo se concentra en un producto mínimo viable (MVP) orientado a los perfiles de cliente, técnico independiente, sucursal/tienda y administrador. Se parte de la propuesta técnica previa de intermediación GIS móvil \parencite{dimitrijevich2025}, cuyas limitaciones de diseño se corrigen y amplían en la presente mejora. Las actividades programadas comprenden el levantamiento y priorización de requerimientos, el modelado de base de datos, el desarrollo del backend y de los clientes móvil y web, la integración de geolocalización y comunicación en tiempo real, las pruebas funcionales y la preparación de la entrega documental.
+
+La identificación formal del proyecto, su propósito, objetivos, alcance, presupuesto, duración y firmas de aprobación se consignan en el \hyperref[anexo:acta]{Anexo 3: Acta de Constitución del Proyecto (Aprobación Formal y Firmas)}, al que se remite el presente capítulo para dar por autorizada la propuesta técnica.
 
 Para la ejecución del plan se adopta el marco de trabajo \textbf{Scrum}, por su enfoque iterativo e incremental, la priorización continua del backlog y la entrega de incrementos verificables al final de cada sprint. De manera complementaria, se utiliza un tablero \textbf{Kanban} para visualizar el flujo de trabajo (por hacer, en progreso, en prueba y terminado) y controlar el límite de trabajo en curso. Esta combinación permite mantener visibilidad del avance, reducir bloqueos y alinear cada incremento con las causas prioritarias del diagnóstico.
 
@@ -140,7 +142,7 @@ A continuación se presentan las capturas detalladas de la planificación y dist
 
 El desarrollo del sistema se organizó en nueve sprints programados entre el 2 de agosto y el 15 de diciembre de 2026. El orden sintáctico y cronológico sigue de forma estricta el recorrido real de la información en el proceso de soporte técnico a domicilio y comercio electrónico de sucursales: inicia con la arquitectura base, autenticación y gestión de usuarios; avanza hacia la publicación de solicitudes, negociación de propuestas y cierre de tratos; continúa con la cotización referencial, agendamiento y trazabilidad operativa; integra la comunicación síncrona y notificaciones; incorpora la gestión multi-sucursal y catálogo de productos; habilita la pasarela de pagos para el checkout; y concluye con el módulo administrativo, aseguramiento de calidad (QA) y el despliegue final del Producto Mínimo Viable (MVP).
 
-Esta secuenciación atiende de manera directa y prioritaria las causas raíz identificadas en el diagrama de Pareto (Capítulo 3): la falta de cotización automática (\textbf{CA1}), la asignación rígida de técnicos sin opción a negociación (\textbf{CA2}), la deficiente trazabilidad del estado del servicio (\textbf{CA3}) y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos. 
+Esta secuenciación atiende de manera directa y prioritaria las cuatro causas que alcanzan el corte del 80\,\% en el diagrama de Pareto (Capítulo 3): la falta de cotización automática dinámica, incluidos precios según distancia y prioridad (\textbf{CA1}); la asignación rígida con falta de negociación y comunicación directa (\textbf{CA2}); la deficiente trazabilidad del estado del servicio (\textbf{CA3}); y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos.
 
 La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objetivos específicos y el volumen de actividades comprometidas por cada ciclo de trabajo.
 
@@ -169,7 +171,101 @@ Sprint 9: QA, despliegue y entrega & 22/11 -- 15/12/2026 & Ejecutar pruebas inte
 \end{tabular}
 \end{table}
 \begin{flushleft}
-\textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 se extiende a tres semanas (24 días) para abarcar las pruebas de aceptación, empaquetado y despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 abarca 24 días calendario (22/11--15/12/2026) para realizar las pruebas de aceptación, el empaquetado y el despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Reportes de BurndownChart por sprint}
+
+A continuación se presentan los reportes de BurndownChart exportados de Jira Software para cada uno de los nueve sprints. En cada gráfico se compara el trabajo pendiente diario con la línea ideal de avance, lo que permite verificar el cumplimiento del compromiso de actividades asignadas a cada ciclo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint1JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 1}
+  \label{fig:burndown-sprint-1}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 1 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint2JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 2}
+  \label{fig:burndown-sprint-2}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 2 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint3JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 3}
+  \label{fig:burndown-sprint-3}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 3 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint4JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 4}
+  \label{fig:burndown-sprint-4}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 4 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint5JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 5}
+  \label{fig:burndown-sprint-5}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 5 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint6JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 6}
+  \label{fig:burndown-sprint-6}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 6 (5 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint7JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 7}
+  \label{fig:burndown-sprint-7}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 7 (4 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint8JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 8}
+  \label{fig:burndown-sprint-8}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 8 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/JiraSprint9JYP_Reporte.png}
+  \caption{Reporte del BurndownChart del Sprint 9}
+  \label{fig:burndown-sprint-9}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 9 (9 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Product Backlog}
@@ -211,6 +307,10 @@ JYP-6 & Administración, calificación y QA & Panel administrativo, valoraciones
 \begin{longtable}{p{1.3cm}p{7.2cm}p{2.0cm}p{1.4cm}c}
 \caption{Product Backlog Consolidado de los Sprints 1 al 9} \label{tab:product-backlog} \\
 
+\toprule
+\textbf{Código} & \textbf{Actividad} & \textbf{Tipo} & \textbf{Épica} & \textbf{Sprint} \\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Código} & \textbf{Actividad} & \textbf{Tipo} & \textbf{Épica} & \textbf{Sprint} \\
 \midrule
@@ -340,7 +440,7 @@ Por su parte, la Figura~\ref{fig:jira-board-evidencia} presenta la vista general
 
 Para fundamentar la pertinencia técnica del sistema propuesto y asegurar que el desarrollo responda de forma directa a la problemática operativa diagnosticada en Servicio Técnico J\&P, se construyó una matriz de trazabilidad entre las causas raíz identificadas en el Capítulo 3 (Diagrama de Ishikawa y Priorización de Pareto) y los Requerimientos Funcionales (\textit{RF}) del software.
 
-La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los códigos de las causas raíz prioritarias (\texttt{CA1} a \texttt{CA8}) y los requerimientos funcionales desarrollados para dar solución integral a cada deficiencia.
+La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los códigos de las seis causas raíz consolidadas (\texttt{CA1} a \texttt{CA6}) y los requerimientos funcionales desarrollados para dar solución integral a cada deficiencia.
 
 \begin{table}[H]
 \centering
@@ -353,14 +453,12 @@ La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas 
 \toprule
 \textbf{Rama de causa} & \textbf{Causa raíz (Capítulo 3)} & \textbf{Requerimiento(s)} \\
 \midrule
-Costos y pagos & \textbf{CA1.} Falta de cotización automática. & RF-005, RF-006 \\
-Gestión de contratación & \textbf{CA2.} Asignación rígida de técnicos / falta de negociación cliente--técnico. & RF-004, RF-005, RF-017 \\
+Costos y pagos & \textbf{CA1.} Falta de cotización automática dinámica; incluye precios según distancia y prioridad. & RF-005, RF-006 \\
+Gestión de contratación & \textbf{CA2.} Asignación rígida y falta de negociación/comunicación directa. & RF-004, RF-005, RF-009, RF-010, RF-017 \\
 Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-008, RF-016 \\
 Gestión técnica y seguimiento & \textbf{CA4.} Falta de agenda y calendario de citas. & RF-007 \\
 Gestión técnica y seguimiento & \textbf{CA5.} Ausencia de validación de identidad del técnico. & RF-001, RF-002, RF-003 \\
-Gestión de contratación & \textbf{CA6.} Falta de comunicación directa mediante chat. & RF-009, RF-010 \\
-Sucursales y atención comercial & \textbf{CA7.} Ausencia de catálogo de productos y control de stock. & RF-011, RF-012, RF-013 \\
-Costos y pagos & \textbf{CA8.} Precios sin considerar distancia y prioridad. & RF-005, RF-006 \\
+Sucursales y atención comercial & \textbf{CA6.} Ausencia de catálogo de productos y control de stock. & RF-011, RF-012, RF-013 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -662,9 +760,9 @@ Este flujo centraliza en el administrador, acceso exclusivo desde el entorno web
 
 \section{Cronograma de ejecución de la mejora}
 
-Para la planificación, programación y seguimiento del proyecto de software \textit{Servicio Técnico J\&P}, se utilizó la herramienta de gestión de proyectos Microsoft Project. En dicho entorno se registraron las 42 actividades distribuidas en 6 fases operativas, asignando los responsables por rol técnico, estimando las duraciones en días laborables y estableciendo la secuencia lógica de precedencias (secuencialidad fin a inicio y solapamientos controlados). 
+Para la planificación, programación y seguimiento del proyecto de software \textit{Servicio Técnico J\&P}, se utilizó la herramienta de gestión de proyectos Microsoft Project. En dicho entorno se registraron las 42 actividades distribuidas en 6 fases operativas, asignando los responsables por rol técnico, estimando las duraciones en días calendario y estableciendo la secuencia lógica de precedencias (secuencialidad fin a inicio y solapamientos controlados). 
 
-El proyecto contempla una duración total de 136 días laborables continuos, iniciando formalmente el 2 de agosto de 2026 y concluyendo el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se desarrollaron durante la segunda quincena de noviembre; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedaron programados para la primera quincena de diciembre de 2026.
+El proyecto contempla una duración total de 136 días calendario continuos, iniciando formalmente el 2 de agosto de 2026 y concluyendo el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se desarrollaron durante la segunda quincena de noviembre; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedaron programados para la primera quincena de diciembre de 2026.
 
 Las Figuras~\ref{fig:fase1-actividades} a \ref{fig:fase6-gantt} presentan el desglose detallado del cronograma de ejecución por fases. Para cada una de las 6 fases del proyecto se exhibe secuencialmente la tabla de actividades con sus duraciones, fechas de inicio, fechas de fin y porcentaje de avance a la fecha de corte, seguida de su correspondiente Diagrama de Gantt exportado desde Microsoft Project.
 
@@ -696,7 +794,7 @@ La Tabla~\ref{tab:cronograma-general} reproduce las duraciones y fechas ya decla
 
 \subsection{Fase 1: Análisis y planificación del proyecto}
 
-La primera fase del cronograma (28 días laborables, del 02/08/2026 al 29/08/2026) se orientó al diagnóstico de la situación operativa inicial de la empresa Servicio Técnico J\&P (caracterizada por la asignación manual de técnicos, la falta de precios estandarizados y la opacidad en la trazabilidad del servicio a domicilio). Durante esta etapa se realizaron entrevistas con los actores clave, el levantamiento de diagramas de causa-efecto (Ishikawa) y análisis de Pareto, la definición formal de las reglas de negocio (algoritmo cotizador anti-1 sol y candado de chat) y el diseño de la arquitectura monorepo. La fase concluye con el hito de aprobación del análisis por parte del Product Owner.
+La primera fase del cronograma (28 días calendario, del 02/08/2026 al 29/08/2026) se orientó al diagnóstico de la situación operativa inicial de la empresa Servicio Técnico J\&P (caracterizada por la asignación manual de técnicos, la falta de precios estandarizados y la opacidad en la trazabilidad del servicio a domicilio). Durante esta etapa se realizaron entrevistas con los actores clave, el levantamiento de diagramas de causa-efecto (Ishikawa) y análisis de Pareto, la definición formal de las reglas de negocio (algoritmo cotizador anti-1 sol y candado de chat) y el diseño de la arquitectura monorepo. La fase concluye con el hito de aprobación del análisis por parte del Product Owner.
 
 A continuación, la Figura~\ref{fig:fase1-actividades} detalla el listado de actividades de la Fase 1, y la Figura~\ref{fig:fase1-gantt} ilustra el flujo de trabajo y la ruta crítica en el Diagrama de Gantt.
 
@@ -722,7 +820,7 @@ A continuación, la Figura~\ref{fig:fase1-actividades} detalla el listado de act
 
 \subsection{Fase 2: Backend y base de datos (MVP)}
 
-La segunda fase (35 días laborables, del 30/08/2026 al 03/10/2026) comprendió la construcción del núcleo transaccional del sistema en el servidor Node.js con Express y TypeScript, así como el modelado e implementación de las 30 tablas relacionales en MySQL 8.x con el motor InnoDB. En esta etapa se desarrollaron los endpoints de la API REST para el control de acceso basado en roles (RBAC), el envío de códigos de verificación OTP vía Nodemailer, la lógica de cotización algorítmica para servicios técnicos y la gestión del catálogo del e-commerce. La fase finaliza con las pruebas de integración del backend y el hito del MVP del servidor operativo.
+La segunda fase (35 días calendario, del 30/08/2026 al 03/10/2026) comprendió la construcción del núcleo transaccional del sistema en el servidor Node.js con Express y TypeScript, así como el modelado e implementación de las 30 tablas relacionales en MySQL 8.x con el motor InnoDB. En esta etapa se desarrollaron los endpoints de la API REST para el control de acceso basado en roles (RBAC), el envío de códigos de verificación OTP vía Nodemailer, la lógica de cotización algorítmica para servicios técnicos y la gestión del catálogo del e-commerce. La fase finaliza con las pruebas de integración del backend y el hito del MVP del servidor operativo.
 
 La Figura~\ref{fig:fase2-actividades} presenta las actividades correspondientes al desarrollo de la capa de datos y servidor, mientras que la Figura~\ref{fig:fase2-gantt} expone el Diagrama de Gantt de la Fase 2.
 
@@ -748,7 +846,7 @@ La Figura~\ref{fig:fase2-actividades} presenta las actividades correspondientes 
 
 \subsection{Fase 3: Frontend móvil y web (MVP)}
 
-La tercera fase representa el bloque de mayor carga de trabajo en el proyecto (40 días laborables, del 04/10/2026 al 12/11/2026). En ella se construyó simultáneamente la aplicación móvil nativa multiplataforma en Flutter (para clientes y técnicos independientes) y el panel web SPA en React 19 con Vite y TypeScript (para la administración central y las sucursales físicas). Se codificaron los módulos de autenticación, publicación de solicitudes, tablero de propuestas en tiempo real, seguimiento del ciclo de vida del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}), catálogo e-commerce con carrito de compra independiente por sucursal y el panel de auditoría.
+La tercera fase representa el bloque de mayor carga de trabajo en el proyecto (40 días calendario, del 04/10/2026 al 12/11/2026). En ella se construyó simultáneamente la aplicación móvil nativa multiplataforma en Flutter (para clientes y técnicos independientes) y el panel web SPA en React 19 con Vite y TypeScript (para la administración central y las sucursales físicas). Se codificaron los módulos de autenticación, publicación de solicitudes, tablero de propuestas en tiempo real, seguimiento del ciclo de vida del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}), catálogo e-commerce con carrito de compra independiente por sucursal y el panel de auditoría.
 
 Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la planificación de actividades y el Diagrama de Gantt correspondiente a la interfaz de usuario de las aplicaciones móvil y web.
 
@@ -774,7 +872,7 @@ Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la plani
 
 \subsection{Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
 
-La cuarta fase del cronograma (18 días laborables, del 13/11/2026 al 30/11/2026) se enfocó en la interconexión del sistema con servicios externos y comunicación bidireccional. Se configuró el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se integraron los mapas interactivos y la captura GPS con Google Maps SDK, finalizando con la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo.
+La cuarta fase del cronograma (18 días calendario, del 13/11/2026 al 30/11/2026) se enfocó en la interconexión del sistema con servicios externos y comunicación bidireccional. Se configuró el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se integraron los mapas interactivos y la captura GPS con Google Maps SDK, finalizando con la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo.
 
 La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración con proveedores externos, y la Figura~\ref{fig:fase4-gantt} representa el avance temporal en el Diagrama de Gantt.
 
@@ -800,7 +898,7 @@ La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración co
 
 \subsection{Fase 5: QA, correcciones y estabilización}
 
-La quinta fase (10 días laborables, del 01/12/2026 al 10/12/2026) estuvo dedicada al aseguramiento de la calidad del software (QA). Se ejecutó el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culmina con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}).
+La quinta fase (10 días calendario, del 01/12/2026 al 10/12/2026) estuvo dedicada al aseguramiento de la calidad del software (QA). Se ejecutó el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culmina con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}). \textit{Nota de correspondencia:} el Sprint 9 (22/11--15/12/2026) se ejecuta de manera transversal sobre el cierre de la Fase 4 (13--30/11/2026) y las Fases 5 y 6 (01--15/12/2026); las actividades formales de QA de la Fase 5 se concentran del 01 al 10/12/2026, en continuidad con el Sprint 8.
 
 A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de actividades de pruebas y depuración, mientras que la Figura~\ref{fig:fase5-gantt} expone el Diagrama de Gantt de la Fase 5.
 
@@ -826,7 +924,7 @@ A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de activi
 
 \subsection{Fase 6: Despliegue y entrega}
 
-La sexta y última fase del proyecto (5 días laborables, del 11/12/2026 al 15/12/2026) contempló la preparación de los entornos de producción en servidores VPS con contenedores Docker, la configuración del dominio web, certificados de seguridad SSL y variables de entorno cifradas. Se realizó la prueba de humo en el entorno desplegado, culminando el 15 de diciembre de 2026 con la validación final junto al Product Owner y la entrega formal del Producto Mínimo Viable (MVP).
+La sexta y última fase del proyecto (5 días calendario, del 11/12/2026 al 15/12/2026) contempló la preparación de los entornos de producción en servidores VPS con contenedores Docker, la configuración del dominio web, certificados de seguridad SSL y variables de entorno cifradas. Se realizó la prueba de humo en el entorno desplegado, culminando el 15 de diciembre de 2026 con la validación final junto al Product Owner y la entrega formal del Producto Mínimo Viable (MVP).
 
 Las Figuras~\ref{fig:fase6-actividades} y \ref{fig:fase6-gantt} concluyen el cronograma presentando las tareas de despliegue y el Diagrama de Gantt final de la Fase 6.
 

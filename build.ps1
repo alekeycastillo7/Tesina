@@ -39,6 +39,16 @@ function Invoke-Step {
         $ErrorActionPreference = $previous
     }
 
+    # MiKTeX devuelve código 1 solo por el recordatorio "no ha comprobado actualizaciones",
+    # aunque la compilación haya terminado correctamente. No lo tratamos como error.
+    if ($code -ne 0) {
+        $salida = ($output | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine
+        if ($salida -match 'So far, you have not checked for MiKTeX updates' -and
+            $salida -notmatch '(?m)^!|Fatal error|Emergency stop') {
+            $code = 0
+        }
+    }
+
     if ($code -ne 0) {
         Write-Host (($output | Select-Object -Last 40) -join [Environment]::NewLine) -ForegroundColor Red
         return $false
@@ -51,7 +61,7 @@ function Build-Pdf {
 
     $steps = @(
         @{ Exe = 'pdflatex.exe'; Args = @('-synctex=1', '-interaction=nonstopmode', '-file-line-error', $rootFile) },
-        @{ Exe = 'bibtex.exe';   Args = @([IO.Path]::GetFileNameWithoutExtension($Root)) },
+        @{ Exe = 'biber.exe';    Args = @([IO.Path]::GetFileNameWithoutExtension($Root)) },
         @{ Exe = 'pdflatex.exe'; Args = @('-synctex=1', '-interaction=nonstopmode', '-file-line-error', $rootFile) },
         @{ Exe = 'pdflatex.exe'; Args = @('-synctex=1', '-interaction=nonstopmode', '-file-line-error', $rootFile) }
     )

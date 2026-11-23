@@ -5,7 +5,7 @@
 
 \subsection{Proceso actual de la Empresa – sin la intervención del Software}
 
-El presente apartado describe el proceso de solicitud, negociación y ejecución del soporte técnico informático en Servicio Técnico J\&P \textbf{sin la intervención del software propuesto}. Su representación se elaboró a partir de la observación del flujo presencial de atención y del levantamiento de información con la empresa. Cabe precisar que, si bien existe una propuesta técnica previa de intermediación digital \cite{dimitrijevich2025}, esta no se encuentra implementada operativamente; por ello, el diagnóstico se realiza sobre el proceso real vigente.
+El presente apartado describe el proceso de solicitud, negociación y ejecución del soporte técnico informático en Servicio Técnico J\&P \textbf{sin la intervención del software propuesto}. Su representación se elaboró a partir de la observación del flujo presencial de atención y del levantamiento de información con la empresa. Cabe precisar que, si bien existe una propuesta técnica previa de intermediación digital \parencite{dimitrijevich2025}, esta no se encuentra implementada operativamente; por ello, el diagnóstico se realiza sobre el proceso real vigente.
 
 El diagrama organiza las actividades principalmente entre el \textbf{cliente}, el \textbf{personal de atención} (responsable de tienda) y, cuando corresponde, el \textbf{técnico} asignado de manera informal. El flujo comprende la consulta inicial del servicio, el relevamiento de requerimientos, la estimación manual del precio, la aceptación o rechazo del cliente y, en caso favorable, la coordinación verbal de la fecha y hora de atención.
 
@@ -42,24 +42,24 @@ Asimismo, la ausencia de un control formal de agenda, de validación de identida
 \centering
 \caption{Lista de causas identificadas}
 \label{tab:lista-causas}
-\begin{tabular}{lp{12cm}}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{p{1.2cm}X p{4.6cm}}
 \toprule
-\textbf{Código} & \textbf{Identificación de las causas} \\
+\textbf{Código} & \textbf{Identificación de las causas} & \textbf{Alcance} \\
 \midrule
-CA1 & Falta de cotización automática. \\
-CA2 & Asignación rígida de técnicos / falta de negociación cliente--técnico. \\
-CA3 & Deficiente trazabilidad de los estados del servicio. \\
-CA4 & Falta de agenda y calendario de citas. \\
-CA5 & Ausencia de validación de identidad del técnico. \\
-CA6 & Falta de comunicación directa mediante chat. \\
-CA7 & Ausencia de catálogo de productos y control de stock. \\
-CA8 & Precios sin considerar distancia y prioridad. \\
+CA1 & Falta de cotización automática dinámica. & Integra la cotización manual y la ausencia de precios según distancia y prioridad. \\
+CA2 & Asignación rígida y falta de negociación/comunicación directa. & Integra la asignación informal, la limitación de negociación y la falta de chat directo. \\
+CA3 & Deficiente trazabilidad de los estados del servicio. & Seguimiento dependiente de llamadas y mensajes informales. \\
+CA4 & Falta de agenda y calendario de citas. & Coordinación verbal sin disponibilidad centralizada. \\
+CA5 & Ausencia de validación de identidad del técnico. & Verificación documental informal antes de la atención. \\
+CA6 & Ausencia de catálogo de productos y control de stock. & Consulta manual de productos y existencias por sucursal. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
-\textit{Nota.} Se muestra una lista de causas identificadas mediante código de identificación. Elaboración propia.
+\textit{Nota.} Las causas complementarias del diagnóstico se consolidaron en seis categorías para evitar duplicidad en la priorización y en la estimación de reprocesos. Elaboración propia.
 \end{flushleft}
 
 \section{Análisis de la Causa Raíz que Genera el Problema}
@@ -95,14 +95,12 @@ Se encuestó a 35 personas entre personal de Servicio Técnico J\&P y clientes f
 \toprule
 \textbf{Código} & \textbf{Identificación de las causas} & \textbf{\begin{tabular}[c]{@{}c@{}}Siempre\\ (4)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Casi siempre\\ (3)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Algunas veces\\ (2)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Nunca\\ (1)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Total\\ N\end{tabular}} \\
 \midrule
-CA1 & ¿Cómo calificas la falta de cotización automática? & 4 & 2 & 1 & 0 & 7 \\
-CA2 & ¿Cómo calificas la asignación rígida de técnicos / falta de negociación cliente--técnico? & 3 & 2 & 1 & 0 & 6 \\
+CA1 & ¿Cómo calificas la falta de cotización automática dinámica, incluidos los precios según distancia y prioridad? & 5 & 3 & 1 & 0 & 9 \\
+CA2 & ¿Cómo calificas la asignación rígida y la falta de negociación/comunicación directa? & 4 & 3 & 2 & 0 & 9 \\
 CA3 & ¿Cómo calificas la deficiente trazabilidad de los estados del servicio? & 3 & 1 & 1 & 0 & 5 \\
 CA4 & ¿Cómo calificas la falta de agenda y calendario de citas? & 2 & 2 & 1 & 0 & 5 \\
 CA5 & ¿Cómo calificas la ausencia de validación de identidad del técnico? & 2 & 1 & 1 & 0 & 4 \\
-CA6 & ¿Cómo calificas la falta de comunicación directa mediante chat? & 1 & 1 & 1 & 0 & 3 \\
-CA7 & ¿Cómo calificas la ausencia de catálogo de productos y control de stock? & 1 & 1 & 1 & 0 & 3 \\
-CA8 & ¿Cómo calificas los precios sin considerar distancia y prioridad? & 1 & 1 & 0 & 0 & 2 \\
+CA6 & ¿Cómo calificas la ausencia de catálogo de productos y control de stock? & 1 & 1 & 1 & 0 & 3 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -113,7 +111,7 @@ CA8 & ¿Cómo calificas los precios sin considerar distancia y prioridad? & 1 & 
 
 \subsection{Diagrama de Pareto en función al grado de las causas principales}
 
-A partir de la distribución de respuestas se consolidó la frecuencia de cada causa y se calculó el porcentaje acumulado. La Tabla~\ref{tab:priorizacion-pareto} y la Figura~\ref{fig:pareto} muestran las causas ordenadas de mayor a menor. Las cinco primeras acumulan el 77.14\,\% del total, valor cercano a la referencia del 80\,\%.
+A partir de la distribución de respuestas se consolidó la frecuencia de cada causa y se calculó el porcentaje acumulado. La Tabla~\ref{tab:priorizacion-pareto} y la Figura~\ref{fig:pareto} muestran las causas ordenadas de mayor a menor. Las cuatro primeras acumulan exactamente el 80.00\,\% del total, de modo que el corte prioritario coincide con la referencia del principio 80/20.
 
 \begin{table}[H]
 \centering
@@ -125,14 +123,12 @@ A partir de la distribución de respuestas se consolidó la frecuencia de cada c
 \toprule
 \textbf{Código} & \textbf{Problemas} & \textbf{N.° encuestado} & \textbf{\% acum.} & \textbf{Frec. acum.} & \textbf{Corte 80--20} \\
 \midrule
-CA1 & Falta de cotización automática & 7 & 20.00\% & 7 & 80\% \\
-CA2 & Asignación rígida de técnicos / falta de negociación cliente--técnico & 6 & 37.14\% & 13 & 80\% \\
-CA3 & Deficiente trazabilidad de los estados del servicio & 5 & 51.43\% & 18 & 80\% \\
-CA4 & Falta de agenda y calendario de citas & 5 & 65.71\% & 23 & 80\% \\
-CA5 & Ausencia de validación de identidad del técnico & 4 & 77.14\% & 27 & 80\% \\
-CA6 & Falta de comunicación directa mediante chat & 3 & 85.71\% & 30 & 80\% \\
-CA7 & Ausencia de catálogo de productos y control de stock & 3 & 94.29\% & 33 & 80\% \\
-CA8 & Precios sin considerar distancia y prioridad & 2 & 100.00\% & 35 & 80\% \\
+CA1 & Falta de cotización automática dinámica & 9 & 25.71\% & 9 & 80\% \\
+CA2 & Asignación rígida y falta de negociación/comunicación directa & 9 & 51.43\% & 18 & 80\% \\
+CA3 & Deficiente trazabilidad de los estados del servicio & 5 & 65.71\% & 23 & 80\% \\
+CA4 & Falta de agenda y calendario de citas & 5 & 80.00\% & 28 & 80\% \\
+CA5 & Ausencia de validación de identidad del técnico & 4 & 91.43\% & 32 & 80\% \\
+CA6 & Ausencia de catálogo de productos y control de stock & 3 & 100.00\% & 35 & 80\% \\
 \midrule
  & \textbf{Total} & \textbf{35} &  &  &  \\
 \bottomrule
@@ -185,25 +181,27 @@ y la pérdida anual como:
 \text{Pérdida anual} = \text{Pérdida mensual} \times 12
 \]
 
+La consolidación de causas complementarias no modifica el total de reprocesos: las horas de las causas fusionadas se suman dentro de la nueva categoría correspondiente. De este modo, la estimación total se mantiene en 78 horas mensuales, S/\,562.38 mensuales y S/\,6\,748.56 anuales.
+
 % ========================= CA1 =========================
-\subsubsection*{Causa 1 (CA1): Falta de cotización automática}
+\subsubsection*{Causa 1 (CA1): Falta de cotización automática dinámica}
 
 \textbf{Análisis cualitativo.}
-La cotización se elabora de forma manual a partir de la descripción verbal del cliente. El personal estima complejidad, posibles repuestos y tiempo de intervención sin un criterio estandarizado. Ello genera variabilidad de precios, demoras en la respuesta y reprocesos cuando el cliente observa inconsistencias o solicita una nueva estimación.
+La cotización se elabora de forma manual a partir de la descripción verbal del cliente. El personal estima complejidad, posibles repuestos y tiempo de intervención sin un criterio estandarizado. A ello se suma que el precio no incorpora de manera sistemática la distancia ni la prioridad del servicio, lo que genera variabilidad, desacuerdo con el cliente y reprocesos cuando se solicita una nueva estimación o se ajusta el monto.
 
 \textbf{Análisis cuantitativo.}
-Se estiman 14 horas mensuales dedicadas a elaborar, explicar y recalcular cotizaciones. A S/\,7.21 por hora, la pérdida asciende a S/\,100.94 mensuales y S/\,1\,211.28 anuales.
+Se estiman 19 horas mensuales: 14 para elaborar, explicar y recalcular cotizaciones y 5 para atender ajustes y reclamos por precios poco fundamentados. A S/\,7.21 por hora, la pérdida asciende a S/\,136.99 mensuales y S/\,1\,643.88 anuales.
 
 \begin{table}[H]
 \centering
-\caption{Pérdida económica por falta de cotización automática (CA1)}
-\label{tab:perdida-ca1}
+\caption{Desglose de la pérdida por cotización manual y recálculo de precios (CA1)}
+\label{tab:perdida-ca1-cotizacion}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabular}{p{6.2cm}ccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
 \midrule
-Cotización manual y recalculos & 14 & 7.21 & 100.94 \\
+Cotización, explicación y recálculo de precios & 14 & 7.21 & 100.94 \\
 \midrule
 \textbf{Pérdida anual} &  &  & \textbf{1\,211.28} \\
 \bottomrule
@@ -214,25 +212,47 @@ Cotización manual y recalculos & 14 & 7.21 & 100.94 \\
 \textit{Nota.} Pérdida mensual = \(14 \times 7{,}21\). Pérdida anual = \(100{,}94 \times 12\). Elaboración propia.
 \end{flushleft}
 
-% ========================= CA2 =========================
-\subsubsection*{Causa 2 (CA2): Asignación rígida de técnicos / falta de negociación cliente--técnico}
-
-\textbf{Análisis cualitativo.}
-La asignación del técnico depende del criterio informal del personal de tienda. No existe un mecanismo estructurado de propuestas ni de comparación entre técnicos cercanos. Ello reduce la flexibilidad de atención y favorece la pérdida de servicios cuando el cliente no encuentra una alternativa adecuada de inmediato.
-
-\textbf{Análisis cuantitativo.}
-Se estiman 16 horas mensuales por reasignaciones, coordinación informal y oportunidades no formalizadas. La pérdida es de S/\,115.36 al mes y S/\,1\,384.32 al año.
-
 \begin{table}[H]
 \centering
-\caption{Pérdida económica por asignación rígida y falta de negociación (CA2)}
-\label{tab:perdida-ca2}
+\caption{Desglose de la pérdida por ajustes y reclamos de precios (CA1)}
+\label{tab:perdida-ca1-precios}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabular}{p{6.2cm}ccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
 \midrule
-Reasignaciones y servicios no formalizados & 16 & 7.21 & 115.36 \\
+Ajustes y reclamos por precios inconsistentes & 5 & 7.21 & 36.05 \\
+\midrule
+\textbf{Pérdida anual} &  &  & \textbf{432.60} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Pérdida mensual = \(5 \times 7{,}21\). Pérdida anual = \(36{,}05 \times 12\). Elaboración propia.
+\end{flushleft}
+
+La suma de ambos componentes confirma que CA1 concentra 19 horas mensuales, S/\,136.99 mensuales y S/\,1\,643.88 anuales.
+
+% ========================= CA2 =========================
+\subsubsection*{Causa 2 (CA2): Asignación rígida y falta de negociación/comunicación directa}
+
+\textbf{Análisis cualitativo.}
+La asignación del técnico depende del criterio informal del personal de tienda. No existe un mecanismo estructurado de propuestas ni de comparación entre técnicos cercanos. Además, cliente y técnico no cuentan con un canal propio de comunicación, por lo que el personal de tienda debe intermediar llamadas y reenvíos. Estas condiciones reducen la flexibilidad de atención y favorecen la pérdida de servicios cuando no se encuentra una alternativa adecuada de inmediato.
+
+\textbf{Análisis cuantitativo.}
+Se estiman 23 horas mensuales: 16 por reasignaciones, negociación verbal y oportunidades no formalizadas, y 7 por intermediación de mensajes y reenvío de información. La pérdida es de S/\,165.83 al mes y S/\,1\,989.96 al año.
+
+\begin{table}[H]
+\centering
+\caption{Desglose de la pérdida por reasignaciones y negociación verbal (CA2)}
+\label{tab:perdida-ca2-asignacion}
+\footnotesize
+\begin{tabular}{p{6.2cm}ccc}
+\toprule
+\textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
+\midrule
+Reasignaciones, negociación verbal y servicios no formalizados & 16 & 7.21 & 115.36 \\
 \midrule
 \textbf{Pérdida anual} &  &  & \textbf{1\,384.32} \\
 \bottomrule
@@ -242,6 +262,28 @@ Reasignaciones y servicios no formalizados & 16 & 7.21 & 115.36 \\
 \begin{flushleft}
 \textit{Nota.} Pérdida mensual = \(16 \times 7{,}21\). Pérdida anual = \(115{,}36 \times 12\). Elaboración propia.
 \end{flushleft}
+
+\begin{table}[H]
+\centering
+\caption{Desglose de la pérdida por intermediación de mensajes (CA2)}
+\label{tab:perdida-ca2-comunicacion}
+\footnotesize
+\begin{tabular}{p{6.2cm}ccc}
+\toprule
+\textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
+\midrule
+Intermediación de mensajes y reenvíos & 7 & 7.21 & 50.47 \\
+\midrule
+\textbf{Pérdida anual} &  &  & \textbf{605.64} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{flushleft}
+\textit{Nota.} Pérdida mensual = \(7 \times 7{,}21\). Pérdida anual = \(50{,}47 \times 12\). Elaboración propia.
+\end{flushleft}
+
+La suma de ambos componentes confirma que CA2 concentra 23 horas mensuales, S/\,165.83 mensuales y S/\,1\,989.96 anuales.
 
 % ========================= CA3 =========================
 \subsubsection*{Causa 3 (CA3): Deficiente trazabilidad de los estados del servicio}
@@ -331,36 +373,7 @@ Verificaciones informales de identidad & 8 & 7.21 & 57.68 \\
 \end{flushleft}
 
 % ========================= CA6 =========================
-\subsubsection*{Causa 6 (CA6): Falta de comunicación directa mediante chat}
-
-\textbf{Análisis cualitativo.}
-La comunicación entre cliente y técnico ocurre por llamadas o mensajería externa, sin un canal controlado dentro del proceso. Ello dispersa la información, dificulta conservar el historial de la atención y genera interrupciones reiteradas al personal de tienda.
-
-\textbf{Análisis cuantitativo.}
-Se estiman 7 horas mensuales por intermediación de mensajes y reenvío de información. La pérdida es de S/\,50.47 al mes y S/\,605.64 al año.
-
-\begin{table}[H]
-\centering
-\caption{Pérdida económica por falta de comunicación directa mediante chat (CA6)}
-\label{tab:perdida-ca6}
-\footnotesize
-\begin{tabular}{p{7.2cm}ccc}
-\toprule
-\textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
-\midrule
-Intermediación de mensajes y reenvíos & 7 & 7.21 & 50.47 \\
-\midrule
-\textbf{Pérdida anual} &  &  & \textbf{605.64} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{flushleft}
-\textit{Nota.} Pérdida mensual = \(7 \times 7{,}21\). Pérdida anual = \(50{,}47 \times 12\). Elaboración propia.
-\end{flushleft}
-
-% ========================= CA7 =========================
-\subsubsection*{Causa 7 (CA7): Ausencia de catálogo de productos y control de stock}
+\subsubsection*{Causa 6 (CA6): Ausencia de catálogo de productos y control de stock}
 
 \textbf{Análisis cualitativo.}
 La consulta de productos, disponibilidad y precios se realiza de forma presencial o verbal, sin un catálogo digital ni control sistemático de stock. Ello limita la capacidad de venta de las sucursales y obliga a verificaciones manuales repetidas.
@@ -370,8 +383,8 @@ Se estiman 6 horas mensuales de consultas manuales de productos y existencias. L
 
 \begin{table}[H]
 \centering
-\caption{Pérdida económica por ausencia de catálogo y control de stock (CA7)}
-\label{tab:perdida-ca7}
+\caption{Pérdida económica por ausencia de catálogo y control de stock (CA6)}
+\label{tab:perdida-ca6}
 \footnotesize
 \begin{tabular}{p{7.2cm}ccc}
 \toprule
@@ -388,35 +401,6 @@ Consultas manuales de productos y stock & 6 & 7.21 & 43.26 \\
 \textit{Nota.} Pérdida mensual = \(6 \times 7{,}21\). Pérdida anual = \(43{,}26 \times 12\). Elaboración propia.
 \end{flushleft}
 
-% ========================= CA8 =========================
-\subsubsection*{Causa 8 (CA8): Precios sin considerar distancia y prioridad}
-
-\textbf{Análisis cualitativo.}
-Los precios no incorporan de manera sistemática la distancia ni el nivel de prioridad del servicio. Ello puede generar cobros inconsistentes, desacuerdo con el cliente y tiempo adicional de negociación para ajustar el monto.
-
-\textbf{Análisis cuantitativo.}
-Se estiman 5 horas mensuales de ajustes y reclamos asociados a precios poco fundamentados. La pérdida es de S/\,36.05 al mes y S/\,432.60 al año.
-
-\begin{table}[H]
-\centering
-\caption{Pérdida económica por precios sin distancia ni prioridad (CA8)}
-\label{tab:perdida-ca8}
-\footnotesize
-\begin{tabular}{p{7.2cm}ccc}
-\toprule
-\textbf{Descripción} & \textbf{Horas/mes} & \textbf{S//h} & \textbf{Mensual (S/)} \\
-\midrule
-Ajustes y reclamos por precios inconsistentes & 5 & 7.21 & 36.05 \\
-\midrule
-\textbf{Pérdida anual} &  &  & \textbf{432.60} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{flushleft}
-\textit{Nota.} Pérdida mensual = \(5 \times 7{,}21\). Pérdida anual = \(36{,}05 \times 12\). Elaboración propia.
-\end{flushleft}
-
 % ========================= RESUMEN =========================
 \subsubsection*{Resumen consolidado de pérdidas}
 
@@ -429,14 +413,12 @@ Ajustes y reclamos por precios inconsistentes & 5 & 7.21 & 36.05 \\
 \toprule
 \textbf{Código} & \textbf{Causa} & \textbf{Mensual (S/)} & \textbf{Anual (S/)} \\
 \midrule
-CA1 & Falta de cotización automática & 100.94 & 1\,211.28 \\
-CA2 & Asignación rígida / falta de negociación & 115.36 & 1\,384.32 \\
+CA1 & Falta de cotización automática dinámica & 136.99 & 1\,643.88 \\
+CA2 & Asignación rígida y falta de negociación/comunicación directa & 165.83 & 1\,989.96 \\
 CA3 & Deficiente trazabilidad de estados & 86.52 & 1\,038.24 \\
 CA4 & Falta de agenda y calendario de citas & 72.10 & 865.20 \\
 CA5 & Ausencia de validación de identidad & 57.68 & 692.16 \\
-CA6 & Falta de comunicación mediante chat & 50.47 & 605.64 \\
-CA7 & Ausencia de catálogo y control de stock & 43.26 & 519.12 \\
-CA8 & Precios sin distancia ni prioridad & 36.05 & 432.60 \\
+CA6 & Ausencia de catálogo y control de stock & 43.26 & 519.12 \\
 \midrule
  & \textbf{Total} & \textbf{562.38} & \textbf{6\,748.56} \\
 \bottomrule
