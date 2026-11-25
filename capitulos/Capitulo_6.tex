@@ -3,7 +3,7 @@
 
 \section{Beneficio técnico y/o económico esperado de la mejora}
 
-La puesta en producción del sistema multiplataforma para el proyecto \textit{Servicio Técnico J\&P} genera beneficios técnico-operativos directos e indirectos tanto para la empresa patrocinadora (J\&P Periféricos S.A.C. y sus sedes físicas) como para los actores clave del ecosistema (clientes finales, técnicos independientes verificados y personal administrativo). 
+La puesta en producción prevista del sistema multiplataforma para el proyecto \textit{Servicio Técnico J\&P} generará beneficios técnico-operativos directos e indirectos tanto para la empresa patrocinadora (J\&P Periféricos S.A.C. y sus sedes físicas) como para los actores clave del ecosistema (clientes finales, técnicos independientes verificados y personal administrativo). 
 
 A diferencia de la operativa manual tradicional evaluada en el Capítulo 3, la solución propuesta centraliza la gestión transaccional en una base de datos relacional MySQL 8.x, segrega el control de acceso basado en roles (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación bidireccional síncrona a un servidor WebSocket con Socket.IO. A continuación se desglosan los beneficios técnico-operativos y la viabilidad económica orientada a la eficiencia interna y al incremento de ventas por canal digital.
 
@@ -14,7 +14,7 @@ La implementación del sistema aporta las siguientes mejoras tangibles, respondi
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Formalización digital y cotización algorítmica paramétrica (CA1):} El cliente registra su solicitud adjuntando fotos de la avería, descripción y ubicación GPS nativa. El sistema calcula un precio sugerido considerando las tarifas base promedio de la zona ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado ($P_{\text{mercado}}$), la distancia espacial mediante la fórmula de Haversine y un multiplicador por nivel de urgencia. Se aplica estrictamente la regla anti-1 sol: $\text{Margen Mínimo} = \max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y $\text{Margen Máximo} = \text{Precio Estimado} \times 1.40$, erradicando ofertas irrisorias y cobros desproporcionados.
     
-    \item \textbf{Negociación síncrona tipo inDrive sin asignación rígida (CA2):} Reemplaza la asignación manual por parte del personal de tienda. Permite a los técnicos verificados y tiendas de la red dentro de un radio de 15 km enviar ofertas o contrapropuestas justificadas ($\pm 25\%$). El cliente visualiza en tiempo real la reputación, fotos y certificados validados antes de aceptar.
+    \item \textbf{Negociación síncrona tipo inDrive sin asignación rígida (CA2):} Reemplaza la asignación manual por parte del personal de tienda. Permite a los técnicos verificados y tiendas de la red dentro de un radio de 15 km enviar ofertas o contrapropuestas justificadas ($-25$\,\% a $+40$\,\%). El cliente visualiza en tiempo real la reputación, fotos y certificados validados antes de aceptar.
     
     \item \textbf{Despacho geográfico eficiente sin servicios de pago por uso:} Mediante WebSockets y eventos de red, el servidor notifica instantáneamente la nueva solicitud a los dispositivos móviles dentro del radio de alcance de 15 km (calculado mediante la fórmula de Haversine con el GPS nativo del dispositivo), optimizando los tiempos de llegada sin generar costos de licencias comerciales de mapas.
     
@@ -170,4 +170,4 @@ Transformando el resultado a meses y días naturales:
     \item $0.81 \text{ meses} \times 30 \text{ días/mes} = 24.3 \text{ días} \rightarrow 24 \text{ días}$
 \end{itemize}
 
-\textbf{Interpretación del amortizamiento:} La inversión inicial del proyecto se recupera íntegramente en \textbf{11 meses y 24 días}. Esto garantiza que el proyecto amortiza el 100 \% del capital invertido dentro del primer año fiscal de operaciones, generando utilidades líquidas continuas a partir del doceavo mes.
+\textbf{Interpretación del amortizamiento:} Se prevé que la inversión inicial del proyecto se recupere íntegramente en \textbf{11 meses y 24 días}. Esto garantizaría que el proyecto amortice el 100 \% del capital invertido dentro del primer año fiscal de operaciones, generando utilidades líquidas continuas a partir del doceavo mes.

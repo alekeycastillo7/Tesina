@@ -58,13 +58,13 @@ Desarrollador junior & Jose Orlando Castillo Maita & Apoya en la construcción d
 
 \subsubsection{Eventos de Scrum}
 
-A lo largo del ciclo de desarrollo se ejecutaron los siguientes eventos:
+A lo largo del ciclo de desarrollo se han ejecutado los siguientes eventos:
 
 \begin{itemize}
-    \item \textbf{Sprint Planning:} al inicio de cada sprint se seleccionaron las historias prioritarias del Product Backlog y se comprometió el Sprint Backlog.
+    \item \textbf{Sprint Planning:} al inicio de cada sprint se seleccionan las historias prioritarias del Product Backlog y se compromete el Sprint Backlog.
     \item \textbf{Daily Scrum:} sincronizaciones breves para reportar avance, trabajo en curso e impedimentos, actualizando el tablero en Jira.
-    \item \textbf{Sprint Review:} al cierre del sprint se presentó el incremento al Product Owner para validar criterios de aceptación.
-    \item \textbf{Sprint Retrospective:} el equipo identificó mejoras de proceso para el siguiente ciclo.
+    \item \textbf{Sprint Review:} al cierre del sprint se presenta el incremento al Product Owner para validar criterios de aceptación.
+    \item \textbf{Sprint Retrospective:} el equipo identifica mejoras de proceso para el siguiente ciclo.
 \end{itemize}
 
 \subsubsection{Artefactos y herramienta de gestión}
@@ -95,7 +95,7 @@ A continuación se presentan las capturas detalladas de la planificación y dist
     \label{fig:jira-sprint-1}
 \end{figure}
 \begin{flushleft}
-\textit{Nota.} Detalle de tareas de la epopeya de seguridad y arquitectura base en Jira Software. Elaboración propia.
+\textit{Nota.} Detalle de tareas de la épica de seguridad y arquitectura base en Jira Software. Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
@@ -270,7 +270,7 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 
 \subsubsection{Product Backlog}
 
-El Product Backlog se estructuró a lo largo de nueve sprints de desarrollo, acumulando un total de 57 actividades compuestas por 41 historias de usuario, 13 tareas técnicas, 3 correcciones de errores (bugs) y 2 actividades de documentación formal. Estas actividades se organizan de forma modular en seis épicas (identificadas en Jira Software bajo los códigos del proyecto \texttt{JYP-1} al \texttt{JYP-6}).
+El Product Backlog se estructuró a lo largo de nueve sprints de desarrollo, acumulando un total de 57 actividades compuestas por 41 historias de usuario, 11 tareas técnicas, 3 correcciones de errores (bugs) y 2 actividades de documentación formal. Estas actividades se organizan de forma modular en seis épicas (identificadas en Jira Software bajo los códigos del proyecto \texttt{JYP-1} al \texttt{JYP-6}).
 
 La épica de \textit{Acceso, roles y seguridad} (\texttt{JYP-1}) concentra 13 actividades debido a que los dos primeros sprints priorizan el establecimiento formal de la identidad y permisos de los actores del sistema antes de procesar operaciones de negocio. Por su parte, la épica de \textit{Administración, calificación y QA} (\texttt{JYP-6}) se extendió a 15 actividades para abarcar el cierre integral del proyecto, incorporando el plan de pruebas, la corrección de observaciones, la preparación del entorno de servidor, el despliegue del sistema y la entrega formal del MVP en el Sprint 9. La Tabla~\ref{tab:epicas} presenta la distribución de épicas y su volumen de actividades asociadas.
 
@@ -384,7 +384,7 @@ JYP-74 & Validación con el Product Owner y entrega formal del MVP & Historia & 
 
 \vspace{-1.0em}
 \begin{flushleft}
-\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (24 nov -- 15 dic). Elaboración propia.
+\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (22 nov -- 15 dic). Elaboración propia.
 \end{flushleft}
 
 \subsection{Seguimiento y verificación de la mejora}
@@ -395,11 +395,11 @@ Los criterios de aceptación especifican las condiciones funcionales y operativa
 
 \begin{itemize}
     \item La historia de usuario o tarea funciona adecuadamente integrada en el entorno de prueba y satisface la totalidad de sus criterios de aceptación.
-    \item Las validaciones de datos, los permisos de seguridad y el control de acceso basado en roles (RBAC) se han comprobado en la aplicación móvil, la plataforma web y el servidor backend.
-    \item El análisis de código fuente mediante herramientas de revisión estática (SonarQube) no reporta defectos bloqueantes ni vulnerabilidades críticas, manteniendo la estabilidad del código.
-    \item Las pruebas aplicables del flujo de soporte técnico (publicación, negociación, cotización y trazabilidad) y del módulo comercial tienen resultados reproducibles y no existen defectos bloqueantes para el recorrido comprometido.
-    \item Los eventos de comunicación en tiempo real (Socket.IO) y la integración de la pasarela de pagos (Culqi) para productos se han verificado mediante ejecuciones controladas en ambiente de prueba.
-    \item Se conservan las evidencias técnicas necesarias (registros de auditoría, capturas de pantalla y documentación en Jira Software) para demostrar el resultado obtenido.
+    \item Las validaciones de datos, los permisos de seguridad y el control de acceso basado en roles (RBAC) deben comprobarse en la aplicación móvil, la plataforma web y el servidor backend.
+    \item El análisis de código fuente mediante herramientas de revisión estática (SonarQube) no debe reportar defectos bloqueantes ni vulnerabilidades críticas, manteniendo la estabilidad del código.
+    \item Las pruebas aplicables del flujo de soporte técnico (publicación, negociación, cotización y trazabilidad) y del módulo comercial deben tener resultados reproducibles y no deben existir defectos bloqueantes para el recorrido comprometido.
+    \item Los eventos de comunicación en tiempo real (Socket.IO) y la integración de la pasarela de pagos (Culqi) para productos deben verificarse mediante ejecuciones controladas en ambiente de prueba.
+    \item Se conservarán las evidencias técnicas necesarias (registros de auditoría, capturas de pantalla y documentación en Jira Software) para demostrar el resultado esperado.
 \end{itemize}
 
 La revisión del producto junto con la validación de los criterios de aceptación por parte del Product Owner permitirá confirmar la utilidad, el alcance y la conformidad de cada incremento entregado.
@@ -812,16 +812,6 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/01_splash.png}
-    \caption{Pantalla de inicio (splash) de la aplicación móvil}
-    \label{fig:mov-aut-01}
-\end{figure}
-\begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
     \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/02_tipo_de_cuenta.png}
     \caption{Selección del tipo de cuenta en la aplicación móvil}
     \label{fig:mov-aut-02}
@@ -947,16 +937,6 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
     \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/05_checkout.png}
     \caption{Checkout y pago con Culqi en la aplicación móvil}
     \label{fig:mov-cli-05}
-\end{figure}
-\begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/06_pedido_confirmado.png}
-    \caption{Confirmación de pedido en la aplicación móvil}
-    \label{fig:mov-cli-06}
 \end{figure}
 \begin{flushleft}
     \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
@@ -1495,7 +1475,7 @@ Las claves de API de Culqi, secretos JWT y credenciales SMTP se gestionan median
 
 \section{Recursos técnicos para la implementación de la mejora}
 
-Para el desarrollo, codificación, prototipado y posterior despliegue del sistema \textit{Servicio Técnico J\&P}, se utilizaron estaciones de trabajo portátiles asignadas a cada integrante del equipo Scrum, así como herramientas de diseño asistido, servicios de gestión en la nube y entornos de contenedorización para el empaquetado final. Las Tablas 4.2 y 4.3 detallan los recursos empleados.
+Para el desarrollo, codificación, prototipado y posterior despliegue del sistema \textit{Servicio Técnico J\&P}, se utilizaron estaciones de trabajo portátiles asignadas a cada integrante del equipo Scrum, así como herramientas de diseño asistido, servicios de gestión en la nube y entornos de contenedorización para el empaquetado final. Las Tablas 4.6 y 4.7 detallan los recursos empleados.
 
 \begin{table}[H]
     \centering
@@ -1562,11 +1542,11 @@ Este flujo reemplaza la asignación rígida de técnicos y la falta de negociaci
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Registro y publicación de la solicitud:} El cliente inicia sesión en la aplicación móvil o web y valida su token de acceso JWT. Cuando requiere un servicio técnico, registra la solicitud adjuntando categoría de avería, descripción del problema, fotografías del equipo y ubicación GPS. El sistema ejecuta el cotizador algorítmico, que combina el promedio de tarifas base declaradas por los técnicos de la zona para esa especialidad ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado registrado en la tabla \texttt{ReferenciaPrecioMercado} ($P_{\text{mercado}}$), la distancia calculada mediante la fórmula de Haversine desde el punto del servicio hasta las bases técnicas más cercanas, y un multiplicador de urgencia (Baja/Normal: 1.0x, Alta: 1.25x, Urgente: 1.50x). Como resultado, el sistema devuelve un precio sugerido con rango mínimo y máximo aplicando la regla anti-1 sol: el margen mínimo es $\max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y el margen máximo es $\text{Precio Estimado} \times 1.40$. El cliente ajusta el presupuesto dentro de este intervalo y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}.
     \item \textbf{Notificación geográfica en tiempo real:} El backend busca técnicos independientes y tiendas verificadas con disponibilidad activada (\texttt{disponible = 1}) dentro de un radio de cobertura de 15 km, calculando la distancia mediante la fórmula de Haversine entre las coordenadas del cliente y los técnicos. Se emite el evento Socket.IO \texttt{service:new\_request} a los dispositivos móviles y web dentro del área de alcance, utilizando las salas \texttt{user\_<id>} y \texttt{role\_tecnico} para dirigir la notificación únicamente a los usuarios relevantes.
-    \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($\pm 25\%$). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
+    \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($-25$\,\% a $+40$\,\%). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
     \item \textbf{Aceptación y desbloqueo del chat:} El cliente acepta la oferta de su elección. La solicitud pasa al estado \texttt{ASIGNADO}, se fija el \texttt{Tecnico\_id} o \texttt{Sucursal\_id} responsable y se registra el \texttt{precio\_final} acordado. Las demás ofertas pasan al estado \texttt{RECHAZADA}. Se crea y activa la sala de chat (\texttt{ChatSala}) asociada a la solicitud con el campo \texttt{chat\_habilitado = 1}, desbloqueando la comunicación síncrona entre cliente y proveedor asignado. El backend emite el evento \texttt{service:offer\_accepted} al proveedor ganador para notificarle la asignación.
     \item \textbf{Ejecución del servicio a domicilio:} El proveedor asignado actualiza los estados operativos de forma secuencial y controlada. Primero marca \texttt{EN\_CAMINO} con trazabilidad GPS en vivo mediante el evento \texttt{technician:location\_update}. Al llegar a la puerta del cliente, marca \texttt{EN\_PUNTO}, lo que activa una cuenta regresiva visible de espera de 10 minutos para evitar tiempos muertos. El cliente confirma el inicio efectivo de la labor (\texttt{EN\_DIAGNOSTICO}), y ambas partes validan el avance mediante doble confirmación para pasar a \texttt{EN\_PROGRESO}. Finalmente, el proveedor marca el trabajo como \texttt{COMPLETADO} y se registra la \texttt{fecha\_completada}.
     \item \textbf{Pago directo y calificación mutua:} El pago del servicio se realiza directamente entre cliente y proveedor fuera de la plataforma (efectivo, Yape o Plin), sin intervención de Culqi, tal como ocurre en el modelo inDrive. Al concluir, el cliente califica al proveedor y el proveedor califica al cliente en una escala de 1 a 5 estrellas con reseña opcional. El sistema actualiza los campos \texttt{calificacion\_promedio} y \texttt{total\_calificaciones} en la tabla \texttt{Usuario}, calculando la calificación efectiva como el promedio menos los puntos de penalización acumulados.
-    \item \textbf{Cancelación con penalización:} Si alguna de las partes cancela el servicio después de la aceptación, debe ingresar obligatoriamente un motivo detallado de al menos 10 caracteres. El sistema registra la penalización en la tabla \texttt{PenalizacionCancelacion}, resta 0.20 estrellas a la calificación promedio del usuario responsable y suma uno a su contador de cancelaciones (\texttt{total\_cancelaciones}). Esta información es visible para el administrador en el panel web y el proveedor liberado queda disponible inmediatamente para otras solicitudes mediante el evento \texttt{service:cancelled}.
+    \item \textbf{Cancelación con penalización:} Si alguna de las partes cancela el servicio después de la aceptación, debe ingresar obligatoriamente un motivo detallado de al menos 10 caracteres. El sistema registra la penalización en la tabla \texttt{PenalizacionCancelacion}, resta 0.20 estrellas a la calificación promedio del usuario responsable, reducción que se aplica una única vez por evento de cancelación, y suma uno a su contador de cancelaciones (\texttt{total\_cancelaciones}). Esta información es visible para el administrador en el panel web y el proveedor liberado queda disponible inmediatamente para otras solicitudes mediante el evento \texttt{service:cancelled}.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -1627,7 +1607,7 @@ Este flujo centraliza en el administrador, acceso exclusivo desde el entorno web
 
 Para la planificación, programación y seguimiento del proyecto de software \textit{Servicio Técnico J\&P}, se utilizó la herramienta de gestión de proyectos Microsoft Project. En dicho entorno se registraron las 42 actividades distribuidas en 6 fases operativas, asignando los responsables por rol técnico, estimando las duraciones en días calendario y estableciendo la secuencia lógica de precedencias (secuencialidad fin a inicio y solapamientos controlados). 
 
-El proyecto contempla una duración total de 136 días calendario continuos, iniciando formalmente el 2 de agosto de 2026 y concluyendo el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se desarrollaron durante la segunda quincena de noviembre; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedaron programados para la primera quincena de diciembre de 2026.
+El proyecto contempla una duración total de 136 días calendario continuos, iniciando formalmente el 2 de agosto de 2026 y con cierre previsto para el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se vienen desarrollando durante la segunda quincena de noviembre y se completarán antes del 30 de ese mes; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedan programados para la primera quincena de diciembre de 2026.
 
 Las Figuras~\ref{fig:fase1-actividades} a \ref{fig:fase6-gantt} presentan el desglose detallado del cronograma de ejecución por fases. Para cada una de las 6 fases del proyecto se exhibe secuencialmente la tabla de actividades con sus duraciones, fechas de inicio, fechas de fin y porcentaje de avance a la fecha de corte, seguida de su correspondiente Diagrama de Gantt exportado desde Microsoft Project.
 
@@ -1737,7 +1717,7 @@ Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la plani
 
 \subsection{Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
 
-La cuarta fase del cronograma (18 días calendario, del 13/11/2026 al 30/11/2026) se enfocó en la interconexión del sistema con servicios externos y comunicación bidireccional. Se configuró el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se integraron los mapas interactivos y la captura GPS con Google Maps SDK, finalizando con la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo.
+La cuarta fase del cronograma (18 días calendario, del 13/11/2026 al 30/11/2026) se enfoca en la interconexión del sistema con servicios externos y comunicación bidireccional y se encuentra actualmente en ejecución. Se ha configurado el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se han integrado los mapas interactivos y la captura GPS con Google Maps SDK, y se prevé completar la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo antes del 30 de noviembre de 2026.
 
 La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración con proveedores externos, y la Figura~\ref{fig:fase4-gantt} representa el avance temporal en el Diagrama de Gantt.
 
@@ -1763,7 +1743,7 @@ La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración co
 
 \subsection{Fase 5: QA, correcciones y estabilización}
 
-La quinta fase (10 días calendario, del 01/12/2026 al 10/12/2026) estuvo dedicada al aseguramiento de la calidad del software (QA). Se ejecutó el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culmina con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}). \textit{Nota de correspondencia:} el Sprint 9 (22/11--15/12/2026) se ejecuta de manera transversal sobre el cierre de la Fase 4 (13--30/11/2026) y las Fases 5 y 6 (01--15/12/2026); las actividades formales de QA de la Fase 5 se concentran del 01 al 10/12/2026, en continuidad con el Sprint 8.
+La quinta fase (10 días calendario, del 01/12/2026 al 10/12/2026) estará dedicada al aseguramiento de la calidad del software (QA). Se ejecutará el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culminará con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}). \textit{Nota de correspondencia:} el Sprint 9 (22/11--15/12/2026) se ejecutará de manera transversal sobre el cierre de la Fase 4 (13--30/11/2026) y las Fases 5 y 6 (01--15/12/2026); las actividades formales de QA de la Fase 5 se concentrarán del 01 al 10/12/2026, en continuidad con el Sprint 8.
 
 A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de actividades de pruebas y depuración, mientras que la Figura~\ref{fig:fase5-gantt} expone el Diagrama de Gantt de la Fase 5.
 
@@ -1789,7 +1769,7 @@ A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de activi
 
 \subsection{Fase 6: Despliegue y entrega}
 
-La sexta y última fase del proyecto (5 días calendario, del 11/12/2026 al 15/12/2026) contempló la preparación de los entornos de producción en servidores VPS con contenedores Docker, la configuración del dominio web, certificados de seguridad SSL y variables de entorno cifradas. Se realizó la prueba de humo en el entorno desplegado, culminando el 15 de diciembre de 2026 con la validación final junto al Product Owner y la entrega formal del Producto Mínimo Viable (MVP).
+La sexta y última fase del proyecto (5 días calendario, del 11/12/2026 al 15/12/2026) contempla la preparación de los entornos de producción en servidores VPS con contenedores Docker, la configuración del dominio web, certificados de seguridad SSL y variables de entorno cifradas. Se realizará la prueba de humo en el entorno desplegado y se prevé culminar el 15 de diciembre de 2026 con la validación final junto al Product Owner y la entrega formal del Producto Mínimo Viable (MVP).
 
 Las Figuras~\ref{fig:fase6-actividades} y \ref{fig:fase6-gantt} concluyen el cronograma presentando las tareas de despliegue y el Diagrama de Gantt final de la Fase 6.
 
