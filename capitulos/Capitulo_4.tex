@@ -5,9 +5,9 @@
 
 El plan de acción organiza el diseño, desarrollo, integración y validación de un sistema multiplataforma de intermediación digital para la atención y asignación de solicitudes de soporte técnico a domicilio, orientado a Servicio Técnico J\&P. La propuesta atiende las causas identificadas en el capítulo anterior mediante un flujo bidireccional de contratación, cotización referencial, control de agenda, validación de identidad del técnico, trazabilidad de estados del servicio y un módulo comercial de sucursales con catálogo y pago digital exclusivo para productos.
 
-El trabajo se concentra en un producto mínimo viable (MVP) orientado a los perfiles de cliente, técnico independiente, sucursal/tienda y administrador. Se parte de la propuesta técnica previa de intermediación GIS móvil \parencite{dimitrijevich2025}, cuyas limitaciones de diseño se corrigen y amplían en la presente mejora. Las actividades programadas comprenden el levantamiento y priorización de requerimientos, el modelado de base de datos, el desarrollo del backend y de los clientes móvil y web, la integración de geolocalización y comunicación en tiempo real, las pruebas funcionales y la preparación de la entrega documental.
+El trabajo se concentra en un producto mínimo viable (MVP) orientado a los perfiles de cliente, técnico independiente, sucursal/tienda y administrador. Se parte de la propuesta técnica previa de intermediación GIS móvil \parencite{dimitrijevich2025}, desarrollada en el proyecto anterior pero no implementada operativamente en la empresa, cuyas limitaciones de diseño se corrigen y amplían en la presente mejora. Las actividades programadas comprenden el levantamiento y priorización de requerimientos, el modelado de base de datos, el desarrollo del backend y de los clientes móvil y web, la integración de geolocalización y comunicación en tiempo real, las pruebas funcionales y la preparación de la entrega documental.
 
-La identificación formal del proyecto, su propósito, objetivos, alcance, presupuesto, duración y firmas de aprobación se consignan en el \hyperref[anexo:acta]{Anexo 3: Acta de Constitución del Proyecto (Aprobación Formal y Firmas)}, al que se remite el presente capítulo para dar por autorizada la propuesta técnica.
+La identificación formal del proyecto, su propósito, objetivos, alcance, presupuesto, duración y firmas de aprobación se consignan en el \hyperref[anexo:acta]{Anexo 4: Acta de Constitución del Proyecto (Aprobación Formal y Firmas)}, al que se remite el presente capítulo para dar por autorizada la propuesta técnica.
 
 Para la ejecución del plan se adopta el marco de trabajo \textbf{Scrum}, por su enfoque iterativo e incremental, la priorización continua del backlog y la entrega de incrementos verificables al final de cada sprint. De manera complementaria, se utiliza un tablero \textbf{Kanban} para visualizar el flujo de trabajo (por hacer, en progreso, en prueba y terminado) y controlar el límite de trabajo en curso. Esta combinación permite mantener visibilidad del avance, reducir bloqueos y alinear cada incremento con las causas prioritarias del diagnóstico.
 
@@ -15,7 +15,7 @@ En términos operativos, el plan de acción contempla las siguientes líneas de 
 \begin{itemize}
     \item formalización del alcance, roles y criterios de aceptación del MVP;
     \item elaboración del product backlog y de los sprint backlog a partir de las causas prioritarias;
-    \item implementación de la arquitectura cliente--servidor (Flutter, React, Node.js, MySQL);
+    \item implementación de la arquitectura cliente-servidor (Flutter, React, Node.js, MySQL);
     \item desarrollo de los módulos de solicitud, propuesta, agenda, chat controlado, trazabilidad y catálogo de sucursales;
     \item integración de autenticación segura, geolocalización de técnicos cercanos y eventos en tiempo real;
     \item pruebas de funcionalidad, corrección de observaciones y consolidación de la documentación técnica.
@@ -142,7 +142,7 @@ A continuación se presentan las capturas detalladas de la planificación y dist
 
 El desarrollo del sistema se organizó en nueve sprints programados entre el 2 de agosto y el 15 de diciembre de 2026. El orden sintáctico y cronológico sigue de forma estricta el recorrido real de la información en el proceso de soporte técnico a domicilio y comercio electrónico de sucursales: inicia con la arquitectura base, autenticación y gestión de usuarios; avanza hacia la publicación de solicitudes, negociación de propuestas y cierre de tratos; continúa con la cotización referencial, agendamiento y trazabilidad operativa; integra la comunicación síncrona y notificaciones; incorpora la gestión multi-sucursal y catálogo de productos; habilita la pasarela de pagos para el checkout; y concluye con el módulo administrativo, aseguramiento de calidad (QA) y el despliegue final del Producto Mínimo Viable (MVP).
 
-Esta secuenciación atiende de manera directa y prioritaria las cuatro causas que alcanzan el corte del 80\,\% en el diagrama de Pareto (Capítulo 3): la falta de cotización automática dinámica, incluidos precios según distancia y prioridad (\textbf{CA1}); la asignación rígida con falta de negociación y comunicación directa (\textbf{CA2}); la deficiente trazabilidad del estado del servicio (\textbf{CA3}); y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos.
+Esta secuenciación atiende de manera directa y prioritaria las cuatro causas que, con 28 de las 35 menciones (80.00\,\%), alcanzan el corte del diagrama de Pareto (Capítulo III): la falta de cotización automática dinámica, incluidos precios según distancia y prioridad (\textbf{CA1}); la asignación rígida con falta de negociación y comunicación directa (\textbf{CA2}); la deficiente trazabilidad del estado del servicio (\textbf{CA3}); y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos.
 
 La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objetivos específicos y el volumen de actividades comprometidas por cada ciclo de trabajo.
 
@@ -156,22 +156,22 @@ La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objeti
 \toprule
 \textbf{Sprint} & \textbf{Duración} & \textbf{Objetivo del sprint} & \textbf{Act.} \\
 \midrule
-Sprint 1: Fundación y acceso & 02/08 -- 15/08/2026 & Configurar el monorepo y habilitar el registro e inicio de sesión del cliente mediante JWT. & 6 \\
-Sprint 2: Perfiles y roles & 16/08 -- 29/08/2026 & Completar el registro de técnicos y sucursales, verificación OTP, recuperación de clave y gestión de perfil. & 7 \\
-Sprint 3: Solicitudes y propuestas & 30/08 -- 12/09/2026 & Implementar la publicación de solicitudes, envío e intercambio de propuestas y la aceptación del servicio. & 7 \\
-Sprint 4: Agenda, cotización y trazabilidad & 13/09 -- 26/09/2026 & Desarrollar el cotizador referencial, la agenda técnica, la trazabilidad de estados y la geolocalización. & 6 \\
-Sprint 5: Chat y tiempo real & 27/09 -- 10/10/2026 & Integrar Socket.IO para chat síncrono móvil/web y notificaciones push, restringido hasta la confirmación del trato. & 6 \\
-Sprint 6: Sucursales y catálogo & 11/10 -- 24/10/2026 & Habilitar el panel de gestión para sucursales, catálogo de repuestos/equipos, inventario y marketplace. & 5 \\
-Sprint 7: Pedidos y pagos & 25/10 -- 07/11/2026 & Implementar el carrito de compras, integración de pasarela Culqi para productos y seguimiento de pedidos. & 4 \\
-Sprint 8: Cierre, calificación y QA & 08/11 -- 21/11/2026 & Configurar reglas de cierre de servicio, sistema de valoraciones, panel administrativo y corrección de observaciones. & 7 \\
-Sprint 9: QA, despliegue y entrega & 22/11 -- 15/12/2026 & Ejecutar pruebas integrales de estrés/seguridad, depuración final, despliegue en servidor y entrega del MVP. & 9 \\
+Sprint 1: Fundación y acceso & 02/08 - 15/08/2026 & Configurar el monorepo y habilitar el registro e inicio de sesión del cliente mediante JWT. & 6 \\
+Sprint 2: Perfiles y roles & 16/08 - 29/08/2026 & Completar el registro de técnicos y sucursales, verificación OTP, recuperación de clave y gestión de perfil. & 7 \\
+Sprint 3: Solicitudes y propuestas & 30/08 - 12/09/2026 & Implementar la publicación de solicitudes, envío e intercambio de propuestas y la aceptación del servicio. & 7 \\
+Sprint 4: Agenda, cotización y trazabilidad & 13/09 - 26/09/2026 & Desarrollar el cotizador referencial, la agenda técnica, la trazabilidad de estados y la geolocalización. & 6 \\
+Sprint 5: Chat y tiempo real & 27/09 - 10/10/2026 & Integrar Socket.IO para chat síncrono móvil/web y notificaciones push, restringido hasta la confirmación del trato. & 6 \\
+Sprint 6: Sucursales y catálogo & 11/10 - 24/10/2026 & Habilitar el panel de gestión para sucursales, catálogo de repuestos/equipos, inventario y marketplace. & 5 \\
+Sprint 7: Pedidos y pagos & 25/10 - 07/11/2026 & Implementar el carrito de compras, integración de pasarela Culqi para productos y seguimiento de pedidos. & 4 \\
+Sprint 8: Cierre, calificación y QA & 08/11 - 21/11/2026 & Configurar reglas de cierre de servicio, sistema de valoraciones, panel administrativo y corrección de observaciones. & 7 \\
+Sprint 9: QA, despliegue y entrega & 22/11 - 15/12/2026 & Ejecutar pruebas integrales de estrés/seguridad, depuración final, despliegue en servidor y entrega del MVP. & 9 \\
 \midrule
-\textbf{Total} & \textbf{02/08 -- 15/12/2026} & & \textbf{57} \\
+\textbf{Total} & 02/08 - 15/12/2026 & & 57 \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{flushleft}
-\textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 abarca 24 días calendario (22/11--15/12/2026) para realizar las pruebas de aceptación, el empaquetado y el despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 abarca 24 días calendario (22/11-15/12/2026) para realizar las pruebas de aceptación, el empaquetado y el despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Reportes de BurndownChart por sprint}
@@ -261,18 +261,18 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint9JYP_Reporte.png}
-  \caption{Reporte del BurndownChart del Sprint 9}
+  \caption{Reporte parcial del BurndownChart del Sprint 9 (en ejecución)}
   \label{fig:burndown-sprint-9}
 \end{figure}
 \begin{flushleft}
-\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 9 (9 actividades comprometidas), exportado de Jira Software. Elaboración propia.
+\textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 9 (9 actividades comprometidas), en ejecución a la fecha de corte de este documento; exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Product Backlog}
 
 El Product Backlog se estructuró a lo largo de nueve sprints de desarrollo, acumulando un total de 57 actividades compuestas por 41 historias de usuario, 11 tareas técnicas, 3 correcciones de errores (bugs) y 2 actividades de documentación formal. Estas actividades se organizan de forma modular en seis épicas (identificadas en Jira Software bajo los códigos del proyecto \texttt{JYP-1} al \texttt{JYP-6}).
 
-La épica de \textit{Acceso, roles y seguridad} (\texttt{JYP-1}) concentra 13 actividades debido a que los dos primeros sprints priorizan el establecimiento formal de la identidad y permisos de los actores del sistema antes de procesar operaciones de negocio. Por su parte, la épica de \textit{Administración, calificación y QA} (\texttt{JYP-6}) se extendió a 15 actividades para abarcar el cierre integral del proyecto, incorporando el plan de pruebas, la corrección de observaciones, la preparación del entorno de servidor, el despliegue del sistema y la entrega formal del MVP en el Sprint 9. La Tabla~\ref{tab:epicas} presenta la distribución de épicas y su volumen de actividades asociadas.
+La épica de \textit{Acceso, roles y seguridad} (\texttt{JYP-1}) concentra 13 actividades debido a que los dos primeros sprints priorizan el establecimiento formal de la identidad y permisos de los actores del sistema antes de procesar operaciones de negocio. Por su parte, la épica de \textit{Administración, calificación y QA} (\texttt{JYP-6}) se extendió a 15 actividades para abarcar el cierre integral del proyecto, incorporando el plan de pruebas, la corrección de observaciones, la preparación del entorno de servidor, el despliegue del sistema y la entrega formal del MVP prevista para el Sprint 9. La Tabla~\ref{tab:epicas} presenta la distribución de épicas y su volumen de actividades asociadas.
 
 \begin{table}[H]
 \centering
@@ -291,12 +291,12 @@ JYP-4 & Chat y tiempo real & Comunicación síncrona mediante Socket.IO en web y
 JYP-5 & Sucursales, catálogo y productos & Gestión de tiendas, catálogo de repuestos/equipos, inventario, checkout con Culqi y pedidos. & 9 \\
 JYP-6 & Administración, calificación y QA & Panel administrativo, valoraciones, corrección de observaciones, pruebas integrales, despliegue y entrega MVP. & 15 \\
 \midrule
-\textbf{Total} & & & \textbf{57} \\
+\textbf{Total} & & & 57 \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{flushleft}
-\textit{Nota.} Recuento total de actividades programadas y ejecutadas a través de los Sprints 1 al 9 en Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
+\textit{Nota.} Recuento total de actividades programadas en los Sprints 1 al 9 en Jira Software para el proyecto Servicio Técnico J\&P: ejecutadas en los Sprints 1-8 y en curso en el Sprint 9 a la fecha de corte de este documento. Elaboración propia.
 \end{flushleft}
 
 \begingroup
@@ -348,9 +348,9 @@ JYP-24 & Cancelación de cita con motivo & Historia & JYP-3 & S4 \\
 JYP-25 & Geolocalización, geocoding y lugares guardados & Historia & JYP-3 & S4 \\
 JYP-26 & Detalle de cita del cliente y del técnico & Historia & JYP-3 & S4 \\
 JYP-27 & Implementar Socket.IO en backend & Tarea & JYP-4 & S5 \\
-JYP-28 & Chat cliente--técnico en móvil & Historia & JYP-4 & S5 \\
+JYP-28 & Chat cliente-técnico en móvil & Historia & JYP-4 & S5 \\
 JYP-29 & Centro de chat unificado en web & Historia & JYP-4 & S5 \\
-JYP-30 & Puente de eventos en tiempo real móvil--web & Tarea & JYP-4 & S5 \\
+JYP-30 & Puente de eventos en tiempo real móvil-web & Tarea & JYP-4 & S5 \\
 JYP-31 & Bloqueo del chat hasta aceptar la propuesta & Historia & JYP-4 & S5 \\
 JYP-32 & Notificaciones en tiempo real & Historia & JYP-4 & S5 \\
 JYP-33 & Dashboard y gestión de perfil de sucursal & Historia & JYP-5 & S6 \\
@@ -384,7 +384,7 @@ JYP-74 & Validación con el Product Owner y entrega formal del MVP & Historia & 
 
 \vspace{-1.0em}
 \begin{flushleft}
-\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (22 nov -- 15 dic). Elaboración propia.
+\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (22 nov - 15 dic) y se encuentra en ejecución a la fecha de corte. Elaboración propia.
 \end{flushleft}
 
 \subsection{Seguimiento y verificación de la mejora}
@@ -1035,7 +1035,7 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
 \begin{figure}[H]
     \centering
     \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/16_chat.png}
-    \caption{Chat cliente--técnico habilitado en la aplicación móvil}
+    \caption{Chat cliente-técnico habilitado en la aplicación móvil}
     \label{fig:mov-cli-16}
 \end{figure}
 \begin{flushleft}
@@ -1283,7 +1283,7 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
 
 \subsubsection{Relación entre requerimientos y causas raíz}
 
-Para fundamentar la pertinencia técnica del sistema propuesto y asegurar que el desarrollo responda de forma directa a la problemática operativa diagnosticada en Servicio Técnico J\&P, se construyó una matriz de trazabilidad entre las causas raíz identificadas en el Capítulo 3 (Diagrama de Ishikawa y Priorización de Pareto) y los Requerimientos Funcionales (\textit{RF}) del software.
+Para fundamentar la pertinencia técnica del sistema propuesto y asegurar que el desarrollo responda de forma directa a la problemática operativa diagnosticada en Servicio Técnico J\&P, se construyó una matriz de trazabilidad entre las causas raíz identificadas en el Capítulo III (Diagrama de Ishikawa y Priorización de Pareto) y los Requerimientos Funcionales (\textit{RF}) del software.
 
 La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los códigos de las seis causas raíz consolidadas (\texttt{CA1} a \texttt{CA6}) y los requerimientos funcionales desarrollados para dar solución integral a cada deficiencia.
 
@@ -1296,19 +1296,19 @@ La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas 
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{p{3.8cm}p{6.4cm}p{3.2cm}}
 \toprule
-\textbf{Rama de causa} & \textbf{Causa raíz (Capítulo 3)} & \textbf{Requerimiento(s)} \\
+\textbf{Rama de causa} & \textbf{Causa raíz (Capítulo III)} & \textbf{Requerimiento(s)} \\
 \midrule
-Costos y pagos & \textbf{CA1.} Falta de cotización automática dinámica; incluye precios según distancia y prioridad. & RF-005, RF-006 \\
-Gestión de contratación & \textbf{CA2.} Asignación rígida y falta de negociación/comunicación directa. & RF-004, RF-005, RF-009, RF-010, RF-017 \\
-Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-008, RF-016 \\
-Gestión técnica y seguimiento & \textbf{CA4.} Falta de agenda y calendario de citas. & RF-007 \\
-Gestión técnica y seguimiento & \textbf{CA5.} Ausencia de validación de identidad del técnico. & RF-001, RF-002, RF-003 \\
-Sucursales y atención comercial & \textbf{CA6.} Ausencia de catálogo de productos y control de stock. & RF-011, RF-012, RF-013 \\
+Costos y pagos & \textbf{CA1.} Falta de cotización automática dinámica; incluye precios según distancia y prioridad. & RF-005, RF-006, RF-008 \\
+Gestión de contratación & \textbf{CA2.} Asignación rígida y falta de negociación/comunicación directa. & RF-006, RF-007, RF-011, RF-012 \\
+Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-010, RF-012 \\
+Gestión técnica y seguimiento & \textbf{CA4.} Falta de agenda y calendario de citas. & RF-009, RF-010 \\
+Gestión técnica y seguimiento & \textbf{CA5.} Ausencia de validación de identidad del técnico. & RF-001, RF-002, RF-003, RF-004, RF-017 \\
+Sucursales y atención comercial & \textbf{CA6.} Ausencia de catálogo de productos y control de stock. & RF-013, RF-014, RF-015 \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{flushleft}
-\textit{Nota.} Correspondencia técnica entre las causas raíz identificadas en el diagnóstico del proceso actual (Capítulo 3) y los requerimientos funcionales del sistema para Servicio Técnico J\&P. Elaboración propia.
+\textit{Nota.} Correspondencia técnica entre las causas raíz identificadas en el diagnóstico del proceso actual (Capítulo III) y los requerimientos funcionales del sistema para Servicio Técnico J\&P. Una causa puede resolverse con varios requerimientos y un requerimiento puede contribuir a más de una causa; por ello la relación es uno-a-muchos y no una biyección. Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Requerimientos funcionales del proyecto}
@@ -1325,12 +1325,12 @@ A continuación se presentan los requerimientos funcionales que rigen el comport
     \item[\textbf{RF-007:}] \textbf{Propuestas y negociación.} El sistema debe habilitar el intercambio de propuestas económicas y contrapropuestas entre cliente y técnico/tienda hasta la aceptación formal del servicio.
     \item[\textbf{RF-008:}] \textbf{Cotización referencial.} El sistema debe calcular un presupuesto estimado considerando la distancia, categoría, tipo de trabajo, nivel de prioridad y precios base declarados por los especialistas.
     \item[\textbf{RF-009:}] \textbf{Agenda y disponibilidad.} El sistema debe permitir agendar citas de atención exclusivamente en franjas horarias válidas y libres configuradas en la agenda del técnico.
-    \item[\textbf{RF-010:}] \textbf{Trazabilidad de estados.} El sistema debe registrar y visualizar en tiempo real la secuencia de estados de la atención (\textit{Publicada}, \textit{Con propuesta}, \textit{Aceptada}, \textit{En camino}, \textit{En atención} y \textit{Finalizada}).
-    \item[\textbf{RF-011:}] \textbf{Chat controlado.} El sistema debe habilitar la mensajería síncrona cliente--técnico únicamente tras la confirmación y aceptación formal de la propuesta económica.
+    \item[\textbf{RF-010:}] \textbf{Trazabilidad de estados.} El sistema debe registrar y visualizar en tiempo real la secuencia de siete estados de la atención (\textit{Pendiente}, \textit{Ofertado}, \textit{Asignado}, \textit{En camino}, \textit{En punto}, \textit{En progreso} y \textit{Completado}).
+    \item[\textbf{RF-011:}] \textbf{Chat controlado.} El sistema debe habilitar la mensajería síncrona cliente-técnico únicamente tras la confirmación y aceptación formal de la propuesta económica.
     \item[\textbf{RF-012:}] \textbf{Notificaciones en tiempo real.} El sistema debe despachar alertas push y notificaciones web sobre eventos clave (recepción de propuesta, aceptación de cita y cambios de estado).
     \item[\textbf{RF-013:}] \textbf{Catálogo e inventario.} El sistema debe permitir a las sucursales administrar la publicación de repuestos y equipos, categorías, control de stock disponible y plazos de garantía.
     \item[\textbf{RF-014:}] \textbf{Carrito y pedidos.} El sistema debe gestionar el almacenamiento temporal en carrito de compras, confirmación de pedidos por sucursal e historial de atenciones comerciales.
-    \item[\textbf{RF-015:}] \textbf{Pasarela de pagos (Culqi).}] El sistema debe procesar transacciones electrónicas mediante Culqi en entorno seguro, aplicando exclusivamente para la adquisición de productos de catálogo.
+    \item[\textbf{RF-015:}] \textbf{Pasarela de pagos (Culqi).} El sistema debe procesar transacciones electrónicas mediante Culqi en entorno seguro, aplicando exclusivamente para la adquisición de productos de catálogo.
     \item[\textbf{RF-016:}] \textbf{Calificación e incidencias.} El sistema debe permitir al cliente valorar el trabajo técnico al finalizar la atención y registrar incidencias operativas para revisión administrativa.
     \item[\textbf{RF-017:}] \textbf{Panel de administración.} El sistema debe permitir al Administrador auditar la plataforma, validar perfiles de técnicos y sucursales, gestionar incidencias y consultar métricas de uso.
 \end{description}
@@ -1417,8 +1417,8 @@ Se seleccionó un motor de base de datos relacional para garantizar la persisten
 \subsubsection{Criptografía, Pasarela de Pagos y Seguridad de Datos}
 
 \begin{description}[leftmargin=1.8cm, style=sameline]
-    \item[\textbf{Pasarela de Pagos (Culqi API v2):}] Integrada exclusivamente para el pago de repuestos y productos del catálogo e-commerce de las sucursales. Valida tarjetas de crédito/débito y pagos QR mediante firmas criptográficas de webhook. \textit{Nota de diseño:} los servicios técnicos a domicilio no utilizan Culqi y se saldan por cobro directo entre las partes (efectivo, Yape/Plin), eliminando fricción financiera en la plataforma de intermediación de servicios.
-    \item[\textbf{Candado de Chat Síncrono:}] Mecanismo de privacidad que bloquea la comunicación síncrona por chat entre cliente y técnico hasta que el servicio pase al estado de \texttt{ACEPTADO}, evitando spam, acoso y negociaciones fuera de la plataforma antes de la asignación formal del servicio.
+    \item[\textbf{Pasarela de Pagos (Culqi API v2):}] Integrada y validada en entorno \texttt{sandbox} exclusivamente para el pago de repuestos y productos del catálogo e-commerce de las sucursales. Valida tarjetas de crédito/débito y pagos QR mediante firmas criptográficas de webhook. Su validación en producción y la conciliación inicial se ejecutan dentro del Sprint 9. \textit{Nota de diseño:} los servicios técnicos a domicilio no utilizan Culqi y se saldan por cobro directo entre las partes (efectivo, Yape/Plin), eliminando fricción financiera en la plataforma de intermediación de servicios.
+    \item[\textbf{Candado de Chat Síncrono:}] Mecanismo de privacidad que bloquea la comunicación síncrona por chat entre cliente y técnico hasta que el servicio pase al estado de \texttt{ASIGNADO}, evitando spam, acoso y negociaciones fuera de la plataforma antes de la asignación formal del servicio.
     \item[\textbf{Protección Criptográfica:}] Las contraseñas se almacenan procesadas con sal binaria mediante \texttt{Bcryptjs}. Los datos sensibles de sesión se encapsulan en tokens JWT firmados, y las credenciales del servidor se protegen mediante variables de entorno aisladas en el archivo \texttt{.env}, evitando la exposición de secretos en el repositorio de código.
 \end{description}
 
@@ -1442,7 +1442,7 @@ La solución tecnológica adopta un patrón arquitectónico de \textbf{Monorepo 
 
     \item \textbf{Capa de Tiempo Real y Servicios Externos:}
     \begin{itemize}
-        \item \textit{Servidor Socket.IO (v4.8.4):} Mantiene las conexiones en tiempo real para notificar a técnicos en un radio de 15 km sobre nuevas solicitudes, enviar ofertas, actualizar estados del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PUNTO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}) y habilitar el chat síncrono tras la aceptación.
+        \item \textit{Servidor Socket.IO (v4.8.4):} Mantiene las conexiones en tiempo real para notificar a técnicos en un radio de 15 km sobre nuevas solicitudes, enviar ofertas, actualizar los estados operativos posteriores a la aceptación (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PUNTO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}) y habilitar el chat síncrono tras la aceptación.
         \item \textit{Pasarela Culqi \& Nodemailer:} Culqi procesa el checkout seguro del e-commerce; Nodemailer gestiona la emisión asíncrona de códigos OTP al correo Gmail.
     \end{itemize}
 
@@ -1502,11 +1502,12 @@ Para el desarrollo, codificación, prototipado y posterior despliegue del sistem
     \end{flushleft}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[ht]
     \centering
     \caption{Recursos de Software, Herramientas y Servicios Tecnológicos Utilizados}
     \label{tab:recursos-software}
-    \footnotesize
+    \scriptsize
+    \renewcommand{\arraystretch}{1.05}
     \setlength{\tabcolsep}{3.5pt}
     \begin{tabular}{@{}p{3.4cm}p{5.4cm}p{6.4cm}@{}}
         \toprule
@@ -1533,18 +1534,18 @@ Para el desarrollo, codificación, prototipado y posterior despliegue del sistem
 
 \section{Diagrama del proceso, mapa del flujo de valor y diagrama de operación de la situación mejorada}
 
-En este apartado se describe el funcionamiento de los procesos operativos con la intervención del sistema propuesto (escenario TO-BE). A diferencia del flujo manual analizado en el Capítulo 3, la propuesta centraliza los registros en una única base de datos relacional (MySQL), segrega los permisos según el rol del usuario (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación en tiempo real mediante Socket.IO. La mejora operativa se estructura en tres flujos principales que atienden directamente las causas raíz identificadas en el diagnóstico: (1) solicitud y ejecución de servicios técnicos bajo modelo tipo inDrive, (2) compra de productos y repuestos en sucursales con pasarela Culqi, y (3) verificación y acreditación de perfiles por parte del administrador en entorno web.
+En este apartado se describe el funcionamiento de los procesos operativos con la intervención del sistema propuesto (escenario TO-BE). A diferencia del flujo manual analizado en el Capítulo III, la propuesta centraliza los registros en una única base de datos relacional (MySQL), segrega los permisos según el rol del usuario (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación en tiempo real mediante Socket.IO. La mejora operativa se estructura en tres flujos principales que atienden directamente las causas raíz identificadas en el diagnóstico: (1) solicitud y ejecución de servicios técnicos bajo modelo tipo inDrive, (2) compra de productos y repuestos en sucursales con pasarela Culqi, y (3) verificación y acreditación de perfiles por parte del administrador en entorno web.
 
 \subsection{Flujo de solicitud y ejecución de servicios técnicos (modelo inDrive)}
 
 Este flujo reemplaza la asignación rígida de técnicos y la falta de negociación de tarifas del sistema anterior, permitiendo que el cliente publique una solicitud con cotización algorítmica y que técnicos y tiendas cercanas postulen con ofertas o contrapropuestas dentro de un margen regulado.
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Registro y publicación de la solicitud:} El cliente inicia sesión en la aplicación móvil o web y valida su token de acceso JWT. Cuando requiere un servicio técnico, registra la solicitud adjuntando categoría de avería, descripción del problema, fotografías del equipo y ubicación GPS. El sistema ejecuta el cotizador algorítmico, que combina el promedio de tarifas base declaradas por los técnicos de la zona para esa especialidad ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado registrado en la tabla \texttt{ReferenciaPrecioMercado} ($P_{\text{mercado}}$), la distancia calculada mediante la fórmula de Haversine desde el punto del servicio hasta las bases técnicas más cercanas, y un multiplicador de urgencia (Baja/Normal: 1.0x, Alta: 1.25x, Urgente: 1.50x). Como resultado, el sistema devuelve un precio sugerido con rango mínimo y máximo aplicando la regla anti-1 sol: el margen mínimo es $\max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y el margen máximo es $\text{Precio Estimado} \times 1.40$. El cliente ajusta el presupuesto dentro de este intervalo y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}.
+    \item \textbf{Registro y publicación de la solicitud:} El cliente inicia sesión en la aplicación móvil o web y valida su token de acceso JWT. Cuando requiere un servicio técnico, registra la solicitud adjuntando categoría de avería, descripción del problema, fotografías del equipo y ubicación GPS. El sistema ejecuta el cotizador algorítmico, que combina el promedio de tarifas base declaradas por los técnicos de la zona para esa especialidad ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado registrado en la tabla \texttt{ReferenciaPrecioMercado} ($P_{\text{mercado}}$), la distancia calculada mediante la fórmula de Haversine desde el punto del servicio hasta las bases técnicas más cercanas, y un multiplicador de urgencia (Baja/Normal: 1.0x, Alta: 1.25x, Urgente: 1.50x). Como resultado, el sistema devuelve un precio sugerido con rango mínimo y máximo aplicando la regla anti-1 sol: el margen mínimo es $\max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y el margen máximo es $\text{Precio Estimado} \times 1.40$. El cliente ajusta el presupuesto dentro de este intervalo y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}. Los parámetros $\omega = 0.60$, $F_{cat}$ por categoría y $\tau = 2.00$ soles por kilómetro son referenciales y configurables desde el panel de administración; se detallan en el Capítulo II.
     \item \textbf{Notificación geográfica en tiempo real:} El backend busca técnicos independientes y tiendas verificadas con disponibilidad activada (\texttt{disponible = 1}) dentro de un radio de cobertura de 15 km, calculando la distancia mediante la fórmula de Haversine entre las coordenadas del cliente y los técnicos. Se emite el evento Socket.IO \texttt{service:new\_request} a los dispositivos móviles y web dentro del área de alcance, utilizando las salas \texttt{user\_<id>} y \texttt{role\_tecnico} para dirigir la notificación únicamente a los usuarios relevantes.
-    \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($-25$\,\% a $+40$\,\%). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
+    \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Al registrar la primera propuesta, la solicitud transita al estado \texttt{OFERTADO}, que se mantiene hasta la aceptación formal; con este estado el ciclo queda completo en siete etapas: \texttt{PENDIENTE} $\rightarrow$ \texttt{OFERTADO} $\rightarrow$ \texttt{ASIGNADO} $\rightarrow$ \texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PUNTO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($-25$\,\% a $+40$\,\%). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
     \item \textbf{Aceptación y desbloqueo del chat:} El cliente acepta la oferta de su elección. La solicitud pasa al estado \texttt{ASIGNADO}, se fija el \texttt{Tecnico\_id} o \texttt{Sucursal\_id} responsable y se registra el \texttt{precio\_final} acordado. Las demás ofertas pasan al estado \texttt{RECHAZADA}. Se crea y activa la sala de chat (\texttt{ChatSala}) asociada a la solicitud con el campo \texttt{chat\_habilitado = 1}, desbloqueando la comunicación síncrona entre cliente y proveedor asignado. El backend emite el evento \texttt{service:offer\_accepted} al proveedor ganador para notificarle la asignación.
-    \item \textbf{Ejecución del servicio a domicilio:} El proveedor asignado actualiza los estados operativos de forma secuencial y controlada. Primero marca \texttt{EN\_CAMINO} con trazabilidad GPS en vivo mediante el evento \texttt{technician:location\_update}. Al llegar a la puerta del cliente, marca \texttt{EN\_PUNTO}, lo que activa una cuenta regresiva visible de espera de 10 minutos para evitar tiempos muertos. El cliente confirma el inicio efectivo de la labor (\texttt{EN\_DIAGNOSTICO}), y ambas partes validan el avance mediante doble confirmación para pasar a \texttt{EN\_PROGRESO}. Finalmente, el proveedor marca el trabajo como \texttt{COMPLETADO} y se registra la \texttt{fecha\_completada}.
+    \item \textbf{Ejecución del servicio a domicilio:} El proveedor asignado actualiza los estados operativos de forma secuencial y controlada. Primero marca \texttt{EN\_CAMINO} con trazabilidad GPS en vivo mediante el evento \texttt{technician:location\_update}. Al llegar a la puerta del cliente, marca \texttt{EN\_PUNTO}, lo que activa una cuenta regresiva visible de espera de 10 minutos para evitar tiempos muertos. El cliente confirma el inicio efectivo de la labor y ambas partes validan el avance mediante doble confirmación para pasar a \texttt{EN\_PROGRESO}. Finalmente, el proveedor marca el trabajo como \texttt{COMPLETADO} y se registra la \texttt{fecha\_completada}.
     \item \textbf{Pago directo y calificación mutua:} El pago del servicio se realiza directamente entre cliente y proveedor fuera de la plataforma (efectivo, Yape o Plin), sin intervención de Culqi, tal como ocurre en el modelo inDrive. Al concluir, el cliente califica al proveedor y el proveedor califica al cliente en una escala de 1 a 5 estrellas con reseña opcional. El sistema actualiza los campos \texttt{calificacion\_promedio} y \texttt{total\_calificaciones} en la tabla \texttt{Usuario}, calculando la calificación efectiva como el promedio menos los puntos de penalización acumulados.
     \item \textbf{Cancelación con penalización:} Si alguna de las partes cancela el servicio después de la aceptación, debe ingresar obligatoriamente un motivo detallado de al menos 10 caracteres. El sistema registra la penalización en la tabla \texttt{PenalizacionCancelacion}, resta 0.20 estrellas a la calificación promedio del usuario responsable, reducción que se aplica una única vez por evento de cancelación, y suma uno a su contador de cancelaciones (\texttt{total\_cancelaciones}). Esta información es visible para el administrador en el panel web y el proveedor liberado queda disponible inmediatamente para otras solicitudes mediante el evento \texttt{service:cancelled}.
 \end{enumerate}
@@ -1567,7 +1568,7 @@ Este flujo canaliza la venta de partes, piezas y repuestos a través del catálo
     \item \textbf{Selección de sucursal y catálogo:} El cliente accede al listado de tiendas más cercanas y explora el catálogo exclusivo de la sucursal seleccionada. Cada sucursal gestiona su propio inventario, precios, SKU, marca, garantía y términos de despacho, almacenados en las tablas \texttt{Sucursal} y \texttt{Producto}.
     \item \textbf{Gestión del carrito independiente:} El cliente agrega productos al carrito de la tienda seleccionada. El sistema no permite mezclar productos de distintas sucursales en un mismo carrito; si el cliente intenta añadir un producto de otra tienda, se le notifica que debe procesar carritos independientes para salvaguardar la logística de despacho y evitar confusiones en la entrega.
     \item \textbf{Checkout y tipo de entrega:} El cliente selecciona el modo de entrega: recojo en tienda (costo de envío S/ 0.00) o delivery express, cuyo costo es definido por la sucursal según el distrito y la distancia (rango estimado entre S/ 8.00 y S/ 15.00), nunca por el cliente.
-    \item \textbf{Pago con Culqi o contraentrega:} En el checkout el cliente elige el método de pago: Culqi online (tarjeta de crédito/débito o pago QR) o contraentrega (efectivo o POS al recibir). Si selecciona Culqi, el sistema genera el cargo seguro mediante la API de Culqi y, al confirmarse el cobro, crea el pedido con estado \texttt{PAGADO}, registra el \texttt{culqi\_charge\_id}, descuenta el stock del producto en transacción con \texttt{SELECT ... FOR UPDATE} para evitar condiciones de carrera, y envía el comprobante al correo del cliente mediante Nodemailer. Si selecciona contraentrega, el pedido queda en estado \texttt{PENDIENTE\_PAGO} con el stock reservado desde el checkout.
+    \item \textbf{Pago con Culqi o contraentrega:} En el checkout el cliente elige el método de pago: Culqi online (tarjeta de crédito/débito o pago QR) o contraentrega (efectivo o POS al recibir). Si selecciona Culqi, el sistema genera el cargo seguro mediante la API de Culqi (integrada y probada en entorno \texttt{sandbox} a la fecha de corte) y, al confirmarse el cobro, crea el pedido con estado \texttt{PAGADO}, registra el \texttt{culqi\_charge\_id}, descuenta el stock del producto en transacción con \texttt{SELECT ... FOR UPDATE} para evitar condiciones de carrera, y envía el comprobante al correo del cliente mediante Nodemailer. Si selecciona contraentrega, el pedido queda en estado \texttt{PENDIENTE\_PAGO} con el stock reservado desde el checkout.
     \item \textbf{Trazabilidad del despacho:} La sucursal recibe la notificación en tiempo real del nuevo pedido mediante el evento \texttt{order:new} y gestiona el despacho mediante los estados: \texttt{EN\_PREPARACION} (empaque y revisión de garantía), \texttt{EN\_CAMINO} o \texttt{LISTO\_PARA\_RECOJO} (la tienda entrega el paquete al motorizado o personal de reparto y notifica al cliente), \texttt{EN\_PUNTO\_ENTREGA} (el repartidor llega a la dirección de entrega y el cliente es avisado para recibir su paquete) y \texttt{ENTREGADO} (cliente y tienda confirman la recepción conforme).
 \end{enumerate}
 
@@ -1607,7 +1608,7 @@ Este flujo centraliza en el administrador, acceso exclusivo desde el entorno web
 
 Para la planificación, programación y seguimiento del proyecto de software \textit{Servicio Técnico J\&P}, se utilizó la herramienta de gestión de proyectos Microsoft Project. En dicho entorno se registraron las 42 actividades distribuidas en 6 fases operativas, asignando los responsables por rol técnico, estimando las duraciones en días calendario y estableciendo la secuencia lógica de precedencias (secuencialidad fin a inicio y solapamientos controlados). 
 
-El proyecto contempla una duración total de 136 días calendario continuos, iniciando formalmente el 2 de agosto de 2026 y con cierre previsto para el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó el mes de agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; las integraciones críticas con servicios de terceros (Socket.IO, Google Maps Platform y la pasarela Culqi) se vienen desarrollando durante la segunda quincena de noviembre y se completarán antes del 30 de ese mes; mientras que la fase de pruebas de calidad (QA) y el despliegue final en producción quedan programados para la primera quincena de diciembre de 2026.
+El proyecto contempla una duración total de 136 días calendario continuos, iniciando formalmente el 2 de agosto de 2026 y con cierre previsto para el 15 de diciembre de 2026. La distribución temporal fue concebida para mitigar riesgos en la ruta crítica: el análisis de requerimientos ocupó agosto; la arquitectura del backend y la base de datos MySQL abarcaron septiembre e inicios de octubre; el desarrollo paralelo de los frontends móvil (Flutter) y web (React) se ejecutó entre octubre y la primera quincena de noviembre; Socket.IO y Google Maps quedaron integrados, y la pasarela Culqi API v2 se encuentra integrada y validada en entorno \texttt{sandbox}. A la fecha de corte de este documento, el Sprint 9 (22/11-15/12/2026) se ejecuta de forma transversal: la QA final, la validación en producción y el despliegue del MVP están previstos para el 15 de diciembre de 2026.
 
 Las Figuras~\ref{fig:fase1-actividades} a \ref{fig:fase6-gantt} presentan el desglose detallado del cronograma de ejecución por fases. Para cada una de las 6 fases del proyecto se exhibe secuencialmente la tabla de actividades con sus duraciones, fechas de inicio, fechas de fin y porcentaje de avance a la fecha de corte, seguida de su correspondiente Diagrama de Gantt exportado desde Microsoft Project.
 
@@ -1630,12 +1631,41 @@ Con el fin de facilitar la visión global del proyecto, la Tabla~\ref{tab:cronog
 5 & QA, correcciones y estabilización & 10 & 01/12/2026 & 10/12/2026 \\
 6 & Despliegue y entrega & 5 & 11/12/2026 & 15/12/2026 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{Total del cronograma}} & \textbf{136} & \textbf{02/08/2026} & \textbf{15/12/2026} \\
+\multicolumn{2}{@{}l}{\textbf{Total del cronograma}} & 136 & 02/08/2026 & 15/12/2026 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 La Tabla~\ref{tab:cronograma-general} reproduce las duraciones y fechas ya declaradas en el cronograma de Microsoft Project. El total de 136 días corresponde a la suma de las seis fases y coincide con el periodo comprendido entre el 2 de agosto y el 15 de diciembre de 2026.
+
+\subsection{Correspondencia entre el backlog de Jira y el cronograma}
+
+El seguimiento de la ejecución se realizó en Jira Software, donde el Product Backlog concentra 57 actividades granulares (41 historias de usuario, 11 tareas técnicas, 3 correcciones de errores y 2 de documentación) distribuidas en 9 sprints y 6 épicas. La planificación temporal, en cambio, se registró en Microsoft Project con 42 actividades agrupadas en 6 fases. Ambos conteos son correctos porque responden a granularidades distintas: un \textit{issue} de Jira puede desplegarse en varias tareas del cronograma y varias tareas de Project pueden resumir varios \textit{issues}. La Tabla~\ref{tab:puente-jira-project} establece la correspondencia referencial por fase y no constituye un export directo de ninguna de las dos herramientas.
+
+\begin{table}[H]
+\centering
+\caption{Correspondencia referencial entre sprints de Jira y fases de Microsoft Project}
+\label{tab:puente-jira-project}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccp{5.2cm}}
+\toprule
+\textbf{Fase} & \textbf{Sprints} & \textbf{Issues Jira} & \textbf{Tareas Project} & \textbf{Criterio de agrupación} \\
+\midrule
+1 & S1-S2 & 13 & 7 & Arquitectura, registro y roles se resumen en tareas de análisis. \\
+2 & S3-S4 & 13 & 9 & Solicitudes, cotización y agenda se agrupan en backend y modelo de datos. \\
+3 & S5-S7 & 15 & 11 & Chat, catálogo, carrito y Culqi se consolidan en frontend e integración. \\
+4 & Parte de S9 & 6 & 5 & Cierre de integraciones y pruebas de interfaz. \\
+5 & S8 + parte de S9 & 7 & 6 & Pruebas funcionales, correcciones y regresión. \\
+6 & Parte de S9 & 3 & 4 & Despliegue, validación con el Product Owner y entrega. \\
+\midrule
+\textbf{Total} & S1-S9 & 57 & 42 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Nota.} Distribución referencial construida a partir de las fechas y objetivos de los sprints y de las fases. Las sumas coinciden con los totales reportados: 57 en Jira y 42 en Microsoft Project. Elaboración propia.
+\end{flushleft}
+\end{table}
 
 \subsection{Fase 1: Análisis y planificación del proyecto}
 
@@ -1691,7 +1721,7 @@ La Figura~\ref{fig:fase2-actividades} presenta las actividades correspondientes 
 
 \subsection{Fase 3: Frontend móvil y web (MVP)}
 
-La tercera fase representa el bloque de mayor carga de trabajo en el proyecto (40 días calendario, del 04/10/2026 al 12/11/2026). En ella se construyó simultáneamente la aplicación móvil nativa multiplataforma en Flutter (para clientes y técnicos independientes) y el panel web SPA en React 19 con Vite y TypeScript (para la administración central y las sucursales físicas). Se codificaron los módulos de autenticación, publicación de solicitudes, tablero de propuestas en tiempo real, seguimiento del ciclo de vida del servicio (\texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}), catálogo e-commerce con carrito de compra independiente por sucursal y el panel de auditoría.
+La tercera fase representa el bloque de mayor carga de trabajo en el proyecto (40 días calendario, del 04/10/2026 al 12/11/2026). En ella se construyó simultáneamente la aplicación móvil nativa multiplataforma en Flutter (para clientes y técnicos independientes) y la plataforma web SPA en React 19 con Vite y TypeScript (con módulos para cliente, técnico, administración central y sucursales físicas). Se codificaron los módulos de autenticación, publicación de solicitudes, tablero de propuestas en tiempo real, seguimiento del ciclo de vida del servicio en siete estados (Pendiente $\rightarrow$ Ofertado $\rightarrow$ Asignado $\rightarrow$ En camino $\rightarrow$ En punto $\rightarrow$ En progreso $\rightarrow$ Completado), catálogo e-commerce con carrito de compra independiente por sucursal y el panel de auditoría.
 
 Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la planificación de actividades y el Diagrama de Gantt correspondiente a la interfaz de usuario de las aplicaciones móvil y web.
 
@@ -1717,7 +1747,7 @@ Las Figuras~\ref{fig:fase3-actividades} y \ref{fig:fase3-gantt} exhiben la plani
 
 \subsection{Fase 4: Integraciones (Socket.IO, Maps, Culqi)}
 
-La cuarta fase del cronograma (18 días calendario, del 13/11/2026 al 30/11/2026) se enfoca en la interconexión del sistema con servicios externos y comunicación bidireccional y se encuentra actualmente en ejecución. Se ha configurado el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se han integrado los mapas interactivos y la captura GPS con Google Maps SDK, y se prevé completar la integración de la pasarela de pagos Culqi API v2 para el checkout seguro de repuestos y productos de catálogo antes del 30 de noviembre de 2026.
+La cuarta fase del cronograma (18 días calendario, del 13/11/2026 al 30/11/2026) se enfoca en la interconexión del sistema con servicios externos y comunicación bidireccional, y concluye con las integraciones en entorno de prueba. Se configuró el servidor WebSocket con Socket.IO para gestionar las notificaciones síncronas de solicitudes a técnicos en un radio de 15 km, el envío de propuestas y la activación estricta de la sala de chat solo tras la aceptación formal del servicio. Asimismo, se integraron los mapas interactivos y la captura GPS con Google Maps SDK, y la pasarela Culqi API v2 quedó integrada y validada en \texttt{sandbox} para el checkout seguro de repuestos y productos de catálogo. Su validación en producción se continúa de manera transversal en el Sprint 9, prevista para el 15 de diciembre de 2026.
 
 La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración con proveedores externos, y la Figura~\ref{fig:fase4-gantt} representa el avance temporal en el Diagrama de Gantt.
 
@@ -1743,7 +1773,7 @@ La Figura~\ref{fig:fase4-actividades} detalla las actividades de integración co
 
 \subsection{Fase 5: QA, correcciones y estabilización}
 
-La quinta fase (10 días calendario, del 01/12/2026 al 10/12/2026) estará dedicada al aseguramiento de la calidad del software (QA). Se ejecutará el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culminará con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}). \textit{Nota de correspondencia:} el Sprint 9 (22/11--15/12/2026) se ejecutará de manera transversal sobre el cierre de la Fase 4 (13--30/11/2026) y las Fases 5 y 6 (01--15/12/2026); las actividades formales de QA de la Fase 5 se concentrarán del 01 al 10/12/2026, en continuidad con el Sprint 8.
+La quinta fase (10 días calendario, del 01/12/2026 al 10/12/2026) estará dedicada al aseguramiento de la calidad del software (QA). Se ejecutará el plan de pruebas integrales para validar los dos flujos principales (servicio técnico a domicilio inDrive y e-commerce con Culqi), la comprobación de límites del cotizador algorítmico, la verificación de roles y permisos de acceso, así como la corrección de errores bloqueantes y de rendimiento. Esta fase culminará con la regresión de pruebas y el cumplimiento del checklist de la Definición de Hecho (\textit{Definition of Done - DoD}). \textit{Nota de correspondencia:} el Sprint 9 (22/11-15/12/2026) se ejecuta de manera transversal sobre el cierre de la Fase 4 (13-30/11/2026) y las Fases 5 y 6 (01-15/12/2026); las actividades formales de QA de la Fase 5 se concentrarán del 01 al 10/12/2026, en continuidad con el Sprint 8.
 
 A continuación, la Figura~\ref{fig:fase5-actividades} muestra el plan de actividades de pruebas y depuración, mientras que la Figura~\ref{fig:fase5-gantt} expone el Diagrama de Gantt de la Fase 5.
 

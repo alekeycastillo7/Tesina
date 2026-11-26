@@ -14,6 +14,9 @@
 \usepackage{caption}
 \usepackage{setspace}
 \usepackage{hyperref}
+% La portada y Agradecimiento comparten la numeración interna de página;
+% se desactivan los destinos automáticos de página para evitar page.1 duplicado.
+\hypersetup{pageanchor=false}
 \usepackage{titlesec}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -48,13 +51,51 @@
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
 
+% Índices de tablas, figuras y anexos (los anexos se registran en un índice propio).
+\AtBeginDocument{%
+  \renewcommand{\listtablename}{Índice de tablas}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+}
+\makeatletter
+\newcommand{\listaanexosname}{Índice de anexos}
+\newcommand{\listaanexos}{%
+  \phantomsection
+  \chapter*{\listaanexosname}
+  \addcontentsline{toc}{chapter}{\listaanexosname}
+  \@starttoc{anx}
+}
+\newcommand{\addanexo}[1]{%
+  \addcontentsline{toc}{section}{#1}%
+  \addcontentsline{anx}{section}{#1}%
+}
+\makeatother
+
+% Numeración continua de tablas y figuras (sin el prefijo de capítulo).
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+% En los índices: «Tabla 1. Título» y «Figura 1. Título».
+\DeclareCaptionListFormat{tablist}{Tabla~#2.}
+\DeclareCaptionListFormat{figlist}{Figura~#2.}
+\captionsetup[table]{labelsep=period,listformat=tablist}
+\captionsetup[figure]{labelsep=period,listformat=figlist}
+
+\makeatletter
+\renewcommand*\l@table{\@dottedtocline{1}{1.5em}{5.2em}}
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{5.2em}}
+\makeatother
+
 % Tipografía y columnas para tablas APA 7
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\arraystretch}{1.3}
 
 \begin{document}
 
-% --- PORTADA ---
+% = PORTADA =
 \begin{titlepage}
     \centering
     % Logotipo sin entorno flotante: evita espacios extra que desplazan el año a otra página.
@@ -79,12 +120,13 @@
     \the\year}
 \end{titlepage}
 
-% --- PÁGINAS PRELIMINARES (APA 7) ---
+% = PÁGINAS PRELIMINARES (APA 7) =
 % En APA 7 los encabezados de nivel 1 se sitúan al inicio del área de texto.
 % Se reduce temporalmente el gran desplazamiento vertical usado por los capítulos.
 \titlespacing*{\chapter}{0pt}{0pt}{24pt}
 
-% --- AGRADECIMIENTO ---
+% = AGRADECIMIENTO =
+\phantomsection
 \chapter*{Agradecimiento}
 \addcontentsline{toc}{chapter}{Agradecimiento}
 En primer lugar, expresamos nuestra profunda gratitud a Dios, por ser nuestra guía constante, darnos la salud, la sabiduría y la fortaleza necesarias para superar cada obstáculo a lo largo de este camino formativo y permitirnos culminar con éxito esta etapa profesional.
@@ -93,64 +135,78 @@ A nuestros profesores e instructores de SENATI, en especial a la Escuela de Tecn
 Asimismo, queremos agradecer de manera muy especial a cada uno de los integrantes de este equipo de trabajo: Josue David Ataulluco Alcantara, Alexsander Cipriano Gomez y Alexander Gabriel Peralta Castillo. Agradecemos la dedicación, el compromiso, la tolerancia y el trabajo en equipo demostrados a lo largo de toda la elaboración de esta tesis. La buena comunicación, las largas jornadas de análisis y el esfuerzo conjunto hicieron posible transformar esta idea en un proyecto de innovación sólido y de alto valor.
 Finalmente, extendemos nuestro reconocimiento a la empresa Servicio Técnico J\&P, por abrirnos sus puertas, brindarnos la información necesaria y permitirnos aplicar nuestros conocimientos técnicos en beneficio de su gestión operativa.
 
-% --- DEDICATORIA ---
+% = DEDICATORIA =
+\phantomsection
 \chapter*{Dedicatoria}
 \addcontentsline{toc}{chapter}{Dedicatoria}
 Dedicamos el presente trabajo de investigación, en primer lugar, a Dios, por concedernos salud, fortaleza y la perseverancia necesarias para culminar con éxito esta etapa de nuestra formación técnica profesional.
 A nuestros padres y familiares, por su amor incondicional, su comprensión durante las largas jornadas de estudio y por constituir el pilar fundamental que impulsa nuestros proyectos de vida.
 A nuestros profesores e instructores de SENATI, por sus enseñanzas, su exigencia académica y la valiosa orientación técnica que nos brindaron en el ámbito del desarrollo de software.
-Finalmente, a nuestro equipo de trabajo ---Josue David Ataulluco Alcantara, Alexsander Cipriano Gomez y Alexander Gabriel Peralta Castillo---, por el esfuerzo compartido, la constancia y el compromiso que hicieron posible la realización de este proyecto de mejora.
-
-% --- RESUMEN ---
-\chapter*{Resumen}
-\addcontentsline{toc}{chapter}{Resumen}
-El presente proyecto de mejora tiene como objetivo optimizar y ampliar las funcionalidades de un sistema GIS móvil previamente propuesto para la intermediación de soporte técnico informático a domicilio, orientado a la empresa Servicio Técnico J\&P. La propuesta anterior, titulada \textit{Sistema GIS móvil para intermediación segura de soporte técnico informático} \parencite{dimitrijevich2025}, contemplaba la geolocalización de técnicos y la asignación básica de solicitudes; sin embargo, presentaba limitaciones relevantes: asignación rígida sin negociación directa, ausencia de un cotizador automático, falta de gestión de agendas técnicas, inexistencia de un catálogo comercial para sucursales y deficiente trazabilidad de los estados del servicio.
-Para superar estas deficiencias se desarrolló una solución multiplataforma. Se implementó una aplicación móvil con Flutter (Dart) y una versión web con React y TypeScript, respaldadas por un backend en Node.js con Express, Socket.IO y base de datos MySQL. El sistema incorpora un flujo de intermediación inspirado en modelos de economía colaborativa (tipo InDrive): el cliente publica una solicitud estructurada; el sistema estima un monto referencial mediante un algoritmo que considera los precios base declarados por los técnicos, la distancia y otros factores de mercado; y los técnicos independientes o las tiendas cercanas pueden enviar propuestas y contrapropuestas. Una vez aceptada una propuesta, se habilitan el chat, el agendamiento y el seguimiento de estados del servicio (en camino, en punto, en atención y finalizado), con calificación mutua al término y penalización por cancelaciones injustificadas.
-Adicionalmente, se incorporó un módulo de tiendas y sucursales que permite la publicación de productos, la gestión de un carrito por tienda y el procesamiento de pagos únicamente para la compra de productos a través de la pasarela Culqi, manteniendo el pago de los servicios técnicos fuera de la plataforma (coordinación directa entre las partes). El sistema contempla los roles de cliente, técnico independiente, tienda/sucursal, técnico de sucursal y administrador, y la versión web no se limita a la administración: incorpora módulos para cliente, técnico y sucursal además del panel administrativo. Los procesos de verificación de identidad, certificados profesionales y datos empresariales quedan a cargo del administrador.
-La implementación permitirá automatizar los flujos de cotización, negociación, asignación y seguimiento, atendiendo las 78 horas mensuales de reprocesos diagnosticadas, con una recuperación estimada del 85\,\% del costo de tiempo operativo (\textbf{S/\,5\,736.28} anuales). La evaluación económica consolidada, con una inversión de \textbf{S/\,55\,249.50}, arrojó una relación beneficio/costo de \textbf{1.02} y un periodo de recuperación estimado de \textbf{11 meses y 24 días}. El sistema opera con siete estados trazables, chat habilitado únicamente tras la aceptación de la propuesta, agenda técnica, carritos independientes por sucursal y pasarela Culqi para la compra de productos, además de módulos web para cliente, técnico, sucursal y administración. En conjunto, la solución incrementará la eficiencia operativa, la transparencia de los procesos y la confianza de clientes, técnicos y tiendas participantes.
-
-\textit{Nota de alcance temporal.} Los beneficios cuantificados constituyen proyecciones derivadas del diagnóstico del Capítulo III y del modelo financiero del Capítulo VI. El Sprint 9 se encuentra en ejecución y la entrega formal del MVP está prevista para el 15 de diciembre de 2026.
+Finalmente, a nuestro equipo de trabajo (Josue David Ataulluco Alcantara, Alexsander Cipriano Gomez y Alexander Gabriel Peralta Castillo), por el esfuerzo compartido, la constancia y el compromiso que hicieron posible la realización de este proyecto de mejora.
 
 \tableofcontents
 
-% --- INTRODUCCIÓN ---
+% = ÍNDICES DE TABLAS, FIGURAS Y ANEXOS =
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\listaanexos
+
+% = RESUMEN =
+\phantomsection
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+El presente proyecto de mejora toma como punto de partida la propuesta de un sistema GIS móvil para la intermediación de soporte técnico informático a domicilio, orientada a la empresa Servicio Técnico J\&P, y la amplía con nuevas funcionalidades. Dicha propuesta, titulada \textit{Sistema GIS móvil para intermediación segura de soporte técnico informático} \parencite{dimitrijevich2025}, fue desarrollada en un proyecto anterior, pero no se implementó operativamente en la empresa; contemplaba la geolocalización de técnicos y la asignación básica de solicitudes, y presentaba limitaciones relevantes: asignación rígida sin negociación directa, ausencia de un cotizador automático, falta de gestión de agendas técnicas, inexistencia de un catálogo comercial para sucursales y deficiente trazabilidad de los estados del servicio.
+Para superar estas deficiencias se diseñó y construyó una solución multiplataforma, actualmente en fase final de validación. La solución comprende una aplicación móvil desarrollada con \textbf{Flutter} (\textbf{Dart}) y una versión web con \textbf{React} y \textbf{TypeScript}, respaldadas por un backend en \textbf{Node.js} con \textbf{Express}, \textbf{Socket.IO} y base de datos \textbf{MySQL}. El sistema contempla un flujo de intermediación inspirado en modelos de economía colaborativa (tipo InDrive): el cliente publica una solicitud estructurada; el sistema estima un monto referencial mediante un algoritmo que considera los precios base declarados por los técnicos, la distancia y otros factores de mercado; y los técnicos independientes o las tiendas cercanas pueden enviar propuestas y contrapropuestas. El ciclo completo se registra en siete estados trazables (pendiente, ofertado, asignado, en camino, en punto, en progreso y completado); una vez aceptada una propuesta, se habilitan el chat y el agendamiento, con calificación mutua al término y penalización por cancelaciones injustificadas.
+Adicionalmente, la solución incorpora un módulo de tiendas y sucursales que permite la publicación de productos, la gestión de un carrito por tienda y el procesamiento de pagos únicamente para la compra de productos a través de la pasarela \textbf{Culqi}, manteniendo el pago de los servicios técnicos fuera de la plataforma (coordinación directa entre las partes). El sistema contempla los roles de cliente, técnico, tienda/sucursal y administrador; el técnico perteneciente a una tienda física se modela como técnico vinculado a la sucursal correspondiente, sin constituir un rol de acceso adicional. La plataforma web incluye módulos para cliente, técnico, sucursal y administración. Los procesos de verificación de identidad, certificados profesionales y datos empresariales quedan a cargo del administrador.
+La implementación permitirá automatizar los flujos de cotización, negociación, asignación y seguimiento, atendiendo las 78 horas mensuales de reprocesos diagnosticadas, con una recuperación estimada del 85\,\% del costo de tiempo operativo (S/\,5\,736.28 anuales). La evaluación económica consolidada, con una inversión de S/\,55\,248.74, proyecta una relación beneficio/costo de 1.02 y un periodo de recuperación estimado de 11 meses y 24 días. El sistema contempla, además de la secuencia de estados señalada, chat habilitado únicamente tras la aceptación de la propuesta, agenda técnica, carritos independientes por sucursal y pasarela Culqi para la compra de productos. En conjunto, la solución incrementará la eficiencia operativa, la transparencia de los procesos y la confianza de clientes, técnicos y tiendas participantes.
+
+\textit{Nota de alcance temporal.} Los beneficios cuantificados constituyen proyecciones derivadas del diagnóstico del Capítulo III y del modelo financiero del Capítulo VI, por lo que se presentan como resultados esperados y no como mediciones posteriores a la entrega. El Sprint 9 (22/11-15/12/2026) se encuentra en ejecución y el despliegue y la entrega formal del MVP están previstos para el 15 de diciembre de 2026.
+
+% = INTRODUCCIÓN =
+\phantomsection
 \chapter*{Introducción}
 \addcontentsline{toc}{chapter}{Introducción}
 En el entorno actual, el soporte técnico informático a domicilio se ha convertido en un servicio esencial tanto para hogares como para pequeñas y medianas empresas. La creciente dependencia de equipos de cómputo y dispositivos conectados exige respuestas rápidas, transparentes y confiables. Sin embargo, en muchas organizaciones del sector todavía predominan procesos manuales o semi-digitales: solicitudes registradas de forma informal, cotizaciones calculadas sin criterios estandarizados, asignación rígida de técnicos y escasa trazabilidad del estado del servicio.
-Esta situación genera demoras, pérdida de oportunidades comerciales, desconfianza del cliente y dificultades para controlar la operación. En el caso de Servicio Técnico J\&P, se había formulado previamente un sistema GIS móvil orientado a la intermediación de soporte técnico \parencite{dimitrijevich2025}; no obstante, mantenía limitaciones relevantes, entre ellas la ausencia de negociación bidireccional entre cliente y técnico, la falta de un cotizador automático, la inexistencia de un catálogo comercial para sucursales y una trazabilidad incompleta de los estados del servicio.
+Esta situación genera demoras, pérdida de oportunidades comerciales, desconfianza del cliente y dificultades para controlar la operación. En el caso de Servicio Técnico J\&P, se había desarrollado previamente un sistema GIS móvil orientado a la intermediación de soporte técnico \parencite{dimitrijevich2025}; no obstante, dicho trabajo no se implementó operativamente en la empresa y presentaba limitaciones relevantes, entre ellas la ausencia de negociación bidireccional entre cliente y técnico, la falta de un cotizador automático, la inexistencia de un catálogo comercial para sucursales y una trazabilidad incompleta de los estados del servicio.
 Frente a este escenario, el presente proyecto de mejora propone el desarrollo de una plataforma multiplataforma que optimice la intermediación, la geolocalización de técnicos cercanos y la gestión transaccional de los servicios a domicilio. La solución integra una aplicación móvil desarrollada con \textbf{Flutter}, una plataforma web con módulos para cliente, técnico, sucursal y administrador, construida con \textbf{React} y \textbf{TypeScript}, y un backend en \textbf{Node.js} con \textbf{Express}, \textbf{Socket.IO} y base de datos \textbf{MySQL}. Asimismo, incorpora un flujo de propuestas y contrapropuestas inspirado en modelos de economía colaborativa, un algoritmo de estimación paramétrica de costos, control de agenda, chat habilitado solo tras la aceptación de la propuesta, seguimiento de estados del servicio y un módulo de tiendas con carrito y pagos digitales a través de \textbf{Culqi}, exclusivamente para la compra de productos.
 El documento se organiza de la siguiente manera. El Capítulo I presenta las generalidades de la empresa. El Capítulo II formaliza el plan del proyecto, incluyendo el problema, los objetivos, los antecedentes, la justificación y el marco teórico. El Capítulo III analiza la situación actual mediante diagramas de proceso, causa-efecto y priorización de causas. El Capítulo IV describe la propuesta técnica y la metodología de desarrollo. El Capítulo V detalla los costos de implementación. El Capítulo VI evalúa los beneficios y la relación costo-beneficio de la mejora. El Capítulo VII presenta las conclusiones, la discusión comparativa con los antecedentes y los resultados del proyecto. Finalmente, el Capítulo VIII formula las recomendaciones para la empresa y las líneas de trabajo futuro.
 
 % Restaurar el espaciado original para los capítulos numerados.
 \titlespacing*{\chapter}{0pt}{180pt}{60pt}
 
-% --- CAPÍTULO I ---
+% = CAPÍTULO I =
 \include{capitulos/Capitulo_1}
 
-% --- CAPÍTULO II ---
+% = CAPÍTULO II =
 \include{capitulos/Capitulo_2}
 
-% --- CAPÍTULO III ---
+% = CAPÍTULO III =
 \include{capitulos/Capitulo_3}
 
-% --- CAPÍTULO IV ---
+% = CAPÍTULO IV =
 \include{capitulos/Capitulo_4}
 
-% --- CAPÍTULO V ---
+% = CAPÍTULO V =
 \include{capitulos/Capitulo_5}
 
-% --- CAPÍTULO VI ---
+% = CAPÍTULO VI =
 \include{capitulos/Capitulo_6}
 
-% --- CAPÍTULO VII ---
+% = CAPÍTULO VII =
 \include{capitulos/Capitulo_7}
 
-% --- CAPÍTULO VIII ---
+% = CAPÍTULO VIII =
 \include{capitulos/Capitulo_8}
 
 \printbibliography[title={Referencias}]
 
-% --- ANEXOS ---
+% = ANEXOS =
 \include{Anexos}
 
 \end{document}

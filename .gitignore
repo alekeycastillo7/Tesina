@@ -6,6 +6,7 @@
 *.log
 *.out
 *.toc
+*.anx
 *.bbl
 *.blg
 *.bcf
