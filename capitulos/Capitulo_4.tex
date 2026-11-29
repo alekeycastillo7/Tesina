@@ -36,7 +36,7 @@ El \textbf{Product Owner} decide el orden del Product Backlog y acepta o rechaza
 \caption{Roles del equipo Scrum}
 \label{tab:roles-scrum}
 \footnotesize
-\begin{tabular}{p{3.3cm}p{4.4cm}p{6.5cm}}
+\begin{tabularx}{\textwidth}{L{2.8cm}L{4.0cm}Y}
 \toprule
 \textbf{Rol} & \textbf{Integrante} & \textbf{Responsabilidad en el proyecto} \\
 \midrule
@@ -49,7 +49,7 @@ Desarrollador & Alexander Gabriel Peralta Castillo & Desarrolla las historias y 
 Desarrollador junior & Naydelin Noemi Hilario Tacuchi & Apoya en la construcción de vistas y componentes del frontend. \\
 Desarrollador junior & Jose Orlando Castillo Maita & Apoya en la construcción de vistas y componentes del frontend. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -84,65 +84,11 @@ Cada actividad recibe un código (por ejemplo, \texttt{JYP-20}) utilizado en las
 \textit{Nota.} Captura del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
 \end{flushleft}
 
-\subsubsection{Evidencia visual de los Sprints en Jira}
-
-A continuación se presentan las capturas detalladas de la planificación y distribución de tareas asignadas en cada uno de los sprints del proyecto dentro de Jira Software:
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{images/JiraSprint1JYP.png}
-    \caption{Vista de actividades y tareas planificadas en el Sprint 1}
-    \label{fig:jira-sprint-1}
-\end{figure}
-\begin{flushleft}
-\textit{Nota.} Detalle de tareas de la épica de seguridad y arquitectura base en Jira Software. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{images/JiraSprint2JYP.png}
-    \caption{Vista de actividades y tareas planificadas en el Sprint 2}
-    \label{fig:jira-sprint-2}
-\end{figure}
-\begin{flushleft}
-\textit{Nota.} Detalle de tareas del módulo de solicitudes y negociación técnica en Jira Software. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{images/JiraSprint3JYP.png}
-    \caption{Vista de actividades y tareas planificadas en el Sprint 3}
-    \label{fig:jira-sprint-3}
-\end{figure}
-\begin{flushleft}
-\textit{Nota.} Detalle de tareas del módulo de cotización, agenda y trazabilidad en Jira Software. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{images/JiraSprint4JYP.png}
-    \caption{Vista de actividades y tareas planificadas en el Sprint 4}
-    \label{fig:jira-sprint-4}
-\end{figure}
-\begin{flushleft}
-\textit{Nota.} Detalle de tareas del módulo de chat en tiempo real y notificaciones en Jira Software. Elaboración propia.
-\end{flushleft}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{images/JiraSprint5JYP.png}
-    \caption{Vista de actividades y tareas planificadas en el Sprint 5}
-    \label{fig:jira-sprint-5}
-\end{figure}
-\begin{flushleft}
-\textit{Nota.} Detalle de tareas de sucursales, catálogo y módulo de administración/QA en Jira Software. Elaboración propia.
-\end{flushleft}
-
 \subsubsection{Planificación de sprints}
 
 El desarrollo del sistema se organizó en nueve sprints programados entre el 2 de agosto y el 15 de diciembre de 2026. El orden sintáctico y cronológico sigue de forma estricta el recorrido real de la información en el proceso de soporte técnico a domicilio y comercio electrónico de sucursales: inicia con la arquitectura base, autenticación y gestión de usuarios; avanza hacia la publicación de solicitudes, negociación de propuestas y cierre de tratos; continúa con la cotización referencial, agendamiento y trazabilidad operativa; integra la comunicación síncrona y notificaciones; incorpora la gestión multi-sucursal y catálogo de productos; habilita la pasarela de pagos para el checkout; y concluye con el módulo administrativo, aseguramiento de calidad (QA) y el despliegue final del Producto Mínimo Viable (MVP).
 
-Esta secuenciación atiende de manera directa y prioritaria las cuatro causas que, con 28 de las 35 menciones (80.00\,\%), alcanzan el corte del diagrama de Pareto (Capítulo III): la falta de cotización automática dinámica, incluidos precios según distancia y prioridad (\textbf{CA1}); la asignación rígida con falta de negociación y comunicación directa (\textbf{CA2}); la deficiente trazabilidad del estado del servicio (\textbf{CA3}); y la ausencia de una agenda centralizada de atenciones (\textbf{CA4}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio antes de integrar la venta de productos por catálogo y los controles administrativos.
+Esta secuenciación atiende de manera directa y prioritaria las seis causas que, con 620 de 745 puntos (83.22\,\% acumulado), alcanzan el corte del diagrama de Pareto (Capítulo III): la falta de cotización automática dinámica, incluidos precios según distancia y prioridad (\textbf{CA1}); la asignación rígida con falta de negociación y comunicación directa (\textbf{CA2}); la deficiente trazabilidad del estado del servicio (\textbf{CA3}); la ausencia de una agenda centralizada de atenciones (\textbf{CA4}); la ausencia de validación de identidad del técnico (\textbf{CA5}); y la ausencia de catálogo de productos y control de stock (\textbf{CA6}). Al abordar estos factores en las etapas tempranas de desarrollo, se garantizó la estabilidad del flujo central de atención a domicilio y del canal comercial antes de completar los controles administrativos. Las causas \textbf{CA7} (capacitación técnica insuficiente ante nuevos modelos de equipos) y \textbf{CA8} (alta rotación del personal de atención en tienda) quedan fuera del alcance del sistema por corresponder a la gestión del personal y se tratan en el Capítulo VIII.
 
 La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objetivos específicos y el volumen de actividades comprometidas por cada ciclo de trabajo.
 
@@ -152,7 +98,7 @@ La Tabla~\ref{tab:plan-sprints} sintetiza la planificación temporal, los objeti
 \label{tab:plan-sprints}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lp{2.6cm}p{6.0cm}c}
+\begin{tabularx}{\textwidth}{L{4.2cm}L{2.9cm}YK{1.0cm}}
 \toprule
 \textbf{Sprint} & \textbf{Duración} & \textbf{Objetivo del sprint} & \textbf{Act.} \\
 \midrule
@@ -168,15 +114,41 @@ Sprint 9: QA, despliegue y entrega & 22/11 - 15/12/2026 & Ejecutar pruebas integ
 \midrule
 \textbf{Total} & 02/08 - 15/12/2026 & & 57 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 \begin{flushleft}
 \textit{Nota.} Los sprints del 1 al 8 cuentan con una cadencia fija de dos semanas (14 días), mientras que el Sprint 9 abarca 24 días calendario (22/11-15/12/2026) para realizar las pruebas de aceptación, el empaquetado y el despliegue del MVP. Fechas y tareas extraídas de Jira Software para el proyecto Servicio Técnico J\&P. Elaboración propia.
 \end{flushleft}
 
-\subsubsection{Reportes de BurndownChart por sprint}
+\subsubsection{Evidencia por sprint: vista de Jira, código y avance}
 
-A continuación se presentan los reportes de BurndownChart exportados de Jira Software para cada uno de los nueve sprints. En cada gráfico se compara el trabajo pendiente diario con la línea ideal de avance, lo que permite verificar el cumplimiento del compromiso de actividades asignadas a cada ciclo.
+Para cada sprint se presenta el mismo orden de evidencia: primero la vista de Jira con las tareas planificadas, luego el fragmento de código —o la estructura de datos cuando corresponde— y, finalmente, el reporte del BurndownChart exportado de Jira Software. Este orden permite contrastar directamente lo planificado, lo implementado y el avance real de cada ciclo.
+
+\textbf{\large Sprint 1: Fundación y acceso.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint1JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 1 en Jira Software}
+    \label{fig:jira-sprint-1}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas de la épica de seguridad y arquitectura base en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S1/01_JYP-04_auth.middleware.png}
+    \caption{Evidencia de código del Sprint 1: middleware de autenticación (JYP-04)}
+    \label{fig:codigo-sprint-1}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Fragmento del middleware de autenticación implementado en el Sprint 1. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
 
 \begin{figure}[H]
   \centering
@@ -188,6 +160,292 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 1 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
+\textbf{\large Sprint 2: Perfiles y roles.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint2JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 2 en Jira Software}
+    \label{fig:jira-sprint-2}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del Sprint 2 en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de la base de datos (Sprint 2).}
+
+Durante este sprint se ajustó la tarea de modelado de datos para adecuar el esquema relacional a los requerimientos de perfiles, solicitudes y catálogo. El modelo entidad-relación del esquema \texttt{servicio\_tecnico} se presenta en las Figuras~\ref{fig:er-usuarios} a~\ref{fig:er-billetera}, organizado en seis dominios funcionales; a continuación se detallan las estructuras implementadas en MySQL 8.x, dos tablas por lámina para facilitar su lectura.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/1.png}
+\caption{Diagrama entidad-relación: usuarios, roles, sucursales y acreditación}
+\label{fig:er-usuarios}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/2.png}
+\caption{Diagrama entidad-relación: catálogo técnico y algoritmo de cotización}
+\label{fig:er-cotizacion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/3.png}
+\caption{Diagrama entidad-relación: solicitudes de servicio}
+\label{fig:er-solicitudes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/4.png}
+\caption{Diagrama entidad-relación: chat, reseñas, penalizaciones e incidencias}
+\label{fig:er-chat}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/5.png}
+\caption{Diagrama entidad-relación: e-commerce y pasarela Culqi}
+\label{fig:er-ecommerce}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/diagramaER/6.png}
+\caption{Diagrama entidad-relación: billetera del técnico, retiros y notificaciones}
+\label{fig:er-billetera}
+\end{figure}
+
+\begin{flushleft}
+\textit{Nota.} Diagramas entidad-relación del esquema \texttt{servicio\_tecnico}, organizados por dominio funcional. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/01_Usuario.png}
+\caption{Tabla 01 del esquema \texttt{servicio\_tecnico}: Usuario (Sprint 2)}
+\label{fig:bd-01}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/02_Cliente.png}
+\caption{Tabla 02 del esquema \texttt{servicio\_tecnico}: Cliente (Sprint 2)}
+\label{fig:bd-02}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/03_CodigoValidacion.png}
+\caption{Tabla 03 del esquema \texttt{servicio\_tecnico}: Código de validación (Sprint 2)}
+\label{fig:bd-03}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/04_Sucursal.png}
+\caption{Tabla 04 del esquema \texttt{servicio\_tecnico}: Sucursal (Sprint 2)}
+\label{fig:bd-04}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/05_Tecnico.png}
+\caption{Tabla 05 del esquema \texttt{servicio\_tecnico}: Técnico (Sprint 2)}
+\label{fig:bd-05}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/06_CertificadoTecnico.png}
+\caption{Tabla 06 del esquema \texttt{servicio\_tecnico}: Certificado de técnico (Sprint 2)}
+\label{fig:bd-06}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/07_Categoria.png}
+\caption{Tabla 07 del esquema \texttt{servicio\_tecnico}: Categoría (Sprint 2)}
+\label{fig:bd-07}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/08_Especialidad.png}
+\caption{Tabla 08 del esquema \texttt{servicio\_tecnico}: Especialidad (Sprint 2)}
+\label{fig:bd-08}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/09_TarifaTecnicoServicio.png}
+\caption{Tabla 09 del esquema \texttt{servicio\_tecnico}: Tarifa técnico-servicio (Sprint 2)}
+\label{fig:bd-09}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/10_ReferenciaPrecioMercado.png}
+\caption{Tabla 10 del esquema \texttt{servicio\_tecnico}: Referencia de precio de mercado (Sprint 2)}
+\label{fig:bd-10}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/11_Ubicaciones.png}
+\caption{Tabla 11 del esquema \texttt{servicio\_tecnico}: Ubicaciones (Sprint 2)}
+\label{fig:bd-11}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/12_SolicitudServicio.png}
+\caption{Tabla 12 del esquema \texttt{servicio\_tecnico}: Solicitud de servicio (Sprint 2)}
+\label{fig:bd-12}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/13_Imagen_Solicitud.png}
+\caption{Tabla 13 del esquema \texttt{servicio\_tecnico}: Imagen de solicitud (Sprint 2)}
+\label{fig:bd-13}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/14_OfertasTecnico.png}
+\caption{Tabla 14 del esquema \texttt{servicio\_tecnico}: Ofertas del técnico (Sprint 2)}
+\label{fig:bd-14}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/15_ChatSala.png}
+\caption{Tabla 15 del esquema \texttt{servicio\_tecnico}: Sala de chat (Sprint 2)}
+\label{fig:bd-15}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/16_MensajeChat.png}
+\caption{Tabla 16 del esquema \texttt{servicio\_tecnico}: Mensaje de chat (Sprint 2)}
+\label{fig:bd-16}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/16_1_MensajeChatLectura.png}
+\caption{Tabla 16.1 del esquema \texttt{servicio\_tecnico}: Lectura de mensaje (Sprint 2)}
+\label{fig:bd-16-1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/17_Resena.png}
+\caption{Tabla 17 del esquema \texttt{servicio\_tecnico}: Reseña (Sprint 2)}
+\label{fig:bd-17}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/18_PenalizacionCancelacion.png}
+\caption{Tabla 18 del esquema \texttt{servicio\_tecnico}: Penalización por cancelación (Sprint 2)}
+\label{fig:bd-18}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/19_ReporteIncidencia.png}
+\caption{Tabla 19 del esquema \texttt{servicio\_tecnico}: Reporte de incidencia (Sprint 2)}
+\label{fig:bd-19}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/20_Producto.png}
+\caption{Tabla 20 del esquema \texttt{servicio\_tecnico}: Producto (Sprint 2)}
+\label{fig:bd-20}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/21_Pedido.png}
+\caption{Tabla 21 del esquema \texttt{servicio\_tecnico}: Pedido (Sprint 2)}
+\label{fig:bd-21}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/21_1_payment_logs.png}
+\caption{Tabla 21.1 del esquema \texttt{servicio\_tecnico}: Registro de pagos (Sprint 2)}
+\label{fig:bd-21-1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/22_DetallePedido.png}
+\caption{Tabla 22 del esquema \texttt{servicio\_tecnico}: Detalle de pedido (Sprint 2)}
+\label{fig:bd-22}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/23_Notificacion.png}
+\caption{Tabla 23 del esquema \texttt{servicio\_tecnico}: Notificación (Sprint 2)}
+\label{fig:bd-23}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/24_MovimientoBilletera.png}
+\caption{Tabla 24 del esquema \texttt{servicio\_tecnico}: Movimiento de billetera (Sprint 2)}
+\label{fig:bd-24}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/25_SolicitudRetiro.png}
+\caption{Tabla 25 del esquema \texttt{servicio\_tecnico}: Solicitud de retiro (Sprint 2)}
+\label{fig:bd-25}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/26_Comprobante.png}
+\caption{Tabla 26 del esquema \texttt{servicio\_tecnico}: Comprobante (Sprint 2)}
+\label{fig:bd-26}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/27_CategoriaProducto.png}
+\caption{Tabla 27 del esquema \texttt{servicio\_tecnico}: Categoría de producto (Sprint 2)}
+\label{fig:bd-27}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/28_ResenaEtiqueta.png}
+\caption{Tabla 28 del esquema \texttt{servicio\_tecnico}: Etiqueta de reseña (Sprint 2)}
+\label{fig:bd-28}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=10.0cm,keepaspectratio]{images/database/tablas/29_ResenaEtiquetaDetalle.png}\\
+\textbf{29. Detalle de etiqueta de reseña}
+\caption{Tabla 29 del esquema \texttt{servicio\_tecnico}: Detalle de etiqueta de reseña (Sprint 2)}
+\label{fig:bd-29}
+\end{figure}
+
+\begin{flushleft}
+\textit{Nota.} Diseño de las tablas del esquema \texttt{servicio\_tecnico} ajustado durante el Sprint 2. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint2JYP_Reporte.png}
@@ -197,6 +455,50 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \begin{flushleft}
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 2 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
+
+\textbf{\large Sprint 3: Solicitudes y propuestas.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint3JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 3 en Jira Software}
+    \label{fig:jira-sprint-3}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de solicitudes y propuestas en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S3/01_JYP-14_create-service.usecase.png}
+    \caption{Evidencia de código del Sprint 3: creación de solicitud (JYP-14)}
+    \label{fig:codigo-sprint-3a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S3/02_JYP-15_create-service.usecase.png}
+    \caption{Evidencia de código del Sprint 3: registro de solicitud (JYP-15)}
+    \label{fig:codigo-sprint-3b}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S3/03_JYP-16_send-offer.usecase.png}
+    \caption{Evidencia de código del Sprint 3: envío de propuesta (JYP-16)}
+    \label{fig:codigo-sprint-3c}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S3/04_JYP-18_accept-offer.usecase.png}
+    \caption{Evidencia de código del Sprint 3: aceptación de propuesta (JYP-18)}
+    \label{fig:codigo-sprint-3d}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Casos de uso implementados en el Sprint 3 para el flujo de publicación, propuesta y aceptación. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
 
 \begin{figure}[H]
   \centering
@@ -208,6 +510,44 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 3 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
+\textbf{\large Sprint 4: Agenda, cotización y trazabilidad.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint4JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 4 en Jira Software}
+    \label{fig:jira-sprint-4}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de cotización, agenda y trazabilidad en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S4/01_JYP-21_service.repository.png}
+    \caption{Evidencia de código del Sprint 4: repositorio de servicios (JYP-21)}
+    \label{fig:codigo-sprint-4a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S4/02_JYP-23_advance-state.usecase.png}
+    \caption{Evidencia de código del Sprint 4: avance de estados (JYP-23)}
+    \label{fig:codigo-sprint-4b}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S4/03_JYP-25_service_request_screen.png}
+    \caption{Evidencia de código del Sprint 4: pantalla de solicitud de servicio (JYP-25)}
+    \label{fig:codigo-sprint-4c}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Componentes implementados en el Sprint 4 para la persistencia y el seguimiento del servicio. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint4JYP_Reporte.png}
@@ -217,6 +557,50 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \begin{flushleft}
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 4 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
+
+\textbf{\large Sprint 5: Chat y tiempo real.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint5JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 5 en Jira Software}
+    \label{fig:jira-sprint-5}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de comunicación síncrona en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S5/01_JYP-27_socket.png}
+    \caption{Evidencia de código del Sprint 5: servidor Socket.IO (JYP-27)}
+    \label{fig:codigo-sprint-5a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S5/02_JYP-28_chat_screen.png}
+    \caption{Evidencia de código del Sprint 5: pantalla de chat (JYP-28)}
+    \label{fig:codigo-sprint-5b}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S5/03_JYP-29_ChatCenterView.png}
+    \caption{Evidencia de código del Sprint 5: centro de chat (JYP-29)}
+    \label{fig:codigo-sprint-5c}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S5/04_JYP-31_message.repository.png}
+    \caption{Evidencia de código del Sprint 5: repositorio de mensajes (JYP-31)}
+    \label{fig:codigo-sprint-5d}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Componentes de comunicación en tiempo real implementados en el Sprint 5. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
 
 \begin{figure}[H]
   \centering
@@ -228,6 +612,38 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 5 (6 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
+\textbf{\large Sprint 6: Sucursales y catálogo.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint6JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 6 en Jira Software}
+    \label{fig:jira-sprint-6}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de sucursales y catálogo en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/sprint6/image.png}
+    \caption{Evidencia de código del Sprint 6: caso de uso de obtención de sucursales}
+    \label{fig:codigo-sprint-6a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/sprint6/image2.png}
+    \caption{Evidencia de código del Sprint 6: caso de uso de obtención de productos}
+    \label{fig:codigo-sprint-6b}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Casos de uso del módulo de sucursales y catálogo implementados en el Sprint 6. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint6JYP_Reporte.png}
@@ -237,6 +653,38 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \begin{flushleft}
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 6 (5 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
+
+\textbf{\large Sprint 7: Pedidos y pagos.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint7JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 7 en Jira Software}
+    \label{fig:jira-sprint-7}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas del módulo de pedidos y pasarela de pagos en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S7/01_JYP-39_store.repository.png}
+    \caption{Evidencia de código del Sprint 7: repositorio de tienda (JYP-39)}
+    \label{fig:codigo-sprint-7a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S7/02_JYP-39_CulqiPaymentModal.png}
+    \caption{Evidencia de código del Sprint 7: modal de pago Culqi (JYP-39)}
+    \label{fig:codigo-sprint-7b}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Componentes del checkout y de la integración con Culqi implementados en el Sprint 7. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
 
 \begin{figure}[H]
   \centering
@@ -248,6 +696,38 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 7 (4 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
+\textbf{\large Sprint 8: Cierre, calificación y QA.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint8JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 8 en Jira Software}
+    \label{fig:jira-sprint-8}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas de cierre, calificación y aseguramiento de calidad en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S8/01_JYP-24_advance-state.usecase.png}
+    \caption{Evidencia de código del Sprint 8: avance de estados (JYP-24)}
+    \label{fig:codigo-sprint-8a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/evidencia/S8/02_JYP-43_create-rating.usecase.png}
+    \caption{Evidencia de código del Sprint 8: creación de calificación (JYP-43)}
+    \label{fig:codigo-sprint-8b}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Componentes de cierre de servicio y valoración implementados en el Sprint 8. Elaboración propia.
+\end{flushleft}
+
+\textbf{Reporte de avance.}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint8JYP_Reporte.png}
@@ -258,6 +738,24 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 8 (7 actividades comprometidas), exportado de Jira Software. Elaboración propia.
 \end{flushleft}
 
+\textbf{\large Sprint 9: QA, despliegue y entrega.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/JiraSprint9JYP.png}
+    \caption{Vista de tareas planificadas del Sprint 9 en Jira Software}
+    \label{fig:jira-sprint-9}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Detalle de tareas de pruebas finales y despliegue del MVP en Jira Software. Elaboración propia.
+\end{flushleft}
+
+\textbf{Evidencia de código.}
+
+No se exportó una captura de código independiente para este sprint; al ser un ciclo de pruebas y despliegue, la evidencia se concentra en la vista de Jira y en el reporte parcial de avance.
+
+\textbf{Reporte de avance.}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/JiraSprint9JYP_Reporte.png}
@@ -266,6 +764,50 @@ A continuación se presentan los reportes de BurndownChart exportados de Jira So
 \end{figure}
 \begin{flushleft}
 \textit{Nota.} Trabajo pendiente y línea ideal de avance del Sprint 9 (9 actividades comprometidas), en ejecución a la fecha de corte de este documento; exportado de Jira Software. Elaboración propia.
+\end{flushleft}
+
+\subsubsection{Pruebas de estrés del backend}
+
+Con el fin de verificar la estabilidad del sistema frente a cargas crecientes, se ejecutó una batería de pruebas de estrés sobre los endpoints críticos del backend, con tres niveles de concurrencia (50, 150 y 300 conexiones) y criterios de aceptación de cero errores de red y cero respuestas 4xx o 5xx. Las Figuras~\ref{fig:estres-ejecucion} a \ref{fig:estres-configuracion} documentan la ejecución, los resultados, el cierre de la prueba y la configuración del script. Esta evidencia se presenta de forma independiente por tratarse de una validación técnica transversal a todo el desarrollo, no de un entregable vinculado a un sprint específico.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/pruebas_estres/image.png}
+    \caption{Ejecución de la batería de pruebas de estrés sobre el backend}
+    \label{fig:estres-ejecucion}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Ejecución del script \texttt{npm run test:stress}. Tras el calentamiento de 5 conexiones durante 2 s, se probaron los endpoints de inicio de sesión, listado de solicitudes y creación de servicios con 50, 150 y 300 conexiones. El encabezado \texttt{x-forwarded-for} se rota en cada petición para medir la capacidad real del servidor sin activar el límite de 10 intentos por IP del \texttt{rate-limiter}. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/pruebas_estres/image2.png}
+    \caption{Resultados de las pruebas de estrés por endpoint y nivel de concurrencia}
+    \label{fig:estres-resultados}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Métricas por endpoint: tiempo promedio y percentil 95 en milisegundos, peticiones por segundo (RPS), respuestas 2xx y errores 4xx o 5xx. Los nueve escenarios registraron 0 errores de red y 0 respuestas 4xx o 5xx. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/pruebas_estres/image3.png}
+    \caption{Cierre y verificación de los criterios de aceptación de la prueba}
+    \label{fig:estres-cierre}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Registro de rezago del event loop superior a 20 ms por endpoint, verificación de todos los criterios de aceptación y limpieza de los datos de prueba del entorno QA. Elaboración propia.
+\end{flushleft}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/pruebas_estres/image4.png}
+    \caption{Configuración del script de pruebas de estrés}
+    \label{fig:estres-configuracion}
+\end{figure}
+\begin{flushleft}
+\textit{Nota.} Parámetros configurables de \texttt{run-stress.js}: duración de 15 s, niveles de concurrencia de 50, 150 y 300, enfriamiento de 5 s entre endpoints, 50 registros semilla y umbral de errores en cero. Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Product Backlog}
@@ -280,7 +822,7 @@ La épica de \textit{Acceso, roles y seguridad} (\texttt{JYP-1}) concentra 13 ac
 \label{tab:epicas}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{1.6cm}p{4.2cm}p{6.4cm}c}
+\begin{tabularx}{\textwidth}{L{1.5cm}L{4.2cm}YK{1.1cm}}
 \toprule
 \textbf{Código} & \textbf{Épica} & \textbf{Propósito principal} & \textbf{Act.} \\
 \midrule
@@ -293,18 +835,18 @@ JYP-6 & Administración, calificación y QA & Panel administrativo, valoraciones
 \midrule
 \textbf{Total} & & & 57 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 \begin{flushleft}
-\textit{Nota.} Recuento total de actividades programadas en los Sprints 1 al 9 en Jira Software para el proyecto Servicio Técnico J\&P: ejecutadas en los Sprints 1-8 y en curso en el Sprint 9 a la fecha de corte de este documento. Elaboración propia.
+\textit{Nota.} Elaboración propia. La columna \textbf{Act.} registra el número de ítems de Jira por épica; el total es 57.
 \end{flushleft}
 
 \begingroup
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.15}
 
-\begin{longtable}{p{1.3cm}p{7.2cm}p{2.0cm}p{1.4cm}c}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{9.3cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.4cm}c}
 \caption{Product Backlog Consolidado de los Sprints 1 al 9} \label{tab:product-backlog} \\
 
 \toprule
@@ -320,6 +862,10 @@ JYP-6 & Administración, calificación y QA & Panel administrativo, valoraciones
 \multicolumn{5}{r}{\textit{Continúa en la siguiente página}} \\
 \bottomrule
 \endfoot
+
+\midrule
+\bottomrule
+\endlastfoot
 
 JYP-01 & Configurar monorepo y proyectos base & Tarea & JYP-1 & S1 \\
 JYP-02 & Implementar servidor backend con respuestas JSON & Tarea & JYP-1 & S1 \\
@@ -381,10 +927,8 @@ JYP-74 & Validación con el Product Owner y entrega formal del MVP & Historia & 
 \bottomrule
 \end{longtable}
 \endgroup
-
-\vspace{-1.0em}
 \begin{flushleft}
-\textit{Nota.} Actividades registradas en Jira Software para el proyecto Servicio Técnico J\&P, ordenadas por sprint. El Sprint 9 corresponde a QA, despliegue y entrega del MVP (22 nov - 15 dic) y se encuentra en ejecución a la fecha de corte. Elaboración propia.
+\textit{Nota.} Elaboración propia. Los identificadores \texttt{JYP-01} a \texttt{JYP-74} son los asignados por Jira. El salto entre \texttt{JYP-48} y \texttt{JYP-66} procede de la refinación del backlog, en la que varios ítems se fusionaron o descartaron y Jira conservó su numeración original; no implica actividades omitidas en el recuento de 57.
 \end{flushleft}
 
 \subsection{Seguimiento y verificación de la mejora}
@@ -396,7 +940,6 @@ Los criterios de aceptación especifican las condiciones funcionales y operativa
 \begin{itemize}
     \item La historia de usuario o tarea funciona adecuadamente integrada en el entorno de prueba y satisface la totalidad de sus criterios de aceptación.
     \item Las validaciones de datos, los permisos de seguridad y el control de acceso basado en roles (RBAC) deben comprobarse en la aplicación móvil, la plataforma web y el servidor backend.
-    \item El análisis de código fuente mediante herramientas de revisión estática (SonarQube) no debe reportar defectos bloqueantes ni vulnerabilidades críticas, manteniendo la estabilidad del código.
     \item Las pruebas aplicables del flujo de soporte técnico (publicación, negociación, cotización y trazabilidad) y del módulo comercial deben tener resultados reproducibles y no deben existir defectos bloqueantes para el recorrido comprometido.
     \item Los eventos de comunicación en tiempo real (Socket.IO) y la integración de la pasarela de pagos (Culqi) para productos deben verificarse mediante ejecuciones controladas en ambiente de prueba.
     \item Se conservarán las evidencias técnicas necesarias (registros de auditoría, capturas de pantalla y documentación en Jira Software) para demostrar el resultado esperado.
@@ -408,7 +951,7 @@ La revisión del producto junto con la validación de los criterios de aceptaci�
 
 Se conservan capturas reales de las épicas, del Product Backlog general y del tablero de seguimiento en Jira Software; historias de usuario registradas con sus respectivos criterios de aceptación y responsables; resultados de pruebas del sistema; y registros de revisión. 
 
-El seguimiento del proyecto informa únicamente el trabajo seleccionado y efectivamente terminado, así como los defectos pendientes e impedimentos identificados, sin asignar porcentajes arbitrarios a las columnas del tablero. Asimismo, los resultados de rendimiento, disponibilidad, cifrado y protección de datos se reportan formalmente cuando se realiza una comprobación específica sobre el componente correspondiente.
+El seguimiento del proyecto informa el trabajo seleccionado y efectivamente terminado, además de los defectos pendientes y los impedimentos identificados. Los resultados de rendimiento, disponibilidad, cifrado y protección de datos se reportan de forma específica en las Figuras~\ref{fig:estres-ejecucion} a~\ref{fig:estres-configuracion}, que documentan la batería de pruebas de estrés del backend.
 
 La Figura~\ref{fig:jira-epicas-evidencia} muestra la estructuración modular del proyecto agrupada en sus épicas principales dentro de Jira Software.
 
@@ -442,840 +985,840 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/01_login.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/01_login.png}
     \caption{Inicio de sesión en la plataforma web}
     \label{fig:web-auth-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Inicio de sesión en la plataforma web (RF-002). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/02_registro_tipo_cuenta.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/02_registro_tipo_cuenta.png}
     \caption{Selección del tipo de cuenta durante el registro web}
     \label{fig:web-auth-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Selección del tipo de cuenta durante el registro web (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/03_registro_cliente.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/03_registro_cliente.png}
     \caption{Registro de cliente en la plataforma web}
     \label{fig:web-auth-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de cliente en la plataforma web (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/04_registro_tecnico.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/04_registro_tecnico.png}
     \caption{Registro de técnico con datos profesionales en la web}
     \label{fig:web-auth-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de técnico con datos profesionales en la web (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/05_registro_sucursal.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/05_registro_sucursal.png}
     \caption{Registro de sucursal comercial en la web}
     \label{fig:web-auth-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de sucursal comercial en la web (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/06_verificacion_codigo.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/06_verificacion_codigo.png}
     \caption{Verificación de cuenta mediante código OTP en la web}
     \label{fig:web-auth-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Verificación de cuenta mediante código OTP en la web (RF-003). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/autenticacion/07_olvide_contrasena.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/autenticacion/07_olvide_contrasena.png}
     \caption{Recuperación de contraseña en la plataforma web}
     \label{fig:web-auth-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Recuperación de contraseña en la plataforma web (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de cliente en la plataforma web}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/01_inicio_resumen.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/01_inicio_resumen.png}
     \caption{Vista de inicio y resumen del cliente en la web}
     \label{fig:web-cli-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Vista de inicio y resumen del cliente en la web (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/02_solicitar_soporte_it.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/02_solicitar_soporte_it.png}
     \caption{Publicación de solicitud de soporte IT desde la web}
     \label{fig:web-cli-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Publicación de solicitud de soporte IT desde la web (RF-005). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/03_tiendas_y_productos.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/03_tiendas_y_productos.png}
     \caption{Catálogo de tiendas y productos en la web}
     \label{fig:web-cli-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Catálogo de tiendas y productos en la web (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/04_tienda_detalle.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/04_tienda_detalle.png}
     \caption{Detalle de tienda y productos en la web}
     \label{fig:web-cli-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Detalle de tienda y productos en la web (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/05_mis_solicitudes_propuestas.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/05_mis_solicitudes_propuestas.png}
     \caption{Seguimiento de solicitudes y propuestas del cliente en la web}
     \label{fig:web-cli-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Seguimiento de solicitudes y propuestas del cliente en la web (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/06_mis_pedidos.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/06_mis_pedidos.png}
     \caption{Historial de pedidos del cliente en la web}
     \label{fig:web-cli-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Historial de pedidos del cliente en la web (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/07_centro_de_chat.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/07_centro_de_chat.png}
     \caption{Centro de chat del cliente en la web}
     \label{fig:web-cli-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Centro de chat del cliente en la web (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/cliente/08_mi_perfil.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/cliente/08_mi_perfil.png}
     \caption{Perfil del cliente en la plataforma web}
     \label{fig:web-cli-08}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil del cliente en la plataforma web (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de técnico en la plataforma web}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/tecnico/01_inicio_metricas.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/tecnico/01_inicio_metricas.png}
     \caption{Inicio y métricas del técnico en la web}
     \label{fig:web-tec-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Inicio y métricas del técnico en la web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/tecnico/02_mercado_de_solicitudes.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/tecnico/02_mercado_de_solicitudes.png}
     \caption{Mercado de solicitudes disponibles para el técnico en la web}
     \label{fig:web-tec-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Mercado de solicitudes disponibles para el técnico en la web (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/tecnico/03_trabajo_activo_billetera.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/tecnico/03_trabajo_activo_billetera.png}
     \caption{Trabajo activo y billetera del técnico en la web}
     \label{fig:web-tec-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Trabajo activo y billetera del técnico en la web (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/tecnico/04_centro_de_chat.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/tecnico/04_centro_de_chat.png}
     \caption{Centro de chat del técnico en la web}
     \label{fig:web-tec-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Centro de chat del técnico en la web (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/tecnico/05_mi_perfil.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/tecnico/05_mi_perfil.png}
     \caption{Perfil del técnico en la plataforma web}
     \label{fig:web-tec-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil del técnico en la plataforma web (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de sucursal en la plataforma web}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/01_dashboard_sucursal.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/01_dashboard_sucursal.png}
     \caption{Panel de control de la sucursal en la web}
     \label{fig:web-suc-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Panel de control de la sucursal en la web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/02_despacho_en_vivo.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/02_despacho_en_vivo.png}
     \caption{Despacho en vivo de pedidos de la sucursal en la web}
     \label{fig:web-suc-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Despacho en vivo de pedidos de la sucursal en la web (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/03_mercado_de_solicitudes.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/03_mercado_de_solicitudes.png}
     \caption{Mercado de solicitudes de la sucursal en la web}
     \label{fig:web-suc-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Mercado de solicitudes de la sucursal en la web (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/04_agenda_y_citas.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/04_agenda_y_citas.png}
     \caption{Agenda y citas de la sucursal en la web}
     \label{fig:web-suc-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Agenda y citas de la sucursal en la web (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/05_mi_equipo.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/05_mi_equipo.png}
     \caption{Gestión del equipo técnico de la sucursal en la web}
     \label{fig:web-suc-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Gestión del equipo técnico de la sucursal en la web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/06_catalogo_y_stock.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/06_catalogo_y_stock.png}
     \caption{Catálogo y control de stock de la sucursal en la web}
     \label{fig:web-suc-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Catálogo y control de stock de la sucursal en la web (RF-013). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/07_ordenes_de_tienda.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/07_ordenes_de_tienda.png}
     \caption{Órdenes de la tienda en la web}
     \label{fig:web-suc-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Órdenes de la tienda en la web (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/08_centro_de_chat.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/08_centro_de_chat.png}
     \caption{Centro de chat de la sucursal en la web}
     \label{fig:web-suc-08}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Centro de chat de la sucursal en la web (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/sucursal/09_mi_perfil.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/sucursal/09_mi_perfil.png}
     \caption{Perfil de la sucursal en la plataforma web}
     \label{fig:web-suc-09}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil de la sucursal en la plataforma web (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Panel de administración web}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/01_metricas_red_lima.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/01_metricas_red_lima.png}
     \caption{Métricas de la red de atención en el panel administrativo web}
     \label{fig:web-adm-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Métricas de la red de atención en el panel administrativo web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/02_acreditacion_tecnicos.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/02_acreditacion_tecnicos.png}
     \caption{Acreditación de técnicos en el panel administrativo web}
     \label{fig:web-adm-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Acreditación de técnicos en el panel administrativo web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/03_sucursales_y_tiendas.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/03_sucursales_y_tiendas.png}
     \caption{Gestión de sucursales y tiendas en el panel web}
     \label{fig:web-adm-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Gestión de sucursales y tiendas en el panel web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/04_catalogo_y_tarifas.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/04_catalogo_y_tarifas.png}
     \caption{Catálogo y tarifas referenciales en el panel web}
     \label{fig:web-adm-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Catálogo y tarifas referenciales en el panel web (RF-008). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/05_seguridad_e_incidencias.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/05_seguridad_e_incidencias.png}
     \caption{Seguridad e incidencias en el panel administrativo web}
     \label{fig:web-adm-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Seguridad e incidencias en el panel administrativo web (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/06_centro_de_chat.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/06_centro_de_chat.png}
     \caption{Centro de chat unificado en el panel administrativo web}
     \label{fig:web-adm-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Centro de chat unificado en el panel administrativo web (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/screenshots/administrador/07_mi_perfil.png}
+    \includegraphics[width=0.92\textwidth]{images/sistema/administrador/07_mi_perfil.png}
     \caption{Perfil del administrador en la plataforma web}
     \label{fig:web-adm-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación web (React) ejecutándose con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil del administrador en la plataforma web (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Autenticación en la aplicación móvil}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/02_tipo_de_cuenta.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/02_tipo_de_cuenta.png}
     \caption{Selección del tipo de cuenta en la aplicación móvil}
     \label{fig:mov-aut-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Selección del tipo de cuenta en la aplicación móvil (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/03_login.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/03_login.png}
     \caption{Inicio de sesión en la aplicación móvil}
     \label{fig:mov-aut-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Inicio de sesión en la aplicación móvil (RF-002). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/04_registro_cliente.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/04_registro_cliente.png}
     \caption{Registro de cliente en la aplicación móvil}
     \label{fig:mov-aut-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de cliente en la aplicación móvil (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/05_registro_tecnico.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/05_registro_tecnico.png}
     \caption{Registro de técnico en la aplicación móvil}
     \label{fig:mov-aut-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de técnico en la aplicación móvil (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/06_registro_sucursal.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/06_registro_sucursal.png}
     \caption{Registro de sucursal en la aplicación móvil}
     \label{fig:mov-aut-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Registro de sucursal en la aplicación móvil (RF-001). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/07_verificar_codigo.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/07_verificar_codigo.png}
     \caption{Verificación de código OTP en la aplicación móvil}
     \label{fig:mov-aut-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Verificación de código OTP en la aplicación móvil (RF-003). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/08_olvide_contrasena.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/08_olvide_contrasena.png}
     \caption{Recuperación de contraseña en la aplicación móvil}
     \label{fig:mov-aut-08}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Recuperación de contraseña en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/autenticacion/09_restablecer_contrasena.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/autenticacion/09_restablecer_contrasena.png}
     \caption{Restablecimiento de contraseña en la aplicación móvil}
     \label{fig:mov-aut-09}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Restablecimiento de contraseña en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de cliente en la aplicación móvil}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/01_inicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/01_inicio.png}
     \caption{Vista de inicio del cliente en la aplicación móvil}
     \label{fig:mov-cli-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Vista de inicio del cliente en la aplicación móvil (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/02_lista_sucursales.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/02_lista_sucursales.png}
     \caption{Listado de sucursales cercanas en la aplicación móvil}
     \label{fig:mov-cli-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Listado de sucursales cercanas en la aplicación móvil (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/03_catalogo_sucursal.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/03_catalogo_sucursal.png}
     \caption{Catálogo de productos por sucursal en la aplicación móvil}
     \label{fig:mov-cli-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Catálogo de productos por sucursal en la aplicación móvil (RF-013). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/04_carrito.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/04_carrito.png}
     \caption{Carrito de compras por sucursal en la aplicación móvil}
     \label{fig:mov-cli-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Carrito de compras por sucursal en la aplicación móvil (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/05_checkout.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/05_checkout.png}
     \caption{Checkout y pago con Culqi en la aplicación móvil}
     \label{fig:mov-cli-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Checkout y pago con Culqi en la aplicación móvil (RF-015). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/07_historial_pedidos.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/07_historial_pedidos.png}
     \caption{Historial de pedidos del cliente en la aplicación móvil}
     \label{fig:mov-cli-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Historial de pedidos del cliente en la aplicación móvil (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/08_detalle_pedido.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/08_detalle_pedido.png}
     \caption{Detalle de pedido del cliente en la aplicación móvil}
     \label{fig:mov-cli-08}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Detalle de pedido del cliente en la aplicación móvil (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/09_solicitar_servicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/09_solicitar_servicio.png}
     \caption{Publicación de solicitud de servicio en la aplicación móvil}
     \label{fig:mov-cli-09}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Publicación de solicitud de servicio en la aplicación móvil (RF-005). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/10_resumen_servicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/10_resumen_servicio.png}
     \caption{Resumen del servicio solicitado en la aplicación móvil}
     \label{fig:mov-cli-10}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Resumen del servicio solicitado en la aplicación móvil (RF-005). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/11_buscar_tecnico.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/11_buscar_tecnico.png}
     \caption{Búsqueda de técnico disponible en la aplicación móvil}
     \label{fig:mov-cli-11}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Búsqueda de técnico disponible en la aplicación móvil (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/12_detalle_cita.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/12_detalle_cita.png}
     \caption{Detalle de cita del cliente en la aplicación móvil}
     \label{fig:mov-cli-12}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Detalle de cita del cliente en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/13_cancelar_cita.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/13_cancelar_cita.png}
     \caption{Cancelación de cita con motivo en la aplicación móvil}
     \label{fig:mov-cli-13}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Cancelación de cita con motivo en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/14_cita_cancelada.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/14_cita_cancelada.png}
     \caption{Cita cancelada y penalización registrada en la aplicación móvil}
     \label{fig:mov-cli-14}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Cita cancelada y penalización registrada en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/15_agendar_cita.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/15_agendar_cita.png}
     \caption{Agendamiento de cita en la aplicación móvil}
     \label{fig:mov-cli-15}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Agendamiento de cita en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/16_chat.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/16_chat.png}
     \caption{Chat cliente-técnico habilitado en la aplicación móvil}
     \label{fig:mov-cli-16}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Chat cliente-técnico habilitado en la aplicación móvil (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/17_perfil.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/17_perfil.png}
     \caption{Perfil del cliente en la aplicación móvil}
     \label{fig:mov-cli-17}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil del cliente en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/18_servicio_rapido.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/18_servicio_rapido.png}
     \caption{Solicitud de servicio rápido en la aplicación móvil}
     \label{fig:mov-cli-18}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Solicitud de servicio rápido en la aplicación móvil (RF-005). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/19_editar_perfil.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/19_editar_perfil.png}
     \caption{Edición de perfil del cliente en la aplicación móvil}
     \label{fig:mov-cli-19}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Edición de perfil del cliente en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/20_direcciones_entrega.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/20_direcciones_entrega.png}
     \caption{Direcciones de entrega del cliente en la aplicación móvil}
     \label{fig:mov-cli-20}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Direcciones de entrega del cliente en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/21_centro_ayuda.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/21_centro_ayuda.png}
     \caption{Centro de ayuda del cliente en la aplicación móvil}
     \label{fig:mov-cli-21}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Centro de ayuda del cliente en la aplicación móvil (RF-016). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/22_notificaciones.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/22_notificaciones.png}
     \caption{Notificaciones del cliente en la aplicación móvil}
     \label{fig:mov-cli-22}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Notificaciones del cliente en la aplicación móvil (RF-012). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/cliente/23_calificar_servicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/cliente/23_calificar_servicio.png}
     \caption{Calificación del servicio en la aplicación móvil}
     \label{fig:mov-cli-23}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Calificación del servicio en la aplicación móvil (RF-016). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de técnico en la aplicación móvil}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/01_inicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/01_inicio.png}
     \caption{Vista de inicio del técnico en la aplicación móvil}
     \label{fig:mov-tec-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Vista de inicio del técnico en la aplicación móvil (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/02_perfil.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/02_perfil.png}
     \caption{Perfil del técnico en la aplicación móvil}
     \label{fig:mov-tec-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil del técnico en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/03_billetera.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/03_billetera.png}
     \caption{Billetera del técnico en la aplicación móvil}
     \label{fig:mov-tec-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Billetera del técnico en la aplicación móvil (RF-010). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/04_solicitudes_clientes.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/04_solicitudes_clientes.png}
     \caption{Solicitudes de clientes disponibles para el técnico en la aplicación móvil}
     \label{fig:mov-tec-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Solicitudes de clientes disponibles para el técnico en la aplicación móvil (RF-006). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/05_detalle_cita.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/05_detalle_cita.png}
     \caption{Detalle de cita del técnico en la aplicación móvil}
     \label{fig:mov-tec-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Detalle de cita del técnico en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/06_cancelar_cita.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/06_cancelar_cita.png}
     \caption{Cancelación de cita por el técnico en la aplicación móvil}
     \label{fig:mov-tec-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Cancelación de cita por el técnico en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/tecnico/07_chat.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/tecnico/07_chat.png}
     \caption{Chat del técnico en la aplicación móvil}
     \label{fig:mov-tec-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Chat del técnico en la aplicación móvil (RF-011). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Módulo de sucursal en la aplicación móvil}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/01_inicio.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/01_inicio.png}
     \caption{Vista de inicio de la sucursal en la aplicación móvil}
     \label{fig:mov-suc-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Vista de inicio de la sucursal en la aplicación móvil (RF-017). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/02_gestion_catalogo.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/02_gestion_catalogo.png}
     \caption{Gestión del catálogo de productos en la aplicación móvil}
     \label{fig:mov-suc-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Gestión del catálogo de productos en la aplicación móvil (RF-013). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/03_agregar_producto.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/03_agregar_producto.png}
     \caption{Agregación de producto al catálogo en la aplicación móvil}
     \label{fig:mov-suc-03}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Agregación de producto al catálogo en la aplicación móvil (RF-013). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/04_ordenes.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/04_ordenes.png}
     \caption{Órdenes de la sucursal en la aplicación móvil}
     \label{fig:mov-suc-04}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Órdenes de la sucursal en la aplicación móvil (RF-014). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/05_agenda.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/05_agenda.png}
     \caption{Agenda de la sucursal en la aplicación móvil}
     \label{fig:mov-suc-05}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Agenda de la sucursal en la aplicación móvil (RF-009). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/06_chats.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/06_chats.png}
     \caption{Chats de la sucursal en la aplicación móvil}
     \label{fig:mov-suc-06}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Chats de la sucursal en la aplicación móvil (RF-011). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/sucursal/07_perfil.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/sucursal/07_perfil.png}
     \caption{Perfil de la sucursal en la aplicación móvil}
     \label{fig:mov-suc-07}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Perfil de la sucursal en la aplicación móvil (RF-004). Elaboración propia.
 \end{flushleft}
 
 \subsubsection{Vistas compartidas de la aplicación móvil}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/compartidas/01_servicios_disponibles.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/compartidas/01_servicios_disponibles.png}
     \caption{Servicios técnicos disponibles en la aplicación móvil}
     \label{fig:mov-com-01}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Servicios técnicos disponibles en la aplicación móvil (RF-005). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.70\textheight,keepaspectratio]{images/screenshots/mobile/compartidas/02_marketplace.png}
+    \includegraphics[height=0.70\textheight,keepaspectratio]{images/sistema/mobile/compartidas/02_marketplace.png}
     \caption{Marketplace de solicitudes y tiendas en la aplicación móvil}
     \label{fig:mov-com-02}
 \end{figure}
 \begin{flushleft}
-    \textit{Nota.} Captura real de la aplicación móvil (Flutter) ejecutándose en emulador Android con el backend Node.js y MySQL activos. Elaboración propia.
+    \textit{Nota.} Marketplace de solicitudes y tiendas en la aplicación móvil (RF-006). Elaboración propia.
 \end{flushleft}
 
 
@@ -1285,7 +1828,7 @@ Las figuras anteriores documentan la planificación y el seguimiento del proyect
 
 Para fundamentar la pertinencia técnica del sistema propuesto y asegurar que el desarrollo responda de forma directa a la problemática operativa diagnosticada en Servicio Técnico J\&P, se construyó una matriz de trazabilidad entre las causas raíz identificadas en el Capítulo III (Diagrama de Ishikawa y Priorización de Pareto) y los Requerimientos Funcionales (\textit{RF}) del software.
 
-La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los códigos de las seis causas raíz consolidadas (\texttt{CA1} a \texttt{CA6}) y los requerimientos funcionales desarrollados para dar solución integral a cada deficiencia.
+La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas de causa del Ishikawa, los ocho ítems valorados en el diagnóstico y las seis causas raíz prioritarias (\texttt{CA1} a \texttt{CA6}) con requerimientos funcionales desarrollados para dar solución integral a cada deficiencia. Las causas \texttt{CA7} y \texttt{CA8} quedan fuera del alcance del sistema y se abordan en el Capítulo VIII.
 
 \begin{table}[H]
 \centering
@@ -1294,18 +1837,18 @@ La Tabla~\ref{tab:req-causas} detalla la correspondencia entre las cuatro ramas 
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{3.8cm}p{6.4cm}p{3.2cm}}
+\begin{tabularx}{\textwidth}{L{3.4cm}YL{4.3cm}}
 \toprule
 \textbf{Rama de causa} & \textbf{Causa raíz (Capítulo III)} & \textbf{Requerimiento(s)} \\
 \midrule
 Costos y pagos & \textbf{CA1.} Falta de cotización automática dinámica; incluye precios según distancia y prioridad. & RF-005, RF-006, RF-008 \\
 Gestión de contratación & \textbf{CA2.} Asignación rígida y falta de negociación/comunicación directa. & RF-006, RF-007, RF-011, RF-012 \\
-Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-010, RF-012 \\
+Gestión técnica y seguimiento & \textbf{CA3.} Deficiente trazabilidad de los estados del servicio. & RF-010, RF-012, RF-016 \\
 Gestión técnica y seguimiento & \textbf{CA4.} Falta de agenda y calendario de citas. & RF-009, RF-010 \\
 Gestión técnica y seguimiento & \textbf{CA5.} Ausencia de validación de identidad del técnico. & RF-001, RF-002, RF-003, RF-004, RF-017 \\
 Sucursales y atención comercial & \textbf{CA6.} Ausencia de catálogo de productos y control de stock. & RF-013, RF-014, RF-015 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 \begin{flushleft}
 \textit{Nota.} Correspondencia técnica entre las causas raíz identificadas en el diagnóstico del proceso actual (Capítulo III) y los requerimientos funcionales del sistema para Servicio Técnico J\&P. Una causa puede resolverse con varios requerimientos y un requerimiento puede contribuir a más de una causa; por ello la relación es uno-a-muchos y no una biyección. Elaboración propia.
@@ -1354,7 +1897,7 @@ A continuación se detallan los requerimientos no funcionales orientados a garan
     \item[\textbf{RNF-012:}] \textbf{Documentación y manuales.} Se deben proporcionar manuales de usuario y guías técnicas de despliegue para garantizar la correcta operación del sistema.
 \end{description}
 
-\section{Consideraciones técnicas, operativas y ambientales para la implementación de la mejora}
+\section{Consideraciones operativas y ambientales}
 
 \subsection{Stack tecnológico y arquitectura del sistema}
 
@@ -1381,7 +1924,7 @@ En esta sección se detalla por completo el stack tecnológico, las medidas de s
 
 \begin{description}[leftmargin=1.8cm, style=sameline]
     \item[\textbf{React (v19.x):}] Librería declarativa basada en componentes reutilizables y virtual DOM, orientada a la creación del panel de administración centralizado y vistas reactivas para cliente, técnico y sucursal. Su arquitectura basada en componentes permite mantener la interfaz sincronizada con el estado de la aplicación de manera eficiente.
-    \item[\textbf{TypeScript (~v6.0):}] Garantiza la integridad de tipos en la interfaz web, alineando la estructura de los componentes y llamadas a la API con las respuestas del servidor, reduciendo errores de tipado en tiempo de ejecución.
+    \item[\textbf{TypeScript (v7.x):}] Garantiza la integridad de tipos en la interfaz web, alineando la estructura de los componentes y llamadas a la API con las respuestas del servidor, reduciendo errores de tipado en tiempo de ejecución.
     \item[\textbf{Vite (v8.x):}] Servidor de desarrollo y empaquetador frontend de alto rendimiento para compilación rápida mediante módulos ES nativos, optimizando los tiempos de carga en desarrollo y la generación del bundle de producción.
     \item[\textbf{Socket.IO Client (v4.8.4):}] Cliente WebSocket integrado para la recepción síncrona de notificaciones web en tiempo real (alertas administrativas, pedidos y cambios de estado), manteniendo una conexión persistente con el servidor para actualizaciones inmediatas sin polling.
     \item[\textbf{Lucide React (v1.55.0):}] Colección de iconografía vectorial ligera para la orientación gráfica del usuario dentro del panel web, mejorando la usabilidad y la consistencia visual de la interfaz administrativa.
@@ -1391,7 +1934,7 @@ En esta sección se detalla por completo el stack tecnológico, las medidas de s
 
 \begin{description}[leftmargin=1.8cm, style=sameline]
     \item[\textbf{Flutter Framework (v3.x):}] Toolkit de código abierto de Google para la compilación de aplicaciones móviles nativas multiplataforma (Android e iOS) desde una única base de código en Dart. Se eligió por su rendimiento cercano al nativo, su motor de renderizado propio y su capacidad de acceder a APIs del dispositivo (cámara, GPS, almacenamiento) sin capas de abstracción adicionales.
-    \item[\textbf{Flutter Riverpod (v2.5.1) y Riverpod Annotation (v2.3.5):}] Gestor de estado reactivo y contenedor de inyección de dependencias con generación de código que desacopla la lógica de negocio de la interfaz gráfica, permitiendo que los providers sean testeables y que la UI reaccione automáticamente a cambios en los datos del backend o del MockDatabase.
+    \item[\textbf{Flutter Riverpod (v2.5.1) y Riverpod Annotation (v2.3.5):}] Gestor de estado reactivo y contenedor de inyección de dependencias con generación de código que desacopla la lógica de negocio de la interfaz gráfica, permitiendo que los providers sean testeables y que la UI reaccione automáticamente a cambios en los datos del backend.
     \item[\textbf{GoRouter (v14.0.0):}] Sistema de enrutamiento declarativo para la gestión de rutas nombradas, paso de parámetros y protección de acceso por token JWT, permitiendo navegación anidada y control de rutas protegidas según el rol del usuario autenticado.
     \item[\textbf{Dio (v5.4.3):}] Cliente HTTP avanzado para la realización de peticiones REST al backend, con interceptores automáticos para el token JWT y manejo de reintentos por falla de red, garantizando la resiliencia de las comunicaciones cliente-servidor.
     \item[\textbf{Socket.IO Client Mobile (v2.0.3):}] Cliente WebSocket optimizado para dispositivos móviles que sostiene la comunicación síncrona en el chat y el seguimiento de estados del servicio, con soporte para reconexión automática ante pérdida de conectividad.
@@ -1407,12 +1950,7 @@ En la arquitectura del proyecto, \textbf{Zod} opera exclusivamente en el servido
 
 \subsubsection{Bases de Datos y Persistencia}
 
-Se seleccionó un motor de base de datos relacional para garantizar la persistencia de registros históricos, transaccionalidad ACID, integridad referencial y trazabilidad de operaciones.
-
-\begin{description}[leftmargin=1.8cm, style=sameline]
-    \item[\textbf{MySQL (v8.x):}] Motor relacional configurado bajo el esquema \texttt{servicio\_tecnico} con codificación de caracteres \texttt{utf8mb4} y cotejo \texttt{utf8mb4\_unicode\_ci}. El motor InnoDB soporta las claves foráneas y la atomicidad de transacciones. El alcance incluye 30 tablas relacionales y 6 vistas analíticas para reportes de servicio, permitiendo consultas complejas de negocio sin comprometer la integridad de los datos.
-    \item[\textbf{Claves Primarias Indexadas (AUTO\_INCREMENT):}] Identificación secuencial de entidades que optimiza las búsquedas e inserciones en los índices B-Tree de MySQL, mejorando la velocidad de lectura en consultas de alta frecuencia como la búsqueda de solicitudes, productos y perfiles de usuarios.
-\end{description}
+Se seleccionó un motor de base de datos relacional para garantizar la persistencia de registros históricos, transaccionalidad ACID, integridad referencial y trazabilidad de operaciones. Se emplea \textbf{MySQL (v8.x)} configurado bajo el esquema \texttt{servicio\_tecnico} con codificación de caracteres \texttt{utf8mb4} y cotejo \texttt{utf8mb4\_unicode\_ci}; el motor InnoDB soporta las claves foráneas y la atomicidad de transacciones. El alcance incluye 31 tablas relacionales y 6 vistas analíticas para reportes de servicio, permitiendo consultas complejas de negocio sin comprometer la integridad de los datos.
 
 \subsubsection{Criptografía, Pasarela de Pagos y Seguridad de Datos}
 
@@ -1446,7 +1984,7 @@ La solución tecnológica adopta un patrón arquitectónico de \textbf{Monorepo 
         \item \textit{Pasarela Culqi \& Nodemailer:} Culqi procesa el checkout seguro del e-commerce; Nodemailer gestiona la emisión asíncrona de códigos OTP al correo Gmail.
     \end{itemize}
 
-    \item \textbf{Capa de Persistencia e Infraestructura Relacional:} Soporta la estructura en el motor \textbf{MySQL 8.x}, utilizando el driver de alta velocidad \texttt{mysql2} para la ejecución de consultas preparadas directas bajo transacciones InnoDB, protegiendo la integridad referencial en las 30 tablas del esquema y 6 vistas analíticas.
+    \item \textbf{Capa de Persistencia e Infraestructura Relacional:} Soporta la estructura en el motor \textbf{MySQL 8.x}, utilizando el driver de alta velocidad \texttt{mysql2} para la ejecución de consultas preparadas directas bajo transacciones InnoDB, protegiendo la integridad referencial en las 31 tablas del esquema y 6 vistas analíticas.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -1459,23 +1997,9 @@ La solución tecnológica adopta un patrón arquitectónico de \textbf{Monorepo 
 \textit{Nota.} Estructura modular desacoplada en monorepo (Flutter, React y Node.js) con persistencia en MySQL y servicios en tiempo real con Socket.IO. Elaboración propia.
 \end{flushleft}
 
-\subsection{Consideraciones operativas y ambientales}
-
-\subsubsection{Entornos de desarrollo, pruebas y producción}
-El proyecto dispone de tres entornos diferenciados: desarrollo local (con \texttt{MockDatabase} en móvil y web para validar flujos sin depender de la API en vivo), entorno de pruebas (staging con base de datos MySQL poblada con semillas realistas de Lima, Perú) y entorno de producción (despliegue del backend en servidor VPS o cloud, frontend web en hosting estático o contenedor, y aplicaciones móviles firmadas para distribución).
-
-\subsubsection{Conectividad y requisitos de red}
-El sistema requiere conexión estable a internet para autenticación, consumo de API REST, comunicación WebSocket en tiempo real, mapas de Google y pasarela Culqi. Se estima un consumo de datos moderado (entre 50 KB y 200 KB por acción típica de API) y se recomienda conectividad 3G/4G o Wi-Fi para uso óptimo, especialmente en el panel de administrador web que maneja gran volumen de datos analíticos.
-
-\subsubsection{Escalabilidad y mantenimiento}
-La arquitectura modular por dominio permite escalar horizontalmente el backend adicionando instancias del servidor Node.js detrás de un balanceador de carga. La base de datos MySQL puede migrarse a una instancia gestionada (RDS) para incrementar la disponibilidad. El uso de Docker para el backend y la base de datos garantiza consistencia entre entornos de desarrollo y producción.
-
-\subsubsection{Seguridad operativa}
-Las claves de API de Culqi, secretos JWT y credenciales SMTP se gestionan mediante variables de entorno (\texttt{.env}) y nunca se versionan en el repositorio. Las subidas de archivos (DNI, certificados) se validan por extensión y tamaño antes de almacenarse en Firebase Storage. El candado de chat y la penalización por cancelaciones operativas se aplican en la capa de backend para prevenir abusos del sistema.
-
 \section{Recursos técnicos para la implementación de la mejora}
 
-Para el desarrollo, codificación, prototipado y posterior despliegue del sistema \textit{Servicio Técnico J\&P}, se utilizaron estaciones de trabajo portátiles asignadas a cada integrante del equipo Scrum, así como herramientas de diseño asistido, servicios de gestión en la nube y entornos de contenedorización para el empaquetado final. Las Tablas 4.6 y 4.7 detallan los recursos empleados.
+Para el desarrollo, codificación, prototipado y posterior despliegue del sistema \textit{Servicio Técnico J\&P}, se utilizaron estaciones de trabajo portátiles asignadas a cada integrante del equipo Scrum, así como herramientas de diseño asistido, servicios de gestión en la nube y entornos de contenedorización para el empaquetado final.
 
 \begin{table}[H]
     \centering
@@ -1483,7 +2007,7 @@ Para el desarrollo, codificación, prototipado y posterior despliegue del sistem
     \label{tab:equipos-computo}
     \small
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}p{3.4cm}p{5.4cm}p{4.2cm}@{}}
+    \begin{tabularx}{\textwidth}{@{}L{3.8cm}YL{3.6cm}@{}}
         \toprule
         \textbf{Integrante} & \textbf{Equipo de cómputo asignado} & \textbf{Rol técnico} \\
         \midrule
@@ -1496,39 +2020,9 @@ Para el desarrollo, codificación, prototipado y posterior despliegue del sistem
         Naydelin Noemi Hilario Tacuchi & Lenovo IdeaPad Slim 3 (Intel Core i5-13420H, 16 GB RAM, SSD 512 GB, Intel UHD) & Desarrollador Junior Frontend \\
         Jose Orlando Castillo Maita & Lenovo IdeaPad Slim 3 (Intel Core i5-13420H, 16 GB RAM, SSD 512 GB, Intel UHD) & Desarrollador Junior Frontend \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \begin{flushleft}
     \textit{Nota.} Los equipos utilizados para el desarrollo del sistema tienen la capacidad de ejecutar el entorno de desarrollo y pruebas. Elaboración propia.
-    \end{flushleft}
-\end{table}
-
-\begin{table}[ht]
-    \centering
-    \caption{Recursos de Software, Herramientas y Servicios Tecnológicos Utilizados}
-    \label{tab:recursos-software}
-    \scriptsize
-    \renewcommand{\arraystretch}{1.05}
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabular}{@{}p{3.4cm}p{5.4cm}p{6.4cm}@{}}
-        \toprule
-        \textbf{Categoría} & \textbf{Herramienta / Tecnología} & \textbf{Uso y propósito en el proyecto} \\
-        \midrule
-        Entorno y Despliegue & Node.js (LTS), npm, Docker, Docker Compose & Gestión del monorepositorio y dependencias en desarrollo local; contenedorización aislada del backend y MySQL orientada al despliegue final en producción. \\
-        Desarrollo Backend & Node.js, Express 5.2.1, TypeScript 7.x, mysql2 3.14.3, Socket.IO 4.8.4, tsx & Construcción de API REST y servidor WebSocket con arquitectura modular por dominio (Clean Architecture), consultas SQL preparadas y comunicación en tiempo real. \\
-        Desarrollo Frontend Web & React 19.x, TypeScript ~6.0, Vite 8.x, Socket.IO Client 4.8.4, Lucide React 1.55.0 & Interfaz SPA moderna para cliente, técnico, sucursal y administrador; recepción de notificaciones en tiempo real e iconografía vectorial. \\
-        Desarrollo Frontend Móvil & Flutter 3.x, Dart, Riverpod 2.5.1, Riverpod Annotation 2.3.5, GoRouter 14.0.0, Dio 5.4.3, Socket.IO Client Mobile 2.0.3, Pinput, Google Maps SDK, Geolocator, Geocoding, Firebase (Core, Auth, Firestore, Messaging, Storage), google\_fonts, flutter\_animate, cached\_network\_image & App nativa multiplataforma (Android/iOS), gestión de estado reactivo, navegación nombrada, peticiones REST, WebSocket móvil, verificación OTP, mapas y geolocalización, autenticación y almacenamiento de archivos en la nube. \\
-        Validación y Capa de Esquemas & Zod 4.x & Validación y sanitización de payloads HTTP en el backend; contratos de datos de entrada. \\
-        Procesamiento en Tiempo Real & Socket.IO (servidor y clientes) & Eventos bidireccionales: notificación de solicitudes, propuestas, estados del servicio y mensajería de chat. \\
-        Pasarela de Pagos & Culqi API v2 & Procesamiento seguro de pagos con tarjeta y QR exclusivamente para productos del e-commerce de sucursales. \\
-        Seguridad y Criptografía & Bcryptjs, JsonWebToken, Helmet, CORS, Dotenv & Hash de contraseñas, tokens JWT para RBAC, cabeceras de seguridad HTTP, control de CORS y variables de entorno para secretos. \\
-        Correo y Almacenamiento & Nodemailer, Multer, Firebase Storage & Envío de códigos OTP por Gmail, ingesta de archivos multipart (DNI, certificados, avatares) y almacenamiento de imágenes en la nube. \\
-        Bases de Datos & MySQL 8.x, motor InnoDB & Almacenamiento relacional transaccional (ACID), 30 tablas y 6 vistas analíticas, codificación utf8mb4. \\
-        Calidad y Pruebas & flutter analyze, tsc --noEmit, oxlint, Postman / Insomnia & Análisis estático de Flutter, verificación de tipos TypeScript, linting de React y pruebas de endpoints de la API. \\
-        Gestión y Colaboración & Git, GitHub, Jira Software, Google Stitch, MySQL Workbench & Control de versiones, seguimiento ágil de sprints bajo Scrum, prototipado UI/UX con Google Stitch y administración de la base de datos. \\
-        \bottomrule
-    \end{tabular}
-    \begin{flushleft}
-    \textit{Nota.} Herramientas, librerías y entornos tecnológicos aplicados durante el diseño, implementación y despliegue del sistema. Elaboración propia.
     \end{flushleft}
 \end{table}
 
@@ -1536,12 +2030,16 @@ Para el desarrollo, codificación, prototipado y posterior despliegue del sistem
 
 En este apartado se describe el funcionamiento de los procesos operativos con la intervención del sistema propuesto (escenario TO-BE). A diferencia del flujo manual analizado en el Capítulo III, la propuesta centraliza los registros en una única base de datos relacional (MySQL), segrega los permisos según el rol del usuario (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación en tiempo real mediante Socket.IO. La mejora operativa se estructura en tres flujos principales que atienden directamente las causas raíz identificadas en el diagnóstico: (1) solicitud y ejecución de servicios técnicos bajo modelo tipo inDrive, (2) compra de productos y repuestos en sucursales con pasarela Culqi, y (3) verificación y acreditación de perfiles por parte del administrador en entorno web.
 
-\subsection{Flujo de solicitud y ejecución de servicios técnicos (modelo inDrive)}
+\subsection{Proceso con la intervencion del Software}
+
+Con la intervención del sistema, el circuito presencial descrito en el Capítulo III se sustituye por un flujo digital centralizado en MySQL. La solicitud se registra con categoría, fotografías y coordenadas GPS; el cotizador paramétrico emite un precio referencial y notifica en tiempo real a técnicos y sucursales cercanas mediante Socket.IO. El acuerdo entre las partes, la agenda de citas, el seguimiento de los siete estados y el chat habilitado tras la aceptación quedan registrados en la plataforma, de modo que el personal de tienda deja de actuar como intermediario permanente (CA1, CA2, CA3, CA4 y CA5). En paralelo, cada sucursal publica su propio catálogo con stock transaccional y cobra sus productos por Culqi (CA6), mientras el administrador valida documentos y consolida la operación desde el panel web. Este escenario mejorado se concreta en los tres flujos que se describen a continuación.
+
+\subsection{Flujo de solicitud, negociación y ejecución del servicio técnico a domicilio}
 
 Este flujo reemplaza la asignación rígida de técnicos y la falta de negociación de tarifas del sistema anterior, permitiendo que el cliente publique una solicitud con cotización algorítmica y que técnicos y tiendas cercanas postulen con ofertas o contrapropuestas dentro de un margen regulado.
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Registro y publicación de la solicitud:} El cliente inicia sesión en la aplicación móvil o web y valida su token de acceso JWT. Cuando requiere un servicio técnico, registra la solicitud adjuntando categoría de avería, descripción del problema, fotografías del equipo y ubicación GPS. El sistema ejecuta el cotizador algorítmico, que combina el promedio de tarifas base declaradas por los técnicos de la zona para esa especialidad ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado registrado en la tabla \texttt{ReferenciaPrecioMercado} ($P_{\text{mercado}}$), la distancia calculada mediante la fórmula de Haversine desde el punto del servicio hasta las bases técnicas más cercanas, y un multiplicador de urgencia (Baja/Normal: 1.0x, Alta: 1.25x, Urgente: 1.50x). Como resultado, el sistema devuelve un precio sugerido con rango mínimo y máximo aplicando la regla anti-1 sol: el margen mínimo es $\max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y el margen máximo es $\text{Precio Estimado} \times 1.40$. El cliente ajusta el presupuesto dentro de este intervalo y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}. Los parámetros $\omega = 0.60$, $F_{cat}$ por categoría y $\tau = 2.00$ soles por kilómetro son referenciales y configurables desde el panel de administración; se detallan en el Capítulo II.
+    \item \textbf{Registro y publicación de la solicitud:} El cliente autenticado (token JWT) registra la avería desde la aplicación móvil o el panel web, adjuntando categoría, descripción, fotografías y ubicación GPS. El \textbf{cotizador paramétrico} estima el precio a partir de la tarifa base promedio de los técnicos de la zona ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado ($P_{\text{mercado}}$), la distancia de Haversine al punto del servicio y el multiplicador de urgencia ($F_{urg}$: 1.00, 1.25 y 1.50). El precio mínimo de S/\,35.00 acota la banda de negociación: $P_{min}=\max(0.75\,P_{est},\,\text{S/}\,35.00)$ y $P_{max}=1.40\,P_{est}$. El cliente ajusta el presupuesto dentro de la banda y publica la solicitud con estado \texttt{PENDIENTE} en la tabla \texttt{SolicitudServicio}. Los parámetros $\omega=0.60$, $F_{cat}$ y $\tau=\text{S/}\,2.00$ por kilómetro son referenciales y configurables desde el panel de administración (Capítulo II).
     \item \textbf{Notificación geográfica en tiempo real:} El backend busca técnicos independientes y tiendas verificadas con disponibilidad activada (\texttt{disponible = 1}) dentro de un radio de cobertura de 15 km, calculando la distancia mediante la fórmula de Haversine entre las coordenadas del cliente y los técnicos. Se emite el evento Socket.IO \texttt{service:new\_request} a los dispositivos móviles y web dentro del área de alcance, utilizando las salas \texttt{user\_<id>} y \texttt{role\_tecnico} para dirigir la notificación únicamente a los usuarios relevantes.
     \item \textbf{Recepción de ofertas y contrapropuestas:} Los técnicos independientes y las tiendas cercanas revisan los detalles de la solicitud y envían una propuesta de precio, tiempo estimado de llegada y descripción de las herramientas que llevarán. Al registrar la primera propuesta, la solicitud transita al estado \texttt{OFERTADO}, que se mantiene hasta la aceptación formal; con este estado el ciclo queda completo en siete etapas: \texttt{PENDIENTE} $\rightarrow$ \texttt{OFERTADO} $\rightarrow$ \texttt{ASIGNADO} $\rightarrow$ \texttt{EN\_CAMINO} $\rightarrow$ \texttt{EN\_PUNTO} $\rightarrow$ \texttt{EN\_PROGRESO} $\rightarrow$ \texttt{COMPLETADO}. Cada postulante puede ofertar al precio sugerido por el sistema o enviar una contrapropuesta justificada dentro del margen permitido ($-25$\,\% a $+40$\,\%). El cliente visualiza las ofertas en tiempo real con la ficha del postulante, que incluye fotografía, calificación promedio, cantidad de servicios completados y certificados validados por el administrador.
     \item \textbf{Aceptación y desbloqueo del chat:} El cliente acepta la oferta de su elección. La solicitud pasa al estado \texttt{ASIGNADO}, se fija el \texttt{Tecnico\_id} o \texttt{Sucursal\_id} responsable y se registra el \texttt{precio\_final} acordado. Las demás ofertas pasan al estado \texttt{RECHAZADA}. Se crea y activa la sala de chat (\texttt{ChatSala}) asociada a la solicitud con el campo \texttt{chat\_habilitado = 1}, desbloqueando la comunicación síncrona entre cliente y proveedor asignado. El backend emite el evento \texttt{service:offer\_accepted} al proveedor ganador para notificarle la asignación.
@@ -1553,7 +2051,7 @@ Este flujo reemplaza la asignación rígida de técnicos y la falta de negociaci
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{images/FlujoServicioTecnicoJYP.jpeg}
-    \caption{Proceso mejorado de solicitud y ejecución de servicio técnico (modelo inDrive)}
+    \caption{Proceso mejorado de solicitud y ejecución de servicio técnico}
     \label{fig:flujo-servicio-tecnico}
 \end{figure}
 \begin{flushleft}
@@ -1620,7 +2118,7 @@ Con el fin de facilitar la visión global del proyecto, la Tabla~\ref{tab:cronog
 \label{tab:cronograma-general}
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}c p{5.2cm} c c c@{}}
+\begin{tabularx}{\textwidth}{@{}c Y c c c@{}}
 \toprule
 \textbf{Fase} & \textbf{Denominación} & \textbf{Duración (días)} & \textbf{Inicio} & \textbf{Fin} \\
 \midrule
@@ -1633,7 +2131,7 @@ Con el fin de facilitar la visión global del proyecto, la Tabla~\ref{tab:cronog
 \midrule
 \multicolumn{2}{@{}l}{\textbf{Total del cronograma}} & 136 & 02/08/2026 & 15/12/2026 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 La Tabla~\ref{tab:cronograma-general} reproduce las duraciones y fechas ya declaradas en el cronograma de Microsoft Project. El total de 136 días corresponde a la suma de las seis fases y coincide con el periodo comprendido entre el 2 de agosto y el 15 de diciembre de 2026.
@@ -1648,7 +2146,7 @@ El seguimiento de la ejecución se realizó en Jira Software, donde el Product B
 \label{tab:puente-jira-project}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{ccccp{5.2cm}}
+\begin{tabularx}{\textwidth}{ccccY}
 \toprule
 \textbf{Fase} & \textbf{Sprints} & \textbf{Issues Jira} & \textbf{Tareas Project} & \textbf{Criterio de agrupación} \\
 \midrule
@@ -1661,7 +2159,7 @@ El seguimiento de la ejecución se realizó en Jira Software, donde el Product B
 \midrule
 \textbf{Total} & S1-S9 & 57 & 42 & \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Distribución referencial construida a partir de las fechas y objetivos de los sprints y de las fases. Las sumas coinciden con los totales reportados: 57 en Jira y 42 en Microsoft Project. Elaboración propia.
 \end{flushleft}
@@ -1695,7 +2193,7 @@ A continuación, la Figura~\ref{fig:fase1-actividades} detalla el listado de act
 
 \subsection{Fase 2: Backend y base de datos (MVP)}
 
-La segunda fase (35 días calendario, del 30/08/2026 al 03/10/2026) comprendió la construcción del núcleo transaccional del sistema en el servidor Node.js con Express y TypeScript, así como el modelado e implementación de las 30 tablas relacionales en MySQL 8.x con el motor InnoDB. En esta etapa se desarrollaron los endpoints de la API REST para el control de acceso basado en roles (RBAC), el envío de códigos de verificación OTP vía Nodemailer, la lógica de cotización algorítmica para servicios técnicos y la gestión del catálogo del e-commerce. La fase finaliza con las pruebas de integración del backend y el hito del MVP del servidor operativo.
+La segunda fase (35 días calendario, del 30/08/2026 al 03/10/2026) comprendió la construcción del núcleo transaccional del sistema en el servidor Node.js con Express y TypeScript, así como el modelado e implementación de las 31 tablas relacionales en MySQL 8.x con el motor InnoDB. En esta etapa se desarrollaron los endpoints de la API REST para el control de acceso basado en roles (RBAC), el envío de códigos de verificación OTP vía Nodemailer, la lógica de cotización algorítmica para servicios técnicos y la gestión del catálogo del e-commerce. La fase finaliza con las pruebas de integración del backend y el hito del MVP del servidor operativo.
 
 La Figura~\ref{fig:fase2-actividades} presenta las actividades correspondientes al desarrollo de la capa de datos y servidor, mientras que la Figura~\ref{fig:fase2-gantt} expone el Diagrama de Gantt de la Fase 2.
 
@@ -1805,7 +2303,7 @@ Las Figuras~\ref{fig:fase6-actividades} y \ref{fig:fase6-gantt} concluyen el cro
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{images/Fase6_Actividades.jpeg}
+    \includegraphics[width=0.95\textwidth]{images/Fase6_Actividades.png}
     \caption{Actividades de la Fase 6: Despliegue y entrega}
     \label{fig:fase6-actividades}
 \end{figure}
@@ -1823,18 +2321,3 @@ Las Figuras~\ref{fig:fase6-actividades} y \ref{fig:fase6-gantt} concluyen el cro
 \textit{Nota.} Hito final de cierre y entrega del sistema desplegado en producción. Elaborado en Microsoft Project. Elaboración propia.
 \end{flushleft}
 
-\subsection{Aspectos limitantes para la implementación de la mejora}
-
-Durante las fases de diagnóstico, diseño y desarrollo del sistema multiplataforma para el proyecto \textit{Servicio Técnico J\&P}, se identificaron factores limitantes de carácter técnico, de infraestructura y operativos que delimitan el alcance de la solución y deben ser considerados para su óptimo despliegue y continuidad:
-
-\begin{description}[leftmargin=1.8cm, style=sameline]
-    \item[\textbf{Infraestructura tecnológica local restringida:}] La empresa Servicio Técnico J\&P y las sucursales asociadas no disponen de servidores físicos locales dedicados ni de centros de datos propios con redundancia eléctrica o de red para albergar la base de datos MySQL o el servidor backend Node.js. Esta limitación justifica técnicamente la adopción de un esquema de despliegue en la nube mediante un servidor privado virtual (VPS) empaquetado en contenedores Docker.
-
-    \item[\textbf{Conectividad a Internet y servicios de geolocalización:}] La plataforma opera bajo un modelo de intermediación en tiempo real basado en WebSockets (Socket.IO) y mapas interactivos (Google Maps Platform). El flujo de negociación inDrive y el seguimiento GPS dependen estrictamente de la disponibilidad de conexión a redes móviles (3G/4G/5G) tanto en los dispositivos de los clientes como en los de los técnicos a domicilio. En zonas con baja cobertura de red, la actualización de coordenadas en vivo y la recepción síncrona de solicitudes pueden presentar latencia o requerir reconexión automática.
-
-    \item[\textbf{Dependencia de pasarelas de pago de terceros:}] Para el módulo e-commerce de sucursales, el procesamiento de pagos con tarjeta de crédito/débito y código QR está condicionado a la disponibilidad operativa y tiempos de respuesta de la API v2 de Culqi. Eventuales caídas de servicio o ventanas de mantenimiento en la infraestructura de la pasarela escapan al control directo de la aplicación, requiriendo habilitar la modalidad de cobro contraentrega como mecanismo de contingencia.
-
-    \item[\textbf{Delimitación del flujo financiero en servicios a domicilio:}] El sistema no actúa como pasarela de cobro ni custodia fondos (\textit{escrow}) para las solicitudes de soporte técnico a domicilio. El pago del servicio se efectúa por cobro directo fuera de la plataforma (efectivo, Yape o Plin) entre el cliente y el proveedor asignado. Por lo tanto, la plataforma no procesa transacciones bancarias automáticas para servicios ni realiza retenciones de comisión en la aplicación móvil, limitando su responsabilidad financiera a la intermediación de la oferta y la demanda.
-
-    \item[\textbf{Verificación manual de perfiles y acreditaciones:}] Si bien el sistema automatiza el registro de técnicos y solicitudes de sucursales externas, la validación final de la autenticidad de los documentos (fotografías de DNI, certificados técnicos de instituciones como SENATI o licencias de funcionamiento) recae de forma exclusiva en la revisión visual por parte del administrador a través del panel web, representando un cuello de botella operativo sujeto a la disponibilidad del personal administrativo.
-\end{description}

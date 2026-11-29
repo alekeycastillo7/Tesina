@@ -3,7 +3,7 @@
 
 \section{Costo de materiales}
 
-En esta sección se detallan los costos asociados a los materiales, licencias, suministros de infraestructura y componentes de hardware necesarios para la repotenciación del equipo de servidor, las pruebas y el despliegue inicial del sistema \textit{Servicio Técnico J\&P}. A diferencia de proyectos que dependen de servicios de pago por consumo de mapas, la solución aprovecha las capacidades nativas de geolocalización de los dispositivos móviles y herramientas de desarrollo bajo licencias gratuitas. Se consideran los insumos de repotenciación de hardware para el servidor de desarrollo y pruebas, el alojamiento VPS en la nube para el backend Node.js y la base de datos MySQL 8.x, el dominio web, la cuenta de desarrollador para la distribución móvil en Android, la pasarela de pagos Culqi exclusiva para el e-commerce de sucursales, así como los insumos de papelería e impresión del proyecto. Los costos se presentan en moneda nacional (soles, S/) y dólares estadounidenses (USD) en la Tabla 5.1, calculados al tipo de cambio referencial de S/ 3.70 por dólar (fecha de referencia: noviembre de 2026).
+En esta sección se detallan los costos asociados a los materiales, licencias, suministros de infraestructura y componentes de hardware necesarios para la repotenciación del equipo de servidor, las pruebas y el despliegue inicial del sistema \textit{Servicio Técnico J\&P}. A diferencia de proyectos que dependen de servicios de pago por consumo de mapas, la solución aprovecha las capacidades nativas de geolocalización de los dispositivos móviles y herramientas de desarrollo bajo licencias gratuitas. Se consideran los insumos de repotenciación de hardware para el servidor de desarrollo y pruebas, el alojamiento VPS en la nube para el backend Node.js y la base de datos MySQL 8.x, el dominio web, la cuenta de desarrollador para la distribución móvil en Android, la pasarela de pagos Culqi exclusiva para el e-commerce de sucursales, así como los insumos de papelería e impresión del proyecto. Los costos se presentan en moneda nacional (soles, S/) y dólares estadounidenses (USD) en la Tabla~\ref{tab:costo-materiales}, calculados al tipo de cambio referencial de S/ 3.70 por dólar (fecha de referencia: noviembre de 2026).
 
 \begin{table}[H]
 \centering
@@ -11,7 +11,7 @@ En esta sección se detallan los costos asociados a los materiales, licencias, s
 \label{tab:costo-materiales}
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}c p{2.8cm} p{5.6cm} p{2.6cm} c c@{}}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{2.4cm} C C@{}}
 \toprule
 \textbf{N.°} & \textbf{Tipo de servicio} & \textbf{Nombre del material} & \textbf{Tipo de recurso} & \textbf{Soles (S/)} & \textbf{Dólares (USD)} \\
 \midrule
@@ -20,44 +20,33 @@ En esta sección se detallan los costos asociados a los materiales, licencias, s
 3 & Infraestructura & Servidor VPS / Cloud para backend Node.js y MySQL 8.x (12 meses) & Servicio / Infraestructura & 360.00 & 97.30 \\
 4 & Dominio & Dominio web (.com / .pe) (1 año) & Servicio / Infraestructura & 60.00 & 16.22 \\
 5 & Publicación Móvil & Google Play Console (registro único de cuenta de desarrollador) & Servicio / Infraestructura & 95.00 & 25.68 \\
-6 & Pasarela de Pagos & Culqi API v2 (comisiones y cargos fijos estimados; validar tarifa contractual en Sprint 9) & Servicio / Financiero & 120.00 & 32.43 \\
+6 & Pasarela de Pagos & Culqi API v2 (sin cargo fijo; comisiones por transacción) & Servicio / Financiero & 0.00 & 0.00 \\
 7 & Diseño UI/UX & Google Stitch (maquetación y prototipado visual - Licencia Gratuita) & Software / Licencia & 0.00 & 0.00 \\
 8 & Control de Versiones & GitHub Free (repositorio privado y gestión del monorepo - Licencia Gratuita) & Software / Licencia & 0.00 & 0.00 \\
 9 & Insumos Operativos & Materiales de oficina, impresión de documentación de tesis y empastados & Insumo / Consumible & 80.00 & 21.62 \\
 \midrule
- & \textbf{Total materiales} & & & 1\,035.00 & 279.73 \\
+ & \textbf{Total materiales} & & & 915.00 & 247.30 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
-\textit{Nota.} Los montos son referenciales según tarifas de mercado local al momento de la elaboración del proyecto. El tipo de cambio utilizado es S/ 3.70 por dólar estadounidense. El total en dólares se obtiene de convertir el total en soles (S/ 1\,035.00 / 3.70 = US\$ 279.73); las filas se redondean de forma independiente. Se incluye la repotenciación física del hardware de servidor local para pruebas internas. Elaboración propia.
+\textit{Nota.} Los montos son referenciales según tarifas de mercado local al momento de la elaboración del proyecto. El tipo de cambio utilizado es S/ 3.70 por dólar estadounidense. El total en dólares se obtiene de convertir el total en soles (S/ 915.00 / 3.70 = US\$ 247.30); las filas se redondean de forma independiente. Se incluye la repotenciación física del hardware de servidor local para pruebas internas. Culqi no genera cargo fijo de licenciamiento: solo aplica comisiones por transacción, que se reconocen en el margen del canal e-commerce del Capítulo VI. Elaboración propia.
 \end{flushleft}
-
-\subsection{Desglose detallado de recursos de hardware, infraestructura y materiales}
-
-\textbf{5.1.1. Repotenciación de hardware para servidor local.} Para asegurar la ejecución fluida del servidor backend Node.js, el motor de base de datos MySQL 8.x y los contenedores de prueba durante la fase de desarrollo e integración en Servicio Técnico J\&P, se consideró la repotenciación física de la estación de trabajo asignada. Se incorporó un módulo de memoria RAM de 16 GB DDR4 para sostener la concurrencia de peticiones en tiempo real de Socket.IO y una unidad de almacenamiento en estado sólido SSD de 480 GB Kingston A400 para acelerar la lectura y escritura de índices transaccionales en la base de datos MySQL.
-
-\textbf{5.1.2. Infraestructura de servidor VPS y dominio web.} El servidor VPS o alojamiento en la nube hospeda el servidor backend Node.js con Express, el servidor WebSocket con Socket.IO y la base de datos MySQL 8.x con el esquema \texttt{servicio\_tecnico} (30 tablas y 6 vistas analíticas). Este recurso garantiza la disponibilidad del backend para las aplicaciones móvil y web. El dominio web (.com o .pe) proporciona la resolución DNS para el acceso público a la API REST y al panel de administración centralizado.
-
-\textbf{5.1.3. Distribución móvil y pasarela de cobro e-commerce.} La tasa de registro único en \texttt{Google Play Console} permite la publicación de la aplicación móvil en Android para clientes y técnicos. Por su parte, la pasarela Culqi API v2 se integra de forma exclusiva para el cobro de productos y repuestos del catálogo e-commerce de las sucursales (tarjetas de crédito/débito y QR), estimando las comisiones transaccionales de la marcha blanca. Los servicios técnicos a domicilio no utilizan Culqi, ya que su pago se salda por cobro directo entre las partes (efectivo, Yape o Plin).
-
-\textbf{5.1.4. Herramientas de software gratuito e insumos.} El prototipado y maquetación de pantallas se realizó en \textbf{Google Stitch} y el control de versiones del monorepo se administró en \textbf{GitHub}, aprovechando los planes gratuitos sin generar costos de licenciamiento. Finalmente, los insumos operativos consideran la impresión, anillado, empastado y papelería requerida para la entrega de los ejemplares de la tesis.
 
 \section{Costo de mano de obra}
 
 El costo de mano de obra comprende las actividades de análisis de requerimientos, diseño de arquitectura, desarrollo backend transaccional, codificación de la aplicación móvil nativa en Flutter, desarrollo del panel web en React, integraciones de tiempo real (Socket.IO) y pasarela (Culqi), aseguramiento de la calidad (QA), pruebas integrales y despliegue del sistema a lo largo de los 9 sprints planificados en Jira. 
 
-El cómputo monetario se determina en función de los días calendario previstos para la ejecución técnica dentro del proyecto, siguiendo la cadencia continua del cronograma del Capítulo IV. Las tarifas diarias se expresan por día calendario y equivalen a remuneraciones mensuales de S/ 2\,550.00 (S/ 85.00 $\times$ 30) para el núcleo senior y S/ 1\,350.00 (S/ 45.00 $\times$ 30) para los perfiles junior, bajo la convención de 30 días por mes; por ello no se descuentan sábados, domingos ni feriados. Los cuatro desarrolladores con perfil de desarrollo activo (Scrum Master / Backend Lead, Desarrollador Backend, Desarrollador Móvil y Desarrollador Web) liderarán la arquitectura, la base de datos MySQL, el servidor Node.js y los frontends durante los 136 días calendario de desarrollo continuo previstos (desde el 2 de agosto hasta el 15 de diciembre de 2026). Por su parte, dos desarrolladores Junior se integrarán al desarrollo de componentes de interfaz frontend, soporte visual y maquetación durante 68 días calendario previstos (correspondientes a la segunda mitad del proyecto). La valorización resultante se presenta en la Tabla 5.2, utilizando el tipo de cambio referencial de S/ 3.70 por dólar estadounidense (fecha de referencia: noviembre de 2026).
+El cómputo monetario se determina en función de los días calendario previstos para la ejecución técnica dentro del proyecto, siguiendo la cadencia continua del cronograma del Capítulo IV. Las tarifas diarias se expresan por día calendario y equivalen a remuneraciones mensuales de S/ 2\,550.00 (S/ 85.00 $\times$ 30) para el núcleo senior y S/ 1\,350.00 (S/ 45.00 $\times$ 30) para los perfiles junior, bajo la convención de 30 días por mes; por ello no se descuentan sábados, domingos ni feriados. Los cuatro desarrolladores con perfil de desarrollo activo (Scrum Master / Backend Lead, Desarrollador Backend, Desarrollador Móvil y Desarrollador Web) liderarán la arquitectura, la base de datos MySQL, el servidor Node.js y los frontends durante los 136 días calendario de desarrollo continuo previstos (desde el 2 de agosto hasta el 15 de diciembre de 2026). Por su parte, dos desarrolladores Junior se integrarán al desarrollo de componentes de interfaz frontend, soporte visual y maquetación durante 68 días calendario previstos (correspondientes a la segunda mitad del proyecto). La valorización resultante se presenta en la Tabla~\ref{tab:costo-mano-obra}, utilizando el tipo de cambio referencial de S/ 3.70 por dólar estadounidense (fecha de referencia: noviembre de 2026).
 
 \begin{table}[H]
 \centering
 \caption{Presupuesto de Costos de Mano de Obra del Equipo de Desarrollo}
 \label{tab:costo-mano-obra}
-\resizebox{\textwidth}{!}{%
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{5.2cm} c c c c c@{}}
+\begin{tabularx}{\textwidth}{@{}Y c c c c c@{}}
 \toprule
 \textbf{Rol / Perfil técnico} & \textbf{Cantidad} & \textbf{Días} & \textbf{Costo/Día (S/)} & \textbf{Total (S/)} & \textbf{Dólar (USD)} \\
 \midrule
@@ -70,20 +59,11 @@ Desarrollador Junior Frontend 2 & 1 & 68 & S/ 45.00 & S/ 3\,060.00 & \$ 827.03 \
 \midrule
 \textbf{Total mano de obra} & 6 & & & S/ 52\,360.00 & \$ 14\,151.35 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Cálculo basado en días calendario previstos para la ejecución técnica del proyecto entre el 2 de agosto y el 15 de diciembre de 2026 (136 días calendario totales). La base es día calendario (30 días por mes), no día laborable. El total en dólares se obtiene de convertir el total en soles (S/ 52\,360.00 / 3.70 = US\$ 14\,151.35); las filas se redondean de forma independiente. Las tarifas diarias son referenciales del mercado profesional técnico local. Tipo de cambio referencial: 1 USD = S/ 3.70. Elaboración propia.
 \end{flushleft}
 \end{table}
-
-\subsection{Desglose de actividades y asignación por perfil}
-
-\textbf{5.2.1. Liderazgo de arquitectura y backend.} El Scrum Master / Backend Lead y el Desarrollador Backend dedicarán 136 días calendario a la estructuración de la arquitectura monorepo, el diseño e implementación del esquema relacional en MySQL 8.x (30 tablas y 6 vistas analíticas), la programación de endpoints REST en Express con TypeScript, la seguridad perimetral (JWT, Bcryptjs, Zod, Helmet, CORS), el servidor WebSocket con Socket.IO para eventos en tiempo real y la cotización algorítmica.
-
-\textbf{5.2.2. Desarrollo de clientes móvil y web.} El Desarrollador Móvil liderará durante 136 días calendario la construcción de la aplicación nativa en Flutter 3.x, gestionando el estado con Riverpod, la navegación con GoRouter, la integración de servicios REST con Dio, la autenticación OTP y la captura de coordenadas GPS. En paralelo, el Desarrollador Web construirá durante 136 días la SPA en React 19 con Vite para el panel de administración centralizado y las vistas de sucursales.
-
-\textbf{5.2.3. Soporte de desarrollo junior y UI/UX.} Los dos desarrolladores junior se incorporarán durante 68 días calendario para apoyar en la maquetación visual de pantallas a partir de los prototipos creados en Google Stitch, la creación de componentes reutilizables de interfaz gráfica en Flutter y React, la revisión de formularios de entrada de datos y la asistencia en las pruebas funcionales de integración (QA).
 
 \section{Costo de máquinas, herramientas y equipos}
 
@@ -123,51 +103,51 @@ Para el periodo previsto de desarrollo del proyecto de aproximadamente 4.5 meses
 \text{Depreciación del periodo} = \text{S/ 544.00} \times \left( \frac{4.5}{12} \right) = \text{S/ 204.00}
 \end{equation}
 
-Generalizando este procedimiento contable para los seis equipos de cómputo empleados por el equipo Scrum en el proyecto \textit{Servicio Técnico J\&P}, se consolida el valor de adquisición, el valor residual, la depreciación anualizada y la alícuota correspondiente al periodo de ejecución en la Tabla 5.3.
+Generalizando este procedimiento contable a los seis equipos de cómputo empleados por el equipo Scrum, se consolida el valor de adquisición, la vida útil, el valor residual y la depreciación anual en la Tabla~\ref{tab:depreciacion-equipos}.
 
 \begin{table}[H]
 \centering
-\caption{Consolidado de Depreciación Lineal de Equipos de Cómputo}
+\caption{Consolidado de depreciación lineal de equipos de cómputo}
 \label{tab:depreciacion-equipos}
-\resizebox{\textwidth}{!}{%
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{4.8cm} c c c c c@{}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm} C C C C C@{}}
 \toprule
-\textbf{Equipo de cómputo / Estación} & \textbf{Precio Compra (S/)} & \textbf{Vida Útil} & \textbf{Valor Residual (S/)} & \textbf{Depreciación Anual (S/)} & \textbf{Depreciación Periodo (S/)} \\
+\textbf{Equipo / estación} & \textbf{Precio (S/)} & \textbf{Vida útil} & \textbf{Residual (S/)} & \textbf{Depr. anual (S/)} & \textbf{Depr. periodo (S/)} \\
 \midrule
-Lenovo LOQ 15IAX9 (Desarrollador Web) & S/ 3\,400.00 & 5 años & S/ 680.00 & S/ 544.00 & S/ 204.00 \\
-Lenovo LOQ 15IAX9 (Desarrollador Móvil) & S/ 3\,400.00 & 5 años & S/ 680.00 & S/ 544.00 & S/ 204.00 \\
-HP Omen 16-C0501LA (Scrum Master / Backend) & S/ 2\,850.00 & 6 años & S/ 475.00 & S/ 395.83 & S/ 148.44 \\
-Setup Teros / Ryzen 5 (Desarrollador Backend) & S/ 3\,100.00 & 5 años & S/ 620.00 & S/ 496.00 & S/ 186.00 \\
-Lenovo IdeaPad Slim 3 (Junior Frontend 1) & S/ 1\,900.00 & 5 años & S/ 380.00 & S/ 304.00 & S/ 57.00 \\
-Lenovo IdeaPad Slim 3 (Junior Frontend 2) & S/ 1\,900.00 & 5 años & S/ 380.00 & S/ 304.00 & S/ 57.00 \\
+Lenovo LOQ 15IAX9 (Des. Web) & S/ 3\,400.00 & 5 años & S/ 680.00 & S/ 544.00 & S/ 204.00 \\
+Lenovo LOQ 15IAX9 (Des. Móvil) & S/ 3\,400.00 & 5 años & S/ 680.00 & S/ 544.00 & S/ 204.00 \\
+HP Omen 16-C0501LA (Backend) & S/ 2\,850.00 & 6 años & S/ 475.00 & S/ 395.83 & S/ 148.44 \\
+Setup Teros / Ryzen 5 (Backend) & S/ 3\,100.00 & 5 años & S/ 620.00 & S/ 496.00 & S/ 186.00 \\
+Lenovo IdeaPad Slim 3 (Junior 1) & S/ 1\,900.00 & 5 años & S/ 380.00 & S/ 304.00 & S/ 57.00 \\
+Lenovo IdeaPad Slim 3 (Junior 2) & S/ 1\,900.00 & 5 años & S/ 380.00 & S/ 304.00 & S/ 57.00 \\
 \midrule
-\textbf{Total Consolidado} & S/ 16\,550.00 & - & S/ 3\,215.00 & S/ 2\,587.83 & S/ 856.44 \\
+\textbf{Total consolidado} & S/ 16\,550.00 & -- & S/ 3\,215.00 & S/ 2\,587.83 & S/ 856.44 \\
 \bottomrule
-\end{tabular}%
-}
-\begin{flushleft}
-\textit{Nota.} Resumen de depreciación lineal de las computadoras del equipo de desarrollo. La alícuota del periodo corresponde a 4.5 meses de desarrollo activo para el núcleo principal y 2.25 meses para los desarrolladores junior. Tipo de cambio referencial: 1 USD = S/ 3.70. Elaboración propia.
-\end{flushleft}
+\end{tabularx}
 \end{table}
+
+\begin{flushleft}
+\textit{Nota.} Resumen de la depreciación lineal de los equipos del equipo de desarrollo. La alícuota del periodo corresponde a 4.5 meses de desarrollo activo para el núcleo principal y 2.25 meses para los desarrolladores junior. La tasa residual, la vida útil y los meses de uso son supuestos definidos para el cálculo del proyecto, no valores provenientes de una fuente externa. Elaboración propia.
+\end{flushleft}
+
+La depreciación del periodo se incorpora al rubro de licencias y depreciación de la Tabla~\ref{tab:licencias-software}.
 
 \subsection{El costo de licencias de software y herramientas tecnológicas}
 
 La arquitectura del sistema fue concebida estratégicamente sobre plataformas de código abierto (\textit{open source}) y marcos de trabajo gratuitos para minimizar los costos recurrentes de licenciamiento corporativo. El entorno operativo, los lenguajes de programación, los clientes HTTP y los editores de código no demandan pago de licencias comerciales. 
 
-En la Tabla 5.4 se desglosa el costo de las herramientas y licencias tecnológicas aplicadas durante el proyecto.
+En la Tabla~\ref{tab:licencias-software} se desglosa el costo de las herramientas y licencias tecnológicas aplicadas durante el proyecto.
 
 \begin{table}[H]
 \centering
 \caption{Costo de Licencias de Software y Herramientas Tecnológicas}
 \label{tab:licencias-software}
-\resizebox{\textwidth}{!}{%
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{5.5cm} c c c c@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.8cm} C C C@{}}
 \toprule
-\textbf{Descripción de la herramienta / servicio} & \textbf{Modalidad} & \textbf{Costo Unitario (S/)} & \textbf{Total (S/)} & \textbf{Dólar (USD)} \\
+\textbf{Herramienta / servicio} & \textbf{Modalidad} & \textbf{Costo unitario (S/)} & \textbf{Total (S/)} & \textbf{Dólar (USD)} \\
 \midrule
 Flutter Framework \& Dart SDK & Código abierto & S/ 0.00 & S/ 0.00 & \$ 0.00 \\
 Node.js \& Express 5.2.1 Engine & Código abierto & S/ 0.00 & S/ 0.00 & \$ 0.00 \\
@@ -182,8 +162,7 @@ Equipos de desarrollo (Depreciación del periodo) & Costo contable & S/ 856.44 &
 \midrule
 \textbf{Total Licencias y Depreciación} & & & S/ 856.44 & \$ 231.47 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Las herramientas de desarrollo no requieren licenciamiento comercial. Culqi no aplica cargo fijo por software, únicamente comisiones por transacción procesada en el e-commerce. Tipo de cambio: 1 USD = S/ 3.70. Elaboración propia.
 \end{flushleft}
@@ -191,47 +170,93 @@ Equipos de desarrollo (Depreciación del periodo) & Costo contable & S/ 856.44 &
 
 \section{Otros costos de implementación de la mejora}
 
-\subsection{El costo de servicio de consumo de energía eléctrica}
+\subsection{El Costo de Servicio de Consumo de Luz}
 
-El desarrollo del sistema multiplataforma generará un consumo de energía eléctrica derivado de la operación continua de los equipos informáticos y estaciones de trabajo durante las jornadas de programación, compilación, ejecución de emuladores y pruebas de comunicación en tiempo real.
+El desarrollo del sistema multiplataforma generará un consumo de luz derivado de la operación continua de los equipos informáticos y estaciones de trabajo durante las jornadas de programación, compilación, ejecución de emuladores y pruebas de comunicación en tiempo real.
 
-Dicho gasto energético se calcula formalmente a partir del consumo eléctrico acumulado estimado en kilovatios-hora (kWh) para las fases de desarrollo y la tarifa comercial real informada por la empresa J\&P Periféricos S.A.C., la cual asciende a S/ 0.65 por kWh.
+Dicho gasto energético se calcula formalmente a partir del consumo eléctrico acumulado estimado en kilovatios-hora (kWh) para las fases de desarrollo y la tarifa comercial de referencia de S/ 0.65 por kWh, informada por la empresa J\&P Periféricos S.A.C. y coherente con el pliego tarifario BT5B No Residencial de Pluz Energía Perú \parencite{osinergmin2026}.
 
-Las ecuaciones empleadas para el cálculo del costo eléctrico son:
+Las ecuaciones empleadas para la estimación energética, aplicadas primero a una estación de trabajo promedio y luego al conjunto de equipos, son:
 
 \begin{equation}
-\text{Consumo total (kWh)} = \sum \text{Energía consumida por estación de trabajo}
+\text{Potencia (kW)} = \frac{\text{Potencia promedio del equipo (W)}}{1000}
 \end{equation}
 
 \begin{equation}
-\text{Costo total de energía (S/)} = \text{Consumo total (kWh)} \times \text{Tarifa por kWh (S/ 0.65)}
+\text{Consumo mensual unitario (kWh)} = \text{Potencia (kW)} \times \text{Horas/día} \times \text{Días laborables/mes}
 \end{equation}
 
-Para el proyecto se estima un consumo acumulado de 235 kWh durante las jornadas de desarrollo activo previstas. Aplicando la tarifa de la empresa:
+\begin{equation}
+\text{Costo mensual unitario (S/)} = \text{Consumo mensual unitario (kWh)} \times \text{Tarifa (S/ por kWh)}
+\end{equation}
+
+\begin{equation}
+\text{Costo total (S/)} = \sum \left( \text{Costo mensual unitario} \times \text{Cantidad de equipos} \times \text{Meses de uso} \right)
+\end{equation}
+
+En la Tabla~\ref{tab:consumo-unitario} se presenta el desglose aritmético unitario correspondiente a una estación de trabajo promedio durante la fase de desarrollo.
+
+\begin{table}[H]
+\centering
+\caption{Estimación del costo de consumo energético por estación de trabajo}
+\label{tab:consumo-unitario}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y c c c@{}}
+\toprule
+\textbf{Concepto} & \textbf{Valor / Factor} & \textbf{Operación} & \textbf{Resultado} \\
+\midrule
+Potencia promedio del equipo & 60 W & $60 / 1000$ & 0.060 kW \\
+Horas de desarrollo al día & 8 h & $8.00$ h & 8.00 h \\
+Días laborables al mes & 26 días & $26$ días & 26 días \\
+Consumo mensual unitario & 0.060 kW & $0.060 \times 8 \times 26$ & 12.48 kWh \\
+Tarifa eléctrica (J\&P Periféricos) & S/ 0.65 & S/ 0.65 / kWh & S/ 0.65 / kWh \\
+Costo mensual por estación & 12.48 kWh & $12.48 \times 0.65$ & S/ 8.11 \\
+Costo diario por estación & S/ 8.11 & $8.11 / 26$ & S/ 0.31 \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}
+\textit{Nota.} Cálculo basado en la potencia promedio de 60 W por estación, la jornada de 8 h y los 26 días laborables al mes, convención empleada en todo el proyecto (8 h × 26 días = 208 h mensuales, base de la tarifa horaria del Capítulo III). La tarifa real de S/ 0.65 es la informada por la empresa, coherente con el pliego BT5B No Residencial de Osinergmin \parencite{osinergmin2026}; la metodología sigue la calculadora energética del MINEM \parencite{minem2026}. Elaboración propia.
+\end{flushleft}
+\end{table}
+
+Las estaciones de trabajo empleadas no fueron homogéneas: en total son \textbf{cinco equipos, cuatro laptops y una computadora de escritorio}, conforme a la Tabla~\ref{tab:equipos-computo} del Capítulo IV. Los autores Alexsander Cipriano y Alexander Peralta trabajaron en laptops Lenovo LOQ 15IAX9; Josue Ataulluco empleó una computadora de escritorio con plataforma Teros y procesador AMD Ryzen 5 5500; y los desarrolladores junior Naydelin Hilario y Jose Orlando Castillo utilizaron laptops Lenovo IdeaPad Slim 3. Al no disponerse de mediciones eléctricas por equipo, el consumo se estima de forma global y referencial.
+
+Partiendo del consumo unitario de 12.48 kWh por estación y mes y considerando una participación efectiva promedio de aproximadamente 3.8 meses por cada una de las cinco estaciones, se estima un consumo acumulado de 235 kWh. Aplicando la tarifa de la empresa:
 
 \begin{equation}
 \text{Costo total de energía} = 235\text{ kWh} \times \text{S/ 0.65 / kWh} = \text{S/ 152.75}
 \end{equation}
 
-En la Tabla 5.5 se presenta el desglose aritmético del consumo energético consolidado.
+En consecuencia, el gasto por consumo de luz de los cinco equipos asciende a \textbf{S/ 152.75}, monto que se incorpora dentro de los servicios generales de la Tabla~\ref{tab:gastos-generales}.
+
+\begin{flushleft}
+\textit{Nota.} Elaboración propia a partir del consumo unitario de la Tabla~\ref{tab:consumo-unitario} y de la tarifa indicada. El consumo total de 235 kWh constituye una estimación referencial y no proviene de mediciones eléctricas por estación de trabajo.
+\end{flushleft}
+
+En la Tabla~\ref{tab:consumo-energia} se detallan los cinco equipos, su consumo estimado y el gasto eléctrico correspondiente.
 
 \begin{table}[H]
 \centering
 \caption{Estimación del Costo de Consumo Energético del Proyecto}
 \label{tab:consumo-energia}
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{6.5cm} c c c@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y c c c@{}}
 \toprule
-\textbf{Concepto / Factor} & \textbf{Valor / Base} & \textbf{Tarifa (S/)} & \textbf{Total (S/)} \\
+\textbf{Equipo / responsable} & \textbf{Consumo (kWh)} & \textbf{Tarifa (S/kWh)} & \textbf{Gasto (S/)} \\
 \midrule
-Consumo energético estimado del equipo (235 kWh) & 235 kWh & S/ 0.65 / kWh & S/ 152.75 \\
+Laptop Lenovo LOQ 15IAX9 (Alexsander Cipriano) & 47.00 & 0.65 & 30.55 \\
+Laptop Lenovo LOQ 15IAX9 (Alexander Peralta) & 47.00 & 0.65 & 30.55 \\
+Computadora Teros Ryzen 5 5500 (Josue Ataulluco) & 47.00 & 0.65 & 30.55 \\
+Laptop Lenovo IdeaPad Slim 3 (Naydelin Hilario) & 47.00 & 0.65 & 30.55 \\
+Laptop Lenovo IdeaPad Slim 3 (Jose Orlando Castillo) & 47.00 & 0.65 & 30.55 \\
 \midrule
-\textbf{Total Servicio de Energía Eléctrica} & & & S/ 152.75 \\
+\textbf{Total, cinco estaciones} & \textbf{235.00} & \textbf{0.65} & \textbf{152.75} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Cálculo basado en el consumo eléctrico estimado (entre 200 y 250 kWh) para las estaciones de trabajo y la tarifa comercial de S/ 0.65 por kWh. Elaboración propia.
+\textit{Nota.} Consumo total estimado con la relación potencia promedio (60 W) × jornada de 8 h × 26 días laborables al mes, distribuido en partes iguales entre las cinco estaciones (47 kWh por equipo) al no contarse con mediciones individuales. Son dos laptops Lenovo LOQ 15IAX9, dos laptops Lenovo IdeaPad Slim 3 y una computadora de escritorio con plataforma Teros y procesador AMD Ryzen 5 5500, según la Tabla~\ref{tab:equipos-computo}. La tarifa de S/ 0.65 por kWh es la informada por la empresa, sin IGV, coherente con el pliego BT5B de Osinergmin \parencite{osinergmin2026}; la metodología sigue la calculadora del MINEM \parencite{minem2026}. Elaboración propia.
 \end{flushleft}
 \end{table}
 
@@ -247,20 +272,23 @@ El costo de Internet imputable al periodo de desarrollo (4.5 meses netos) se cal
 \text{Costo total de Internet} = \text{Tarifa mensual del plan (S/ 89.90)} \times 4.5\text{ meses} = \text{S/ 404.55}
 \end{equation}
 
-Adicionalmente, se consideran los gastos operativos indirectos de movilización y datos móviles de prueba para la validación del rastreo GPS en campo de los técnicos a domicilio. En la Tabla 5.6 se consolidan los gastos por servicios generales e imprevistos del proyecto.
+\begin{flushleft}
+\textit{Nota.} Elaboración propia. La tarifa mensual de S/ 89.90 se toma del recibo del plan de fibra óptica de 400 Mbps emitido por Movistar Empresas a J\&P Periféricos S.A.C. (Anexo 3) y se imputa al periodo de desarrollo de 4.5 meses.
+\end{flushleft}
+
+Adicionalmente, se consideran los gastos operativos indirectos de movilización y datos móviles de prueba para la validación del rastreo GPS en campo de los técnicos a domicilio. En la Tabla~\ref{tab:gastos-generales} se consolidan los gastos por servicios generales e imprevistos del proyecto.
 
 \begin{table}[H]
 \centering
 \caption{Relación de Gastos por Servicios Generales y Otros Costos de Implementación}
 \label{tab:gastos-generales}
-\resizebox{\textwidth}{!}{%
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{6.0cm} c c c c@{}}
+\begin{tabularx}{\textwidth}{@{}YK{2.3cm}K{2.3cm}K{2.1cm}K{2.1cm}@{}}
 \toprule
 \textbf{Descripción del servicio / gasto} & \textbf{Cantidad / Base} & \textbf{Costo Base (S/)} & \textbf{Total (S/)} & \textbf{Dólar (USD)} \\
 \midrule
-Servicio de Energía Eléctrica (Laptops) & 235 kWh acumulados & S/ 0.65 / kWh & S/ 152.75 & \$ 41.28 \\
+Servicio de consumo de luz (estaciones de trabajo) & 235 kWh acumulados & S/ 0.65 / kWh & S/ 152.75 & \$ 41.28 \\
 Servicio de Internet (Movistar Empresas) & 4.5 meses netos & S/ 89.90 / mes & S/ 404.55 & \$ 109.34 \\
 Movilización y pruebas GPS en campo & 4 asignaciones & S/ 37.50 / asignación & S/ 150.00 & \$ 40.54 \\
 Datos móviles para pruebas de técnicos & 3 planes móviles & S/ 30.00 / plan & S/ 90.00 & \$ 24.32 \\
@@ -268,8 +296,7 @@ Imprevistos y contingencias (estimación global) & Global & S/ 200.00 & S/ 200.0
 \midrule
 \textbf{Total Servicios Generales y Otros} & & & S/ 997.30 & \$ 269.54 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Gastos basados en el recibo de Movistar Empresas de J\&P Periféricos S.A.C. (RUC 20545122520), el consumo eléctrico estimado y viáticos previstos para pruebas en campo. La partida de imprevistos se fijó en S/ 200.00 de manera global, sin aplicar un porcentaje a los servicios. El total en dólares se obtiene de S/ 997.30 / 3.70 = US\$ 269.54; las filas se redondean de forma independiente. Tipo de cambio: 1 USD = S/ 3.70. Elaboración propia.
 \end{flushleft}
@@ -279,31 +306,29 @@ Imprevistos y contingencias (estimación global) & Global & S/ 200.00 & S/ 200.0
 
 El costo total de la implementación del sistema multiplataforma se obtiene a partir de la consolidación de los costos directos e indirectos calculados a lo largo del presente capítulo: costo de materiales y repotenciación de hardware (5.1), costo de mano de obra especializada del equipo Scrum (5.2), depreciación contable de equipos de cómputo y software (5.3) y los servicios generales junto a otros costos operativos (5.4).
 
-En la Tabla 5.7 se presenta el presupuesto general consolidado de inversión para la plataforma Servicio Técnico J\&P.
+En la Tabla~\ref{tab:presupuesto-consolidado} se presenta el presupuesto general consolidado de inversión para la plataforma Servicio Técnico J\&P.
 
 \begin{table}[H]
 \centering
 \caption{Presupuesto General Consolidado de Implementación del Proyecto}
 \label{tab:presupuesto-consolidado}
-\resizebox{\textwidth}{!}{%
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{7.5cm} c c@{}}
+\begin{tabularx}{\textwidth}{@{}Y c c@{}}
 \toprule
 \textbf{Descripción del rubro económico} & \textbf{Total (S/)} & \textbf{Dólar referencial (USD)} \\
 \midrule
-Costo de Materiales, Hardware y Repotenciación (5.1) & S/ 1\,035.00 & \$ 279.73 \\
+Costo de Materiales, Hardware y Repotenciación (5.1) & S/ 915.00 & \$ 247.30 \\
 Costo de Mano de Obra del Equipo Scrum (5.2) & S/ 52\,360.00 & \$ 14\,151.35 \\
 Costo de Licencias y Depreciación de Equipos (5.3) & S/ 856.44 & \$ 231.47 \\
-Otros Costos, Energía Eléctrica y Servicios Generales (5.4) & S/ 997.30 & \$ 269.54 \\
+Otros Costos, Consumo de Luz y Servicios Generales (5.4) & S/ 997.30 & \$ 269.54 \\
 \midrule
-\textbf{Costo Total de la Inversión} & S/ 55\,248.74 & \$ 14\,932.09 \\
+\textbf{Costo Total de la Inversión} & S/ 55\,128.74 & \$ 14\,899.66 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Resumen consolidado de la inversión total requerida para el desarrollo e implantación del sistema multiplataforma en Servicio Técnico J\&P. El total en dólares se obtiene de S/ 55\,248.74 / 3.70 = US\$ 14\,932.09. Tipo de cambio referencial: 1 USD = S/ 3.70. Elaboración propia.
+\textit{Nota.} Resumen consolidado de la inversión total requerida para el desarrollo e implantación del sistema multiplataforma en Servicio Técnico J\&P. El total en dólares se obtiene de S/ 55\,128.74 / 3.70 = US\$ 14\,899.66. Tipo de cambio referencial: 1 USD = S/ 3.70. Elaboración propia.
 \end{flushleft}
 \end{table}
 
-En conclusión, la implementación de la plataforma multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P demanda una inversión total de S/ 55\,248.74 (equivalente a \$14\,932.09 USD). Este monto consolida los materiales y repotenciación de hardware de servidor, el capital humano especializado del equipo de desarrollo a lo largo de los 136 días calendario previstos, la depreciación contable de los equipos de cómputo previstos y los servicios de energía eléctrica e Internet comercial indispensables para su ejecución. Esta cifra constituye la base de inversión directa para la evaluación de la relación beneficio/costo en el Capítulo VI.
+En conclusión, la implementación de la plataforma multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P demanda una inversión total de S/ 55\,128.74 (equivalente a \$14\,899.66 USD). Este monto consolida los materiales y repotenciación de hardware de servidor, el capital humano especializado del equipo de desarrollo a lo largo de los 136 días calendario previstos, la depreciación contable de los equipos de cómputo previstos y el servicio de consumo de luz y el Internet comercial indispensables para su ejecución. Esta cifra constituye la base de inversión directa para la evaluación de la relación beneficio/costo en el Capítulo VI.

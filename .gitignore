@@ -19,3 +19,5 @@
 *.nav
 *.snm
 *.vrb
+config.bat
+node_modules

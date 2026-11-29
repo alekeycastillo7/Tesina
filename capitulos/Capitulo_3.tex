@@ -44,7 +44,7 @@ Asimismo, la ausencia de un control formal de agenda, de validación de identida
 \label{tab:lista-causas}
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{p{1.2cm}X p{4.6cm}}
+\begin{tabularx}{\textwidth}{L{1.4cm}L{5.8cm}Y}
 \toprule
 \textbf{Código} & \textbf{Identificación de las causas} & \textbf{Alcance} \\
 \midrule
@@ -54,19 +54,21 @@ CA3 & Deficiente trazabilidad de los estados del servicio. & Seguimiento dependi
 CA4 & Falta de agenda y calendario de citas. & Coordinación verbal sin disponibilidad centralizada. \\
 CA5 & Ausencia de validación de identidad del técnico. & Verificación documental informal antes de la atención. \\
 CA6 & Ausencia de catálogo de productos y control de stock. & Consulta manual de productos y existencias por sucursal. \\
+CA7 & Capacitación técnica insuficiente ante nuevos modelos de equipos. & Brecha de formación frente a equipos y modelos recientes. \\
+CA8 & Alta rotación del personal de atención en tienda. & Cambio frecuente de personal que afecta la continuidad de la atención. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{flushleft}
-\textit{Nota.} Las causas complementarias del diagnóstico se consolidaron en seis categorías para evitar duplicidad en la priorización y en la estimación de reprocesos. Elaboración propia.
+\textit{Nota.} Las causas complementarias del diagnóstico se consolidaron en ocho ítems valorados: los seis primeros concentran el reproceso manual estimado y los dos restantes (CA7 y CA8) corresponden a la gestión del personal. Elaboración propia.
 \end{flushleft}
 
 \section{Análisis de la Causa Raíz que Genera el Problema}
 
 Para identificar las causas que originan las deficiencias en el proceso de solicitud, negociación y ejecución del soporte técnico informático, se elaboró un diagrama de Ishikawa. El problema principal se definió como las deficiencias en el proceso de solicitud, negociación y ejecución del soporte técnico informático en Servicio Técnico J\&P.
 
-Las causas se organizaron en cuatro categorías: gestión de contratación, costos y pagos, gestión técnica y seguimiento, y sucursales y atención comercial. Esta clasificación permite visualizar de forma estructurada los factores que explican la informalidad, la falta de trazabilidad y las limitaciones operativas del proceso actual.
+Las causas se organizaron en cuatro categorías: gestión de contratación, costos y pagos, gestión técnica y seguimiento, y sucursales y atención comercial. En total se identificaron ocho causas (CA1 a CA8): las seis primeras concentran el reproceso manual cuantificado más adelante, mientras que CA7 (capacitación técnica insuficiente ante nuevos modelos de equipos) y CA8 (alta rotación del personal de atención en tienda) corresponden a la gestión del personal. Esta clasificación permite visualizar de forma estructurada los factores que explican la informalidad, la falta de trazabilidad y las limitaciones operativas del proceso actual.
 
 \begin{figure}[H]
     \centering
@@ -76,78 +78,88 @@ Las causas se organizaron en cuatro categorías: gestión de contratación, cost
 \end{figure}
 
 \begin{flushleft}
-\textit{Nota.} Las causas se organizan en categorías relacionadas con el proceso de soporte técnico a domicilio. Elaboración propia.
+\textit{Nota.} Las ocho causas (CA1--CA8) se organizan en cuatro ramas relacionadas con el proceso de soporte técnico a domicilio. Elaboración propia.
 \end{flushleft}
 
 \section{Priorización de causa raíz}
 
-\subsection{Lista de causas encuestadas}
+\subsection{Lista de causas valoradas}
 
-Se aplicó un cuestionario a 35 participantes de Servicio Técnico J\&P, entre personal de atención y clientes frecuentes, mediante un muestreo no probabilístico por conveniencia. No se registró el desglose exacto entre ambos grupos, por lo que se reporta el total agregado. A cada participante se le solicitó identificar \textbf{una sola causa principal} -la que consideró más relevante en el problema principal- y calificar su grado de presencia o impacto con las opciones \textbf{siempre (4)}, \textbf{casi siempre (3)}, \textbf{algunas veces (2)} y \textbf{nunca (1)}. En consecuencia, el análisis dispone de \textbf{35 valoraciones, una por participante}, y no de 210 calificaciones ($35 \times 6$). La Tabla~\ref{tab:distribucion-respuestas} presenta la distribución de las menciones por causa.
+Se aplicó un cuestionario a 35 participantes de Servicio Técnico J\&P, entre personal de atención y clientes frecuentes, mediante un muestreo no probabilístico por conveniencia. No se registró el desglose exacto entre ambos grupos, por lo que se reporta el total agregado. A cada participante se le solicitó \textbf{valorar las ocho causas identificadas (CA1 a CA8)} con las opciones \textbf{siempre (4)}, \textbf{casi siempre (3)}, \textbf{algunas veces (2)} y \textbf{nunca (1)}. En consecuencia, el análisis dispone de \textbf{280 valoraciones} ($35 \times 8$), 35 por causa, y no de una sola elección por participante. Para cada causa se calculó el puntaje como $1\cdot N_1 + 2\cdot N_2 + 3\cdot N_3 + 4\cdot N_4$, donde $N_i$ es el número de participantes que eligió la opción $i$; el promedio es ese puntaje dividido entre 35. La Tabla~\ref{tab:distribucion-respuestas} presenta la distribución de respuestas por causa.
 
 \begin{table}[H]
 \centering
-\caption{Distribución de menciones por causa identificada}
+\caption{Distribución de valoraciones por causa identificada}
 \label{tab:distribucion-respuestas}
-\small % Reduce ligeramente la fuente para un acabado más limpio
-\setlength{\tabcolsep}{4pt} % Optimiza el espacio entre columnas
-\begin{tabularx}{\textwidth}{lXccccc}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+% Columnas numéricas estrechas: la descripción aprovecha todo el ancho sobrante.
+\newcolumntype{Q}{>{\centering\arraybackslash}p{1.45cm}}
+\begin{tabularx}{\textwidth}{cYQQQQQ}
 \toprule
-\textbf{Código} & \textbf{Identificación de las causas} & \textbf{\begin{tabular}[c]{@{}c@{}}Siempre\\ (4)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Casi siempre\\ (3)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Algunas veces\\ (2)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Nunca\\ (1)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Total de\\ menciones\end{tabular}} \\
+\textbf{Código} & \textbf{Identificación de las causas} & \textbf{\begin{tabular}[c]{@{}c@{}}Siempre\\ (4)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Casi\\ siempre\\ (3)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Algunas\\ veces\\ (2)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Nunca\\ (1)\end{tabular}} & \textbf{Puntaje} \\
 \midrule
-CA1 & ¿Cómo calificas la falta de cotización automática dinámica, incluidos los precios según distancia y prioridad? & 5 & 3 & 1 & 0 & 9 \\
-CA2 & ¿Cómo calificas la asignación rígida y la falta de negociación/comunicación directa? & 4 & 3 & 2 & 0 & 9 \\
-CA3 & ¿Cómo calificas la deficiente trazabilidad de los estados del servicio? & 3 & 1 & 1 & 0 & 5 \\
-CA4 & ¿Cómo calificas la falta de agenda y calendario de citas? & 2 & 2 & 1 & 0 & 5 \\
-CA5 & ¿Cómo calificas la ausencia de validación de identidad del técnico? & 2 & 1 & 1 & 0 & 4 \\
-CA6 & ¿Cómo calificas la ausencia de catálogo de productos y control de stock? & 1 & 1 & 1 & 0 & 3 \\
+CA1 & ¿Cómo calificas la falta de cotización automática dinámica, incluidos los precios según distancia y prioridad? & 25 & 7 & 2 & 1 & 126 \\
+CA2 & ¿Cómo calificas la asignación rígida y la falta de negociación/comunicación directa? & 21 & 9 & 3 & 2 & 119 \\
+CA3 & ¿Cómo calificas la deficiente trazabilidad de los estados del servicio? & 16 & 10 & 5 & 4 & 108 \\
+CA4 & ¿Cómo calificas la falta de agenda y calendario de citas? & 12 & 9 & 8 & 6 & 97 \\
+CA5 & ¿Cómo calificas la ausencia de validación de identidad del técnico? & 9 & 9 & 9 & 8 & 89 \\
+CA6 & ¿Cómo calificas la ausencia de catálogo de productos y control de stock? & 7 & 8 & 9 & 11 & 81 \\
+CA7 & ¿Cómo calificas la capacitación técnica insuficiente ante nuevos modelos de equipos? & 4 & 5 & 10 & 16 & 67 \\
+CA8 & ¿Cómo calificas la alta rotación del personal de atención en tienda? & 2 & 4 & 9 & 20 & 58 \\
+\midrule
+ & \textbf{Total (8 causas $\times$ 35)} & \textbf{96} & \textbf{61} & \textbf{55} & \textbf{68} & \textbf{745} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{flushleft}
-\textit{Nota.} Cada fila suma el número de participantes que mencionaron esa causa como principal; la suma de la última columna es 35, una mención por encuestado. Elaboración propia.
+\textit{Nota.} Cada fila suma 35 respuestas, una por participante para esa causa; el total de valoraciones es $35 \times 8 = 280$. El puntaje se calcula como $1\cdot N_1 + 2\cdot N_2 + 3\cdot N_3 + 4\cdot N_4$, donde $N_1$ corresponde a ``nunca'' y $N_4$ a ``siempre''. El promedio de cada causa es ese puntaje dividido entre 35 y se reporta en la Tabla~\ref{tab:priorizacion-pareto}. Elaboración propia.
 \end{flushleft}
 
-\subsection{Diagrama de Pareto en función al grado de las causas principales}
+\subsection{Diagrama de Pareto en función al puntaje de las causas valoradas}
 
-A partir de las 35 menciones (una por participante) se consolidó la frecuencia de cada causa y se calculó el porcentaje acumulado. La Tabla~\ref{tab:priorizacion-pareto} y la Figura~\ref{fig:pareto} muestran las causas ordenadas de mayor a menor. Las cuatro primeras concentran 28 de las 35 menciones y acumulan exactamente el 80.00\,\%, de modo que el corte prioritario coincide con la referencia del principio 80/20.
+A partir de las 280 valoraciones se calculó el puntaje de cada causa y su porcentaje acumulado sobre el total de 745 puntos. La Tabla~\ref{tab:priorizacion-pareto} y la Figura~\ref{fig:pareto} muestran las causas ordenadas de mayor a menor puntaje. El corte se aplica según la regla del 80\,\% acumulado, no según una proporción fija de causas: las cinco primeras solo alcanzan 72.35\,\%; la sexta (CA6) cruza el umbral con 83.22\,\% y fija el corte en seis causas. CA7 (67 puntos) y CA8 (58 puntos) quedan excluidas porque corresponden a la gestión del personal --capacitación ante nuevos equipos y rotación de atención--, ámbito no resuelto por el software y que se aborda como recomendación en el Capítulo VIII.
 
 \begin{table}[H]
 \centering
-\caption{Priorización de las causas según frecuencia de mención}
+\caption{Priorización de las causas según puntaje de valoración (escala 1--4)}
 \label{tab:priorizacion-pareto}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{5.8cm}cccc}
+\begin{tabularx}{\textwidth}{L{1.4cm}Ycccc}
 \toprule
-\textbf{Código} & \textbf{Problemas} & \textbf{\begin{tabular}[c]{@{}c@{}}Frec. de\\ mención\end{tabular}} & \textbf{\% acum.} & \textbf{Frec. acum.} & \textbf{Corte 80-20} \\
+\textbf{Código} & \textbf{Causas} & \textbf{Puntaje} & \textbf{Promedio} & \textbf{\% acum.} & \textbf{Corte 80\,\%} \\
 \midrule
-CA1 & Falta de cotización automática dinámica & 9 & 25.71\% & 9 & 80\% \\
-CA2 & Asignación rígida y falta de negociación/comunicación directa & 9 & 51.43\% & 18 & 80\% \\
-CA3 & Deficiente trazabilidad de los estados del servicio & 5 & 65.71\% & 23 & 80\% \\
-CA4 & Falta de agenda y calendario de citas & 5 & 80.00\% & 28 & 80\% \\
-CA5 & Ausencia de validación de identidad del técnico & 4 & 91.43\% & 32 & 80\% \\
-CA6 & Ausencia de catálogo de productos y control de stock & 3 & 100.00\% & 35 & 80\% \\
+CA1 & Falta de cotización automática dinámica & 126 & 3.60 & 16.91\% & No \\
+CA2 & Asignación rígida y falta de negociación/comunicación directa & 119 & 3.40 & 32.89\% & No \\
+CA3 & Deficiente trazabilidad de los estados del servicio & 108 & 3.09 & 47.38\% & No \\
+CA4 & Falta de agenda y calendario de citas & 97 & 2.77 & 60.40\% & No \\
+CA5 & Ausencia de validación de identidad del técnico & 89 & 2.54 & 72.35\% & No \\
+CA6 & Ausencia de catálogo de productos y control de stock & 81 & 2.31 & 83.22\% & Sí \\
 \midrule
- & \textbf{Total} & 35 &  &  &  \\
+CA7 & Capacitación técnica insuficiente ante nuevos modelos de equipos & 67 & 1.91 & 92.21\% & -- \\
+CA8 & Alta rotación del personal de atención en tienda & 58 & 1.66 & 100.00\% & -- \\
+\midrule
+ & \textbf{Total} & \textbf{745} & \textbf{2.66} &  &  \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
-\textit{Nota.} La frecuencia de mención es el número de participantes que seleccionó cada causa como principal; el total es 35. Elaboración propia.
+\textit{Nota.} El puntaje de cada causa es $1\cdot N_1 + 2\cdot N_2 + 3\cdot N_3 + 4\cdot N_4$ sobre 35 respuestas; el total es 745 puntos. El corte se aplica cuando el porcentaje acumulado alcanza o supera el 80\,\%, lo que ocurre en CA6 (83.22\,\%). Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{images/DiagramaParetoServicioTecnico.png}
+    \includegraphics[width=\textwidth]{images/DiagramaParetoServicioTecnico.png}
     \caption{Diagrama de Pareto de las causas del proceso de soporte técnico}
     \label{fig:pareto}
 \end{figure}
 
 \begin{flushleft}
-\textit{Nota.} Las barras representan la frecuencia de cada causa y la línea muestra el porcentaje acumulado. Elaboración propia.
+\textit{Nota.} Las barras representan el puntaje de cada causa (escala 1--4, 35 valoraciones por causa) y la línea muestra el porcentaje acumulado; la referencia del 80\,\% se cruza en CA6. Elaboración propia.
 \end{flushleft}
 
 \begin{figure}[H]
@@ -158,7 +170,7 @@ CA6 & Ausencia de catálogo de productos y control de stock & 3 & 100.00\% & 35 
 \end{figure}
 
 \begin{flushleft}
-\textit{Nota.} Representación de las causas prioritarias seleccionadas para el análisis posterior. Elaboración propia.
+\textit{Nota.} Representación de las seis causas prioritarias (CA1--CA6) seleccionadas para el análisis posterior. CA7 y CA8 quedan fuera del alcance del sistema por corresponder a la gestión del personal. Elaboración propia.
 \end{flushleft}
 
 \subsection{Análisis cualitativo y cuantitativo}
@@ -179,10 +191,14 @@ La jornada considerada es de 26 días laborables de 8 horas, equivalente a 208 h
 \text{Costo horario ponderado} = \frac{3}{5}(7.21) + \frac{2}{5}(7.21) = 0.60(7.21) + 0.40(7.21) = \text{S/}\,7.21
 \]
 
-Como los cinco integrantes perciben la misma remuneración y cumplen la misma jornada, la ponderación por tienda no altera la tarifa: \textbf{la columna ``S/h'' de los cuadros de cada causa no es un valor diferente ni calculado por causa, sino esta misma tarifa referencial de S/\,7.21 aplicada de forma uniforme}. Lo que cambia entre causas es la cantidad de horas estimadas, no el precio de cada hora. La tarifa no distingue entre tareas administrativas, comerciales o de verificación, y no incorpora el tiempo de los técnicos ni del equipo de desarrollo. Las horas por causa (19, 23, 12, 10, 8 y 6 horas mensuales) son estimaciones obtenidas de la observación del flujo presencial y del levantamiento de información con la empresa; no provienen de registros de tiempo ni de la escala 1-4 de la encuesta. La escala 1-4 calificó únicamente la causa principal elegida por cada participante y permitió ordenar el Pareto por frecuencia de mención; \textit{no se empleó para ponderar las horas ni para asignar costos}. Por tanto, las horas constituyen un supuesto referencial independiente del conteo de menciones: no se derivan de los votos ni de los promedios de la escala.
+\begin{flushleft}
+\textit{Nota.} Elaboración propia a partir de la planilla y la jornada informadas por Servicio Técnico J\&P (Capítulo I). Las ecuaciones son operaciones aritméticas directas: masa salarial, costo por hora y ponderación por tienda.
+\end{flushleft}
+
+Como los cinco integrantes perciben la misma remuneración y cumplen la misma jornada, la ponderación por tienda no altera la tarifa: \textbf{la columna ``S/h'' de los cuadros de cada causa no es un valor diferente ni calculado por causa, sino esta misma tarifa referencial de S/\,7.21 aplicada de forma uniforme}. Lo que cambia entre causas es la cantidad de horas estimadas, no el precio de cada hora. La tarifa no distingue entre tareas administrativas, comerciales o de verificación, y no incorpora el tiempo de los técnicos ni del equipo de desarrollo. Las horas por causa (19, 23, 12, 10, 8 y 6 horas mensuales) son estimaciones obtenidas de la observación del flujo presencial y del levantamiento de información con la empresa; no provienen de registros de tiempo ni de los puntajes de la encuesta. La escala 1--4 se aplicó a las ocho causas y permitió ordenar el Pareto por puntaje; \textit{no se empleó para ponderar las horas ni para asignar costos}. Por tanto, las horas constituyen un supuesto referencial independiente de la valoración: no se derivan de los promedios de la escala.
 
 \paragraph{Sustento de las horas estimadas.}
-Las horas asignadas a cada causa no son valores arbitrarios: se construyeron mediante \textbf{triangulación de tres fuentes} \parencite{creswell2017}, entendida como el contraste de evidencia cualitativa y cuantitativa sobre un mismo fenómeno. La primera fuente son las entrevistas semiestructuradas al Gerente General y al responsable de la operación (Capítulo I), que identifican dónde se consume el tiempo y por qué; la segunda es la observación directa del flujo presencial (§3.1.1), que permite separar las actividades que generan reproceso de las que no; la tercera es el cuestionario aplicado a 35 participantes, empleado únicamente para jerarquizar las causas en el Pareto, nunca para ponderar horas. Con esas tres fuentes se formuló un \textit{juicio técnico} (estimación de experto) que desagrega el total de 78 horas mensuales en actividades observables, según se consigna en la Tabla~\ref{tab:sustento-horas}.
+Las horas asignadas a cada causa no son valores arbitrarios: se construyeron mediante \textbf{triangulación de tres fuentes} \parencite{creswell2017}, entendida como el contraste de evidencia cualitativa y cuantitativa sobre un mismo fenómeno. La primera fuente son las entrevistas semiestructuradas al Gerente General y al responsable de la operación (Capítulo I), que identifican dónde se consume el tiempo y por qué; la segunda es la observación directa del flujo presencial (§3.1.1), que permite separar las actividades que generan reproceso de las que no; la tercera es el cuestionario aplicado a 35 participantes, empleado únicamente para jerarquizar las ocho causas en el Pareto, nunca para ponderar horas. Con esas tres fuentes se formuló un \textit{juicio técnico} (estimación de experto) que desagrega el total de 78 horas mensuales en actividades observables, según se consigna en la Tabla~\ref{tab:sustento-horas}.
 
 \begin{table}[H]
 \centering
@@ -191,7 +207,7 @@ Las horas asignadas a cada causa no son valores arbitrarios: se construyeron med
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{p{1.2cm}p{5.2cm}p{5.4cm}c}
+\begin{tabularx}{\textwidth}{L{1.2cm}L{6.8cm}L{5.2cm}K{1.3cm}}
 \toprule
 \textbf{Causa} & \textbf{Evidencia que respalda la estimación} & \textbf{Actividad observable que consume tiempo} & \textbf{h/mes} \\
 \midrule
@@ -204,18 +220,18 @@ CA6 & Entrevista Cap. I: Gerente P3 (stock y modalidades informales) y Daniel P5
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Total de horas estimadas}} & \textbf{78} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
 \textit{Nota.} Las horas son estimaciones de experto trianguladas, no mediciones cronometradas; se expresan como horas al mes del conjunto de las cinco personas. El total de 78 horas equivale al 7.50\,\% de la capacidad mensual disponible del equipo (1\,040 horas). Elaboración propia.
 \end{flushleft}
 
-La coherencia interna de la estimación se comprueba al contrastar su reparto con la jerarquía del Pareto: CA1 y CA2 reúnen 18 de 35 menciones (51.43\,\%) y concentran 42 de 78 horas (53.85\,\%); CA3 y CA4 suman 10 menciones (28.57\,\%) y 22 horas (28.21\,\%); y CA5 y CA6, 7 menciones (20.00\,\%) y 14 horas (17.95\,\%). La similitud entre ambas distribuciones indica que el juicio técnico sigue la misma prioridad percibida por los encuestados, sin derivar de ella los valores absolutos.
+La coherencia interna de la estimación se comprueba al contrastar su reparto con la jerarquía del Pareto: CA1 y CA2 reúnen 245 de 745 puntos (32.89\,\%) y concentran 42 de 78 horas (53.85\,\%); CA3 y CA4 suman 205 puntos (27.52\,\%) y 22 horas (28.21\,\%); y CA5 y CA6, 170 puntos (22.82\,\%) y 14 horas (17.95\,\%). Las seis causas priorizadas concentran 620 de 745 puntos (83.22\,\%) y la totalidad de las 78 horas estimadas. La similitud entre ambas distribuciones indica que el juicio técnico sigue la misma prioridad percibida por los encuestados, sin derivar de ella los valores absolutos.
 
 \subsection{Limitaciones metodológicas del levantamiento}
 
-El levantamiento empleó una muestra no probabilística por conveniencia de 35 participantes, por lo que los resultados describen la percepción de ese grupo y no permiten inferencias estadísticas generalizables. No se registró la composición exacta entre personal y clientes, no se calculó previamente el tamaño muestral, no se aplicó prueba piloto ni se evaluó la consistencia interna del instrumento. La escala de 1 a 4 se aplicó a una única causa por persona, de modo que el Pareto se construye con 35 frecuencias de mención y no con promedios de intensidad de las seis causas. Finalmente, las horas de reproceso no fueron validadas con registros de tiempo, por lo que se mantienen como estimaciones de experto trianguladas y referenciales, respaldadas en las entrevistas, la observación directa y la jerarquía del Pareto, pero no medidas cronometradamente. La distribución de las horas entre las dos tiendas (tres y dos personas) se efectuó de manera proporcional al número de integrantes, supuesto que no fue contrastado con mediciones por tienda; la tarifa de S/\,7.21 por hora es común a todas las causas porque los cinco integrantes perciben la misma remuneración y jornada. Estas limitaciones no alteran la corrección aritmética de los indicadores, pero sí restringen su alcance inferencial.
+El levantamiento empleó una muestra no probabilística por conveniencia de 35 participantes, por lo que los resultados describen la percepción de ese grupo y no permiten inferencias estadísticas generalizables. No se registró la composición exacta entre personal y clientes, no se calculó previamente el tamaño muestral, no se aplicó prueba piloto ni se evaluó la consistencia interna del instrumento. La escala de 1 a 4 se aplicó a las ocho causas por cada participante, de modo que el Pareto se construye con 280 valoraciones y con el puntaje de cada causa (promedio de 35 respuestas), y no con frecuencias de una única elección. Finalmente, las horas de reproceso no fueron validadas con registros de tiempo, por lo que se mantienen como estimaciones de experto trianguladas y referenciales, respaldadas en las entrevistas, la observación directa y la jerarquía del Pareto, pero no medidas cronometradamente. La distribución de las horas entre las dos tiendas (tres y dos personas) se efectuó de manera proporcional al número de integrantes, supuesto que no fue contrastado con mediciones por tienda; la tarifa de S/\,7.21 por hora es común a todas las causas porque los cinco integrantes perciben la misma remuneración y jornada. Estas limitaciones no alteran la corrección aritmética de los indicadores, pero sí restringen su alcance inferencial.
 
 El costo de tiempo mensual se calcula como:
 
@@ -229,23 +245,27 @@ y el costo de tiempo anual como:
 \text{Costo de tiempo anual} = \text{Costo de tiempo mensual} \times 12
 \]
 
+\begin{flushleft}
+\textit{Nota.} Elaboración propia. El costo mensual y el anual derivan de las 78 horas mensuales estimadas por causa y de la tarifa horaria referencial de S/\,7.21.
+\end{flushleft}
+
 La consolidación de causas complementarias no modifica el total de reprocesos: las horas de las causas fusionadas se suman dentro de la nueva categoría correspondiente. De este modo, la estimación total se mantiene en 78 horas mensuales, S/\,562.38 mensuales y S/\,6\,748.56 anuales.
 
 % ========================= CA1 =========================
 \subsubsection*{Causa 1 (CA1): Falta de cotización automática dinámica}
 
 \textbf{Análisis cualitativo.}
-La cotización se elabora de forma manual a partir de la descripción verbal del cliente. El personal de atención —cinco personas en dos tiendas (tres y dos respectivamente)— estima complejidad, posibles repuestos y tiempo de intervención sin un criterio estandarizado. A ello se suma que el precio no incorpora de manera sistemática la distancia ni la prioridad del servicio, lo que genera variabilidad, desacuerdo con el cliente y reprocesos cuando se solicita una nueva estimación o se ajusta el monto.
+La cotización se elabora de forma manual a partir de la descripción verbal del cliente. El personal de atención (cinco personas en dos tiendas, tres y dos respectivamente) estima complejidad, posibles repuestos y tiempo de intervención sin un criterio estandarizado. A ello se suma que el precio no incorpora de manera sistemática la distancia ni la prioridad del servicio, lo que genera variabilidad, desacuerdo con el cliente y reprocesos cuando se solicita una nueva estimación o se ajusta el monto.
 
 \textbf{Análisis cuantitativo.}
-Se estiman 19 horas mensuales para el conjunto de las cinco personas: 14 para elaborar, explicar y recalcular cotizaciones y 5 para atender ajustes y reclamos por precios poco fundamentados. El promedio resultante es de 3.8 horas por persona al mes ($19/5$). Al ponderar por el número de integrantes de cada tienda (pesos de 3/5 y 2/5), la tienda con tres personas concentra 11.4 horas mensuales y la de dos personas, 7.6 horas, bajo el supuesto de una exposición proporcional al tamaño del equipo. A S/\,7.21 por hora —tarifa única derivada en el apartado anterior—, el costo de tiempo asciende a S/\,136.99 mensuales y S/\,1\,643.88 anuales.
+Se estiman 19 horas mensuales para el conjunto de las cinco personas: 14 para elaborar, explicar y recalcular cotizaciones y 5 para atender ajustes y reclamos por precios poco fundamentados. El promedio resultante es de 3.8 horas por persona al mes ($19/5$). Al ponderar por el número de integrantes de cada tienda (pesos de 3/5 y 2/5), la tienda con tres personas concentra 11.4 horas mensuales y la de dos personas, 7.6 horas, bajo el supuesto de una exposición proporcional al tamaño del equipo. A S/\,7.21 por hora (tarifa única derivada en el apartado anterior), el costo de tiempo asciende a S/\,136.99 mensuales y S/\,1\,643.88 anuales.
 
 \begin{table}[H]
 \centering
 \caption{Desglose del costo de tiempo por cotización manual y recálculo de precios (CA1)}
 \label{tab:perdida-ca1-cotizacion}
 \footnotesize
-\begin{tabular}{p{6.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -253,7 +273,7 @@ Cotización, explicación y recálculo de precios & 14 & 7.21 & 100.94 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 1\,211.28 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -265,7 +285,7 @@ Cotización, explicación y recálculo de precios & 14 & 7.21 & 100.94 \\
 \caption{Desglose del costo de tiempo por ajustes y reclamos de precios (CA1)}
 \label{tab:perdida-ca1-precios}
 \footnotesize
-\begin{tabular}{p{6.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -273,7 +293,7 @@ Ajustes y reclamos por precios inconsistentes & 5 & 7.21 & 36.05 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 432.60 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -288,7 +308,7 @@ La suma de ambos componentes confirma que CA1 concentra 19 horas mensuales, S/\,
 \label{tab:distribucion-ca1-tiendas}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{4.4cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Tienda / personal} & \textbf{Horas/mes} & \textbf{S/h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -297,7 +317,7 @@ Tienda 2 (2 personas; peso 0.40) & 7.60 & 7.21 & 54.80 \\
 \midrule
 \textbf{Total CA1} & \textbf{19.00} & \textbf{7.21} & \textbf{136.99} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -318,7 +338,7 @@ Se estiman 23 horas mensuales: 16 por reasignaciones, negociación verbal y opor
 \caption{Desglose del costo de tiempo por reasignaciones y negociación verbal (CA2)}
 \label{tab:perdida-ca2-asignacion}
 \footnotesize
-\begin{tabular}{p{6.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -326,7 +346,7 @@ Reasignaciones, negociación verbal y servicios no formalizados & 16 & 7.21 & 11
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 1\,384.32 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -338,7 +358,7 @@ Reasignaciones, negociación verbal y servicios no formalizados & 16 & 7.21 & 11
 \caption{Desglose del costo de tiempo por intermediación de mensajes (CA2)}
 \label{tab:perdida-ca2-comunicacion}
 \footnotesize
-\begin{tabular}{p{6.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -346,7 +366,7 @@ Intermediación de mensajes y reenvíos & 7 & 7.21 & 50.47 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 605.64 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -369,7 +389,7 @@ Se estiman 12 horas mensuales de seguimiento telefónico y consultas de estado. 
 \caption{Costo de tiempo por deficiente trazabilidad de estados (CA3)}
 \label{tab:perdida-ca3}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -377,7 +397,7 @@ Seguimiento telefónico y consultas de estado & 12 & 7.21 & 86.52 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 1\,038.24 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -398,7 +418,7 @@ Se estiman 10 horas mensuales asociadas a reprogramaciones y gestión de cancela
 \caption{Costo de tiempo por falta de agenda y calendario de citas (CA4)}
 \label{tab:perdida-ca4}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -406,7 +426,7 @@ Reprogramaciones y cancelaciones & 10 & 7.21 & 72.10 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 865.20 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -427,7 +447,7 @@ Se estiman 8 horas mensuales de verificaciones informales. El costo de tiempo es
 \caption{Costo de tiempo por ausencia de validación de identidad (CA5)}
 \label{tab:perdida-ca5}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -435,7 +455,7 @@ Verificaciones informales de identidad & 8 & 7.21 & 57.68 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 692.16 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -456,7 +476,7 @@ Se estiman 6 horas mensuales de consultas manuales de productos y existencias, v
 \caption{Costo de tiempo por ausencia de catálogo y control de stock (CA6)}
 \label{tab:perdida-ca6}
 \footnotesize
-\begin{tabular}{p{7.2cm}ccc}
+\begin{tabularx}{\textwidth}{Yccc}
 \toprule
 \textbf{Descripción} & \textbf{Horas/mes} & \textbf{S/\,h} & \textbf{Mensual (S/)} \\
 \midrule
@@ -464,7 +484,7 @@ Consultas manuales de productos y stock & 6 & 7.21 & 43.26 \\
 \midrule
 \textbf{Costo de tiempo anual} &  &  & 519.12 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}
@@ -479,7 +499,7 @@ Consultas manuales de productos y stock & 6 & 7.21 & 43.26 \\
 \caption{Resumen del costo de tiempo mensual y anual por causa}
 \label{tab:resumen-perdidas}
 \footnotesize
-\begin{tabular}{p{1.2cm}p{6.8cm}cc}
+\begin{tabularx}{\textwidth}{L{1.4cm}YK{2.6cm}K{2.6cm}}
 \toprule
 \textbf{Código} & \textbf{Causa} & \textbf{Mensual (S/)} & \textbf{Anual (S/)} \\
 \midrule
@@ -492,7 +512,7 @@ CA6 & Ausencia de catálogo y control de stock & 43.26 & 519.12 \\
 \midrule
  & \textbf{Total} & 562.38 & 6\,748.56 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{flushleft}

@@ -14,10 +14,9 @@ En las Tablas~\ref{tab:anexo-rf} y~\ref{tab:anexo-rnf} se especifica el catálog
 \centering
 \caption{Especificación Detallada de Requerimientos Funcionales (RF)}
 \label{tab:anexo-rf}
-\resizebox{\textwidth}{!}{%
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}c p{4.2cm} p{8.0cm} c@{}}
+\begin{tabularx}{\textwidth}{@{}K{1.6cm}L{4.2cm}YK{1.9cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Nombre} & \textbf{Descripción funcional} & \textbf{Prioridad} \\
 \midrule
@@ -28,7 +27,7 @@ RF-004 & Gestión de perfiles & Carga de DNI, certificados, datos de tienda y ca
 RF-005 & Publicación de solicitudes & Registro de averías con fotos, descripción, prioridad y ubicación GPS. & Alta \\
 RF-006 & Búsqueda de técnicos & Muestra proveedores en tiempo real por proximidad (15 km) y franjas. & Alta \\
 RF-007 & Propuestas y negociación & Intercambio de ofertas y contrapropuestas ($-25$\,\% a $+40$\,\%) entre partes. & Alta \\
-RF-008 & Cotización referencial & Algoritmo paramétrico con regla anti-1 sol (distancia y urgencia). & Alta \\
+RF-008 & Cotización referencial & Algoritmo paramétrico con precio mínimo de S/\,35.00 (distancia y urgencia). & Alta \\
 RF-009 & Agenda y disponibilidad & Configuración de horarios libres y agendamiento restringido. & Media \\
 RF-010 & Trazabilidad de estados & Secuencia auditable de siete estados: Pendiente $\rightarrow$ Ofertado $\rightarrow$ Asignado $\rightarrow$ En camino $\rightarrow$ En punto $\rightarrow$ En progreso $\rightarrow$ Completado. & Alta \\
 RF-011 & Chat controlado & Candado síncrono inactivo hasta la aprobación formal del servicio. & Alta \\
@@ -39,8 +38,7 @@ RF-015 & Pasarela de pagos (Culqi) & Procesamiento seguro de tarjetas/QR solo pa
 RF-016 & Calificación e incidencias & Valoración de 1 a 5 estrellas y reporte por conducta indebida. & Media \\
 RF-017 & Panel de administración & Auditoría web, validación de DNI/certificados y métricas globales. & Alta \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Catálogo de requerimientos funcionales desarrollados para la plataforma Servicio Técnico J\&P. Elaboración propia.
 \end{flushleft}
@@ -50,10 +48,9 @@ RF-017 & Panel de administración & Auditoría web, validación de DNI/certifica
 \centering
 \caption{Especificación Detallada de Requerimientos No Funcionales (RNF)}
 \label{tab:anexo-rnf}
-\resizebox{\textwidth}{!}{%
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}c p{4.2cm} p{8.0cm} c@{}}
+\begin{tabularx}{\textwidth}{@{}K{1.6cm}L{4.2cm}YK{2.1cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Nombre} & \textbf{Criterio técnico de calidad} & \textbf{Categoría} \\
 \midrule
@@ -63,15 +60,14 @@ RNF-003 & Latencia en tiempo real & Retardo percibido en eventos Socket.IO menor
 RNF-004 & Seguridad de credenciales & Hash Bcryptjs en claves y firmas criptográficas en tokens JWT. & Seguridad \\
 RNF-005 & Control de aprobación & Denegación de operaciones a perfiles no auditados por el Admin. & Seguridad \\
 RNF-006 & Sanitización de entradas & Validación de payloads HTTP en el backend mediante esquemas Zod. & Seguridad \\
-RNF-007 & Consistencia concurrente & Transacciones InnoDB (\texttt{FOR UPDATE}) para evitar carreras de stock. & Usabilidad \\
+RNF-007 & Consistencia concurrente & Transacciones InnoDB (\texttt{FOR UPDATE}) para evitar carreras de stock. & Fiabilidad \\
 RNF-008 & Integridad de pagos & Validación de firma Webhook de Culqi antes de confirmar el pedido. & Seguridad \\
 RNF-009 & Resiliencia ante fallos & Timeouts limpios ante caídas de proveedores de mapas o pasarela. & Fiabilidad \\
 RNF-010 & Operación concurrente & Estabilidad ante peticiones simultáneas en entorno de producción. & Escalabilidad \\
 RNF-011 & Copias de seguridad & Respaldos periódicos automáticos de la base de datos MySQL 8.x. & Mantenibilidad \\
 RNF-012 & Documentación técnica & Entrega de manuales de usuario, especificación OpenAPI y despliegue. & Soporte \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Requerimientos no funcionales de arquitectura y calidad del software. Elaboración propia.
 \end{flushleft}
@@ -92,7 +88,7 @@ La Tabla~\ref{tab:anexo-trazabilidad-jira} detalla la correspondencia técnica e
 \label{tab:anexo-trazabilidad-jira}
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}c p{5.5cm} p{4.5cm} c c@{}}
+\begin{tabularx}{\textwidth}{@{}c Y Y c c@{}}
 \toprule
 \textbf{Épica} & \textbf{Nombre de la Épica en Jira} & \textbf{Requerimientos Cubiertos} & \textbf{Sprints} & \textbf{Actividades} \\
 \midrule
@@ -105,7 +101,7 @@ JYP-6 & Administración, calificación y QA & RF-016, RF-017, RNF-001..RNF-012 &
 \midrule
 \textbf{Total} & & & S1 - S9 & 57 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Consolidado de la estructuración ágil del proyecto Servicio Técnico J\&P en Jira Software. Elaboración propia.
 \end{flushleft}
@@ -159,16 +155,16 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{p{3.5cm}p{12.2cm}}
+\begin{tabularx}{\textwidth}{L{4.0cm}Y}
 \toprule
 \textbf{Componente} & \textbf{Detalle del Proyecto} \\
 \midrule
 \textbf{Nombre del proyecto} & Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P. \\
 \textbf{Breve descripción} & Solución multiplataforma desarrollada con Flutter 3.x (Android/iOS), React 19, Node.js con TypeScript y Express, y MySQL 8.x. Integra Socket.IO para comunicación en tiempo real, Google Maps y Geolocator para geolocalización, Nodemailer para verificación OTP, Firebase Cloud Messaging para notificaciones y Culqi para los pagos del catálogo. Centraliza la publicación de solicitudes, la negociación de propuestas, el cotizador referencial por distancia y urgencia, la agenda de citas, la trazabilidad de estados y el canal comercial de sucursales, con autenticación JWT y control de acceso por roles (Cliente, Técnico, Sucursal y Administrador). \\
 \textbf{Propósito del proyecto} & Reemplazar el flujo presencial y manual de atención de Servicio Técnico J\&P (cotizaciones verbales, asignación rígida de técnicos, seguimiento por llamadas y consulta de stock presencial) por una plataforma digital centralizada que estandarice presupuestos, formalice acuerdos y registre cada estado del servicio. Se busca reducir en un 85\,\% estimado las 78 horas mensuales de reprocesos diagnosticadas en el Capítulo III, con un ahorro proyectado de S/\,5\,736.28 anuales, y dotar a J\&P Periféricos S.A.C. de un activo tecnológico escalable con un nuevo canal de ingresos por e-commerce de sucursales. \\
-\textbf{Justificación del proyecto} & El diagnóstico del Capítulo III cuantificó 78 horas mensuales de reprocesos y un costo de tiempo de S/\,562.38 mensuales (S/\,6\,748.56 anuales), originado en cotizaciones manuales, reasignaciones verbales, seguimiento telefónico y reprogramaciones. La inversión total de S/\,55\,248.74 (Capítulo V) se contrasta con un beneficio anual consolidado de S/\,56\,136.28, lo que arroja una relación beneficio/costo de 1.02 y un periodo de recuperación de 11 meses y 24 días (Capítulo VI). Por ello, la ejecución del proyecto resulta técnica y económicamente sostenible para la empresa patrocinadora. \\
+\textbf{Justificación del proyecto} & El diagnóstico del Capítulo III cuantificó 78 horas mensuales de reprocesos y un costo de tiempo de S/\,562.38 mensuales (S/\,6\,748.56 anuales), originado en cotizaciones manuales, reasignaciones verbales, seguimiento telefónico y reprogramaciones. La inversión total de S/\,55\,128.74 (Capítulo V) se contrasta con un beneficio anual consolidado de S/\,56\,136.28, lo que arroja una relación beneficio/costo de 1.02 y un periodo de recuperación de 11 meses y 24 días (Capítulo VI). Por ello, la ejecución del proyecto resulta técnica y económicamente sostenible para la empresa patrocinadora. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Identificación, propósito y justificación del Proyecto de Innovación y Mejora Servicio Técnico J\&P. Elaboración propia a partir de los Capítulos II, III, V y VI.
 \end{flushleft}
@@ -181,7 +177,7 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{p{3.5cm}p{12.2cm}}
+\begin{tabularx}{\textwidth}{L{4.0cm}Y}
 \toprule
 \textbf{Componente} & \textbf{Detalle del Proyecto} \\
 \midrule
@@ -196,14 +192,14 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 \textbf{Alcance del proyecto} &
 \begin{enumerate}[leftmargin=1.1em,label=\arabic*.,topsep=0pt,partopsep=0pt,itemsep=4pt,parsep=0pt]
     \item Análisis de procesos y levantamiento formal de requerimientos (RF-001 a RF-017 y RNF-001 a RNF-012) bajo el marco Scrum.
-    \item Diseño de la arquitectura modular (monorepo, Clean Architecture) y del modelo de datos relacional (30 tablas y 6 vistas analíticas).
+    \item Diseño de la arquitectura modular (monorepo, Clean Architecture) y del modelo de datos relacional (31 tablas y 6 vistas analíticas).
     \item Desarrollo del backend Node.js/TypeScript/Express y de los clientes móvil Flutter y web React.
     \item Integración de Socket.IO, geolocalización, OTP por correo, notificaciones push y pasarela Culqi con validación de firma de webhook.
     \item Planificación y ejecución de 9 sprints (57 actividades) con seguimiento en Jira Software (clave \texttt{JYP}) y seis épicas.
     \item Pruebas funcionales, QA, regresión final, despliegue del MVP en servidor y entrega formal al Product Owner.
 \end{enumerate} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Objetivos generales y específicos del Capítulo II y alcance técnico definido en el Capítulo IV. Elaboración propia.
 \end{flushleft}
@@ -216,7 +212,7 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{p{3.5cm}p{12.2cm}}
+\begin{tabularx}{\textwidth}{L{4.0cm}Y}
 \toprule
 \textbf{Componente} & \textbf{Detalle del Proyecto} \\
 \midrule
@@ -225,10 +221,10 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 \textbf{Equipo de trabajo} & Daniel Roman (Scrum Master); Angeri Tapia (stakeholder); Josué David Ataulluco Alcántara, Alexsander Cipriano Gómez y Alexander Gabriel Peralta Castillo (desarrolladores); Naydelin Noemi Hilario Tacuchi y Jose Orlando Castillo Maita (desarrolladores junior). \\
 \textbf{Metodología} & Scrum con tablero Kanban en Jira Software: Product Backlog, Sprint Backlog, incremento por sprint, Daily Scrum, Sprint Review y Sprint Retrospective. \\
 \textbf{Duración} & 9 sprints comprendidos entre el 02 de agosto y el 15 de diciembre de 2026 (136 días calendario), según la planificación del Capítulo IV. \\
-\textbf{Presupuesto} & S/\,55\,248.74 (US\$ 14\,932.09), conforme al presupuesto general consolidado de inversión del Capítulo V. \\
-\textbf{Criterios de aceptación} & Cumplimiento de la Definition of Done del Capítulo IV: funcionamiento integrado en ambiente de prueba, validación de control de acceso por roles en móvil, web y backend, ausencia de defectos bloqueantes en SonarQube, resultados reproducibles en el flujo completo y evidencias técnicas conservadas en Jira Software. \\
+\textbf{Presupuesto} & S/\,55\,128.74 (US\$ 14\,899.66), conforme al presupuesto general consolidado de inversión del Capítulo V. \\
+\textbf{Criterios de aceptación} & Cumplimiento de la Definition of Done del Capítulo IV: funcionamiento integrado en ambiente de prueba, validación de control de acceso por roles en móvil, web y backend, ausencia de defectos bloqueantes en las pruebas funcionales, resultados reproducibles en el flujo completo y evidencias técnicas conservadas en Jira Software. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
 \textit{Nota.} Responsables, recursos y condiciones que rigen la ejecución y la aceptación del MVP. Elaboración propia a partir de los Capítulos IV y V.
 \end{flushleft}
@@ -238,7 +234,7 @@ El presente documento formaliza la constitución del Proyecto de Innovación y M
 
 \clearpage
 
-Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y mejora denominado \textbf{``Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P''}. El equipo cuenta con la autoridad técnica para aplicar los recursos asignados en el presupuesto general de S/\,55\,248.74, conforme a lo detallado en las Tablas~\ref{tab:anexo-acta-general} a \ref{tab:anexo-acta-condiciones}.
+Se autoriza formalmente el inicio y la conclusión del proyecto de innovación y mejora denominado \textbf{``Sistema multiplataforma para intermediación de soporte técnico a domicilio y e-commerce de sucursales en Servicio Técnico J\&P''}. El equipo cuenta con la autoridad técnica para aplicar los recursos asignados en el presupuesto general de S/\,55\,128.74, conforme a lo detallado en las Tablas~\ref{tab:anexo-acta-general} a \ref{tab:anexo-acta-condiciones}.
 
 \vspace{0.6cm}
 

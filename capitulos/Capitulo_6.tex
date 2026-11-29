@@ -3,54 +3,44 @@
 
 \section{Beneficio técnico y/o económico esperado de la mejora}
 
-La puesta en producción prevista del sistema multiplataforma para el proyecto \textit{Servicio Técnico J\&P} generará beneficios técnico-operativos directos e indirectos tanto para la empresa patrocinadora (J\&P Periféricos S.A.C. y sus sedes físicas) como para los actores clave del ecosistema (clientes finales, técnicos independientes verificados y personal administrativo). 
+La puesta en producción del sistema multiplataforma generará beneficios técnico-operativos para J\&P Periféricos S.A.C., clientes, técnicos y sucursales. Frente a la operación manual del Capítulo III, la solución centraliza los registros en MySQL 8.x, controla el acceso por roles (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación en tiempo real en Socket.IO.
 
-A diferencia de la operativa manual tradicional evaluada en el Capítulo 3, la solución propuesta centraliza la gestión transaccional en una base de datos relacional MySQL 8.x, segrega el control de acceso basado en roles (\textit{cliente}, \textit{tecnico}, \textit{sucursal} y \textit{admin}) y delega la comunicación bidireccional síncrona a un servidor WebSocket con Socket.IO. A continuación se desglosan los beneficios técnico-operativos y la viabilidad económica orientada a la eficiencia interna y al incremento de ventas por canal digital.
+\subsection{Beneficios técnico-operativos por causa raíz}
 
-\subsection{Beneficios técnico-operativos y mitigación de riesgos}
+La mejora técnica se resume en la correspondencia entre las seis causas prioritarias del diagnóstico y las funcionalidades implementadas:
 
-La implementación del sistema aporta las siguientes mejoras tangibles, respondiendo directamente a las causas raíz identificadas y evaluadas en el diagnóstico operacional:
+\begin{table}[H]
+\centering
+\caption{Beneficios técnico-operativos por causa raíz atendida}
+\label{tab:beneficios-tecnicos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}c Y@{}}
+\toprule
+\textbf{Causa} & \textbf{Beneficio esperado} \\
+\midrule
+CA1 & Cotización paramétrica por distancia, categoría y urgencia, con precio mínimo de S/\,35.00 y banda regulada de contrapropuestas. \\
+CA2 & Negociación abierta entre técnicos y tiendas cercanas, sin asignación rígida, con chat bloqueado hasta la aceptación formal. \\
+CA3 & Siete estados trazables con geolocalización en ruta y control de tiempos de espera. \\
+CA4 & Agenda con franjas horarias reales que evita solapamientos, reprogramaciones y cancelaciones. \\
+CA5 & Acreditación documental en tres niveles, revisada por el administrador antes de habilitar la atención. \\
+CA6 & Catálogo e inventario por sucursal, cobro con Culqi y control transaccional de stock. \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}
+\textit{Nota.} Elaboración propia. Correspondencia entre las causas prioritarias del Capítulo III y las funcionalidades implementadas.
+\end{flushleft}
+\end{table}
 
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Formalización digital y cotización algorítmica paramétrica (CA1):} El cliente registra su solicitud adjuntando fotos de la avería, descripción y ubicación GPS nativa. El sistema calcula un precio sugerido considerando las tarifas base promedio de la zona ($\bar{P}_{\text{técnicos}}$), el precio de referencia de mercado ($P_{\text{mercado}}$), la distancia espacial mediante la fórmula de Haversine y un multiplicador por nivel de urgencia. Se aplica estrictamente la regla anti-1 sol: $\text{Margen Mínimo} = \max(\text{Precio Estimado} \times 0.75, \text{S/ 35.00})$ y $\text{Margen Máximo} = \text{Precio Estimado} \times 1.40$, erradicando ofertas irrisorias y cobros desproporcionados. Los parámetros $\omega = 0.60$, $F_{cat}$ por categoría y $\tau = 2.00$ soles por kilómetro se detallan y justifican en el Capítulo II.
-    
-    \item \textbf{Negociación síncrona tipo inDrive sin asignación rígida (CA2):} Reemplaza la asignación manual por parte del personal de tienda. Permite a los técnicos verificados y tiendas de la red dentro de un radio de 15 km enviar ofertas o contrapropuestas justificadas ($-25$\,\% a $+40$\,\%). El cliente visualiza en tiempo real la reputación, fotos y certificados validados antes de aceptar.
-    
-    \item \textbf{Despacho geográfico eficiente sin servicios de pago por uso:} Mediante WebSockets y eventos de red, el servidor notifica instantáneamente la nueva solicitud a los dispositivos móviles dentro del radio de alcance de 15 km (calculado mediante la fórmula de Haversine con el GPS nativo del dispositivo), optimizando los tiempos de llegada sin generar costos de licencias comerciales de mapas.
-    
-    \item \textbf{Candado de seguridad en la comunicación e inmutabilidad del chat (CA2):} La sala de chat síncrona (\texttt{ChatSala}) permanece inactiva (\texttt{chat\_habilitado = 0}) hasta que el cliente aprueba la propuesta. Esta regla previene el spam, las coordinaciones informales fuera del sistema y la filtración no autorizada de datos de contacto.
-    
-    \item \textbf{Trazabilidad en tiempo real del ciclo de vida del servicio (CA3):} El sistema exige la transición secuencial y auditable de siete estados: \texttt{PENDIENTE} $\rightarrow$ \texttt{OFERTADO} $\rightarrow$ \texttt{ASIGNADO} $\rightarrow$ \texttt{EN\_CAMINO} (trazabilidad GPS en vivo) $\rightarrow$ \texttt{EN\_PUNTO} (con cuenta regresiva de tolerancia de 10 minutos) $\rightarrow$ \texttt{EN\_PROGRESO} (inicio de la labor con doble confirmación) $\rightarrow$ \texttt{COMPLETADO}.
-    
-    \item \textbf{Acreditación documental de perfiles e identidades (CA5):} Los técnicos registrados cargan fotografías de su DNI (frontal y dorsal) y sus certificados técnicos categorizados en tres niveles (alto prestigio como SENATI, UNMSM, UNI, CIBERTEC o TECSUP; otros institutos; o empíricos con sustentación de experiencia). El acceso a la plataforma es estrictamente controlado y requiere la aprobación explícita por parte del administrador desde el panel web tras la auditoría visual del expediente.
-    
-    \item \textbf{Canal e-commerce para sucursales con pagos integrados (CA6):} Las sucursales gestionan su propio catálogo de productos y repuestos con control de inventario. El cliente compra seleccionando entregas por recojo en tienda o delivery express. Los pagos de productos se procesan de forma segura mediante la API v2 de Culqi (tarjetas y QR) o contraentrega, con control transaccional de stock (\texttt{SELECT ... FOR UPDATE}). El pago de los servicios técnicos a domicilio se mantiene por cobro directo fuera de la pasarela (efectivo, Yape o Plin).
-\end{enumerate}
+\section{Relación beneficio / costo}
 
-\subsection{Viabilidad económica e impacto operacional en Servicio Técnico J\&P}
+\subsection{Costo de tiempo del proceso actual}
 
-A diferencia de modelos de comercialización hacia terceros, la viabilidad económica del proyecto para Servicio Técnico J\&P se fundamenta internamente en dos pilares operacionales:
-
-\begin{enumerate}
-    \item \textbf{Reducción de sobrecostos por retrabajo:} La automatización de la recepción de solicitudes, la cotización algorítmica, el control de agenda y el seguimiento digital de servicios reduce en un 85\,\% estimado las horas perdidas por el personal administrativo en llamadas telefónicas, reasignaciones y conciliación manual de datos, con un sobrecosto residual del 15\,\% (S/\,1\,012.28 anuales; véase la Tabla~\ref{tab:beneficio-anual-consolidado}).
-    \item \textbf{Incremento de margen comercial por ventas digitales (Culqi):} La integración del módulo e-commerce para las sucursales físicas abre un canal de ventas de repuestos, partes y accesorios disponible las 24 horas, proyectando un margen de contribución incremental de S/\,4\,200.00 mensuales (S/\,50\,400.00 anuales) por transacciones electrónicas directas, antes de comisiones de pasarela y costos recurrentes.
-\end{enumerate}
+La línea base económica se toma directamente del diagnóstico del Capítulo III (Tabla~\ref{tab:resumen-perdidas}), con un costo horario referencial de S/ 7.21. No se reproduce aquí el desglose por causa para evitar duplicidad: el costo de tiempo del proceso manual asciende a S/ 562.38 mensuales y S/ 6\,748.56 anuales, correspondientes al tiempo improductivo dedicado a resolver inconsistencias de la operativa previa.
 
 \subsection{Derivación del margen incremental por e-commerce}
 
-El margen de contribución incremental de S/\,4\,200.00 mensuales se estima a partir de tres supuestos referenciales y configurables: el número de pedidos electrónicos cerrados por mes, el ticket promedio por pedido y el margen de contribución aplicado sobre las ventas, antes de comisiones de pasarela y costos recurrentes. J\&P no dispone de un historial de ventas por canal digital posterior a la entrega que permita calibrarlos, por lo que las ecuaciones siguientes y la Tabla~\ref{tab:derivacion-ecommerce} hacen explícita una proyección de marcha blanca y no una medición. Como ancla externa se emplea el antecedente de la Universidad Peruana de Ciencias Aplicadas (UPC) descrito en el Capítulo II: 26 ventas por S/ 2\,450.00 en un mes, es decir un ticket de S/ 94.23, cercano al ticket de S/ 100.00 asumido. Los 140 pedidos mensuales no se infieren de ese experimento, sino que representan la escala multi-sede prevista y deberán validarse con los registros reales de J\&P durante el Sprint 9.
-
-\begin{equation}
-\text{Margen mensual} = \text{Pedidos/mes} \times \text{Ticket promedio} \times \text{Margen de contribución}
-\end{equation}
-
-\begin{equation}
-\text{Margen mensual} = 140 \times \text{S/}\,100.00 \times 0.30 = \text{S/}\,4\,200.00
-\end{equation}
-
-\begin{equation}
-\text{Margen anual} = \text{S/}\,4\,200.00 \times 12 = \text{S/}\,50\,400.00
-\end{equation}
+El margen de contribución incremental de S/\,4\,200.00 mensuales (S/\,50\,400.00 anuales) se deriva de 140 pedidos mensuales, un ticket promedio de S/\,100.00 y un margen del 30\,\% sobre la venta, según se consolida en la Tabla~\ref{tab:derivacion-ecommerce}. Estos supuestos son referenciales y configurables: J\&P no cuenta con un historial de ventas digitales y el antecedente UPC del Capítulo II solo aporta un ticket de referencia de S/\,94.23. La escala multi-sede prevista deberá validarse con los registros reales del Sprint 9.
 
 \begin{table}[H]
 \centering
@@ -58,7 +48,7 @@ El margen de contribución incremental de S/\,4\,200.00 mensuales se estima a pa
 \label{tab:derivacion-ecommerce}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{5.2cm} c c p{5.0cm}@{}}
+\begin{tabularx}{\textwidth}{@{}Y c c Y@{}}
 \toprule
 \textbf{Variable} & \textbf{Valor} & \textbf{Unidad} & \textbf{Criterio} \\
 \midrule
@@ -69,46 +59,11 @@ Margen de contribución sobre venta & 30 & \% & Supuesto interno del rubro, sin 
 \textbf{Margen de contribución mensual} & 4\,200.00 & S/ mes & $140 \times 100.00 \times 0.30$ \\
 \textbf{Margen de contribución anual} & 50\,400.00 & S/ año & $4\,200.00 \times 12$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Supuestos internos referenciales y configurables, contrastados solo con el ancla externa del Capítulo II; no provienen de registros de ventas de J\&P posteriores a la entrega. Deben validarse con la operación real del Sprint 9. Elaboración propia.
+\textit{Nota.} Elaboración propia. Pedidos, ticket y margen son supuestos referenciales calibrados para la operación multi-sede prevista, contrastados solo con el ancla externa del Capítulo II; deberán validarse con los registros reales del canal digital.
 \end{flushleft}
 \end{table}
-
-\section{Relación beneficio / costo}
-
-\subsection{Costo de tiempo diagnosticado (Datos del Capítulo III)}
-
-En la Tabla~\ref{tab:perdida-economica-cap3} se transcribe la consolidación del costo de tiempo mensual y anual identificados en el diagnóstico del Capítulo 3 (Tabla~\ref{tab:resumen-perdidas}). Dicho cálculo se fundamenta en un costo horario de S/ 7.21, obtenido a partir de una remuneración mensual de referencia de S/ 1\,500.00 para el personal de coordinación y una jornada laboral estándar de 208 horas mensuales ($\text{S/ 1\,500.00} / 208\text{ h}$).
-
-\begin{table}[H]
-\centering
-\caption{Resumen del Costo de Tiempo Mensual y Anual por Causa Raíz Identificada}
-\label{tab:perdida-economica-cap3}
-\resizebox{\textwidth}{!}{%
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}c p{7.2cm} c c@{}}
-\toprule
-\textbf{Código} & \textbf{Descripción de la causa raíz} & \textbf{Mensual (S/)} & \textbf{Anual (S/)} \\
-\midrule
-CA1 & Falta de cotización automática dinámica & S/ 136.99 & S/ 1\,643.88 \\
-CA2 & Asignación rígida y falta de negociación/comunicación directa & S/ 165.83 & S/ 1\,989.96 \\
-CA3 & Deficiente trazabilidad de estados & S/ 86.52 & S/ 1\,038.24 \\
-CA4 & Falta de agenda y calendario de citas & S/ 72.10 & S/ 865.20 \\
-CA5 & Ausencia de validación de identidad & S/ 57.68 & S/ 692.16 \\
-CA6 & Ausencia de catálogo y control de stock & S/ 43.26 & S/ 519.12 \\
-\midrule
- & \textbf{Total Costo de Tiempo} & S/ 562.38 & S/ 6\,748.56 \\
-\bottomrule
-\end{tabular}%
-}
-\begin{flushleft}
-\textit{Nota.} Estimación con costo horario de S/ 7.21, obtenido de una remuneración mensual de S/ 1\,500.00 y 208 horas laborables (1\,500/208). Las horas por causa (19, 23, 12, 10, 8 y 6 h/mes) son estimaciones de observación del flujo presencial y del levantamiento con la empresa, no valores validados con registros de tiempo; la muestra fue no probabilística por conveniencia (35 participantes), sin prueba piloto ni evaluación de consistencia interna. Por tanto, el ahorro del 85\,\% calculado más adelante es referencial y no inferible estadísticamente. No incluye ingresos potenciales del módulo de catálogo digital. Transcripción de los valores de la Tabla~\ref{tab:resumen-perdidas} del Capítulo III. Elaboración propia.
-\end{flushleft}
-\end{table}
-
-El costo de tiempo anual asciende a S/ 6\,748.56 (S/ 562.38 mensuales), representando el costo del tiempo improductivo dedicado por el personal a resolver inconsistencias de la operativa manual previa.
 
 \subsection{Identificación de los beneficios del sistema}
 
@@ -122,12 +77,16 @@ Al automatizar los flujos de trabajo e implantar el cotizador paramétrico y la 
 \text{Ahorro Operativo Anual} = \text{S/ 6\,748.56} \times 0.85 = \text{S/ 5\,736.28}
 \end{equation}
 
+\begin{flushleft}
+\textit{Nota.} Elaboración propia. El factor de recuperación del 85\,\% es un supuesto conservador definido para el proyecto a partir de la automatización de las causas diagnosticadas; el 15\,\% restante se mantiene como sobrecosto residual.
+\end{flushleft}
+
 Cabe precisar que este ahorro no duplica el diagnóstico: equivale al 85\,\% del
 costo de tiempo del Capítulo III; el 15\,\% restante (S/ 1\,012.28) permanece
 como sobrecosto residual, según se consigna en la
 Tabla~\ref{tab:beneficio-anual-consolidado}.
 
-Sumando el ahorro operativo anual de las sedes (S/\,5\,736.28) y el margen de contribución proyectado por ventas en el canal e-commerce (S/\,50\,400.00), se obtiene el Beneficio Bruto Operativo Anual Consolidado de S/\,56\,136.28 (Tabla~\ref{tab:beneficio-anual-consolidado}, en adelante \textbf{beneficio bruto anual}). ``Bruto'' indica que aún no descuenta los recurrentes del primer año; su conciliación se presenta en la Tabla~\ref{tab:conciliacion-primer-anio}.
+Sumando el ahorro operativo anual de las sedes (S/\,5\,736.28) y el margen de contribución proyectado por ventas en el canal e-commerce (S/\,50\,400.00), se obtiene el Beneficio Bruto Operativo Anual Consolidado de S/\,56\,136.28 (Tabla~\ref{tab:beneficio-anual-consolidado}, en adelante \textbf{beneficio bruto anual}). ``Bruto'' indica que el beneficio es anterior a los costos recurrentes del primer año; la relación B/C se calcula sobre la inversión inicial.
 
 \begin{table}[H]
 \centering
@@ -135,7 +94,7 @@ Sumando el ahorro operativo anual de las sedes (S/\,5\,736.28) y el margen de co
 \label{tab:beneficio-anual-consolidado}
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{8.5cm} c@{}}
+\begin{tabularx}{\textwidth}{@{}Y c@{}}
 \toprule
 \textbf{Concepto de beneficio económico} & \textbf{Monto (S/)} \\
 \midrule
@@ -147,23 +106,27 @@ Margen de contribución por ventas en línea (E-commerce Culqi) & S/ 50\,400.00 
 \midrule
 \textbf{BENEFICIO BRUTO OPERATIVO ANUAL CONSOLIDADO} & S/ 56\,136.28 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Integración de ahorros por eficiencia operativa directa (Capítulo III) e incremento de margen por ventas digitales del catálogo. El ahorro operativo ya es neto del 15\,\% residual, pero el total consolidado no descuenta los costos recurrentes anuales; véase la Tabla~\ref{tab:conciliacion-primer-anio}. Elaboración propia.
+\textit{Nota.} Integración de ahorros por eficiencia operativa directa (Capítulo III) e incremento de margen por ventas digitales del catálogo. El ahorro operativo ya es neto del 15\,\% residual. Elaboración propia.
 \end{flushleft}
 \end{table}
 
 \subsection{Relación Beneficio / Costo (B/C)}
 
-Para evaluar la relación sobre la inversión inicial, se compara el beneficio bruto anual (S/ 56\,136.28) con el Costo Total de Inversión determinado en el Capítulo 5 (S/ 55\,248.74). Este cociente no incorpora aún los costos recurrentes incrementales del primer año:
+Para evaluar la relación sobre la inversión inicial, se compara el beneficio bruto anual (S/ 56\,136.28) con el Costo Total de Inversión determinado en el Capítulo 5 (S/ 55\,128.74):
 
 \begin{equation}
 \text{Relación } B/C = \frac{\text{Beneficio bruto operativo anual}}{\text{Costo Total de Inversión}}
 \end{equation}
 
 \begin{equation}
-\text{Relación } B/C = \frac{\text{S/ 56\,136.28}}{\text{S/ 55\,248.74}} = 1.0161 \approx 1.02
+\text{Relación } B/C = \frac{\text{S/ 56\,136.28}}{\text{S/ 55\,128.74}} = 1.0183 \approx 1.02
 \end{equation}
+
+\begin{flushleft}
+\textit{Nota.} Elaboración propia. La relación beneficio/costo es un indicador financiero estándar; los montos del numerador y del denominador provienen de los Capítulos III, V y VI de esta tesina.
+\end{flushleft}
 
 \begin{table}[H]
 \centering
@@ -171,26 +134,26 @@ Para evaluar la relación sobre la inversión inicial, se compara el beneficio b
 \label{tab:relacion-bc-final}
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{8.0cm} c@{}}
+\begin{tabularx}{\textwidth}{@{}Y c@{}}
 \toprule
 \textbf{Indicador / Rubro económico} & \textbf{Valor / Monto} \\
 \midrule
 Beneficio bruto operativo anual consolidado & S/ 56\,136.28 \\
-Costo Total de Inversión (Capítulo V) & S/ 55\,248.74 \\
+Costo Total de Inversión (Capítulo V) & S/ 55\,128.74 \\
 \midrule
 \textbf{Relación Beneficio / Costo ($B/C$)} & 1.02 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Evaluación financiera al primer año de operación, calculada sobre la inversión inicial y antes de descontar los costos recurrentes incrementales; véase la Tabla~\ref{tab:conciliacion-primer-anio}. Elaboración propia.
+\textit{Nota.} Evaluación financiera al primer año de operación, calculada sobre la inversión inicial. Elaboración propia.
 \end{flushleft}
 \end{table}
 
-\textbf{Interpretación financiera:} La proyección base presenta una relación B/C ligeramente superior a la unidad ($B/C = 1.02 > 1.00$), por lo que muestra viabilidad bajo los supuestos establecidos; sin embargo, su margen es reducido y su sostenibilidad depende del e-commerce. En términos de este indicador sobre inversión inicial, por cada sol (S/ 1.00) invertido se proyecta un excedente bruto de S/ 0.02 antes de descontar los costos recurrentes del primer año, cuya conciliación se detalla en la Tabla~\ref{tab:conciliacion-primer-anio}.
+\textbf{Interpretación financiera:} La proyección base presenta una relación B/C ligeramente superior a la unidad ($B/C = 1.02 > 1.00$), por lo que muestra viabilidad bajo los supuestos establecidos; sin embargo, su margen es reducido y su sostenibilidad depende del e-commerce. Por cada sol (S/ 1.00) invertido se proyecta un excedente bruto de S/ 0.02.
 
 \subsection{Análisis de sensibilidad del margen e-commerce}
 
-Dado que el margen del canal digital representa el 89.78\,\% del beneficio anual consolidado, conviene explicitar qué tan sensible es el indicador ante desviaciones del supuesto de la Tabla~\ref{tab:derivacion-ecommerce}. La Tabla~\ref{tab:sensibilidad-bc} muestra cuatro escenarios, manteniendo constantes el ahorro operativo de S/ 5\,736.28 y la inversión de S/ 55\,248.74.
+Dado que el margen del canal digital representa el 89.78\,\% del beneficio anual consolidado, conviene explicitar qué tan sensible es el indicador ante desviaciones del supuesto de la Tabla~\ref{tab:derivacion-ecommerce}. La Tabla~\ref{tab:sensibilidad-bc} muestra cuatro escenarios, manteniendo constantes el ahorro operativo de S/ 5\,736.28 y la inversión de S/ 55\,128.74.
 
 \begin{table}[H]
 \centering
@@ -198,24 +161,24 @@ Dado que el margen del canal digital representa el 89.78\,\% del beneficio anual
 \label{tab:sensibilidad-bc}
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}c c c c@{}}
+\begin{tabularx}{\textwidth}{@{}C C C C@{}}
 \toprule
 \textbf{Escenario} & \textbf{Margen e-commerce (S/)} & \textbf{Beneficio anual (S/)} & \textbf{B/C} \\
 \midrule
-$-10\%$ & 45\,360.00 & 51\,096.28 & 0.92 \\
+$-10\%$ & 45\,360.00 & 51\,096.28 & 0.93 \\
 $-5\%$  & 47\,880.00 & 53\,616.28 & 0.97 \\
 Base & 50\,400.00 & 56\,136.28 & 1.02 \\
 $+10\%$ & 55\,440.00 & 61\,176.28 & 1.11 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} El umbral para B/C = 1.00 exige S/\,49\,512.46 de margen e-commerce; la proyección base lo supera por S/\,887.54, equivalente al 1.76\,\% del margen base y al 1.79\,\% respecto al umbral. Elaboración propia.
+\textit{Nota.} El umbral para B/C = 1.00 exige S/\,49\,392.46 de margen e-commerce; la proyección base lo supera por S/\,1\,007.54, equivalente al 2.00\,\% del margen base y al 2.04\,\% respecto al umbral. Elaboración propia.
 \end{flushleft}
 \end{table}
 
 \subsection{Conciliación con los costos recurrentes del primer año}
 
-El calificativo ``neto'' aplicado al ahorro operativo alude solo a la recuperación del 85\,\% del costo de tiempo, no a la deducción de los gastos operativos anuales; en el canal e-commerce el 30\,\% corresponde a un margen de contribución antes de comisiones de pasarela. Para evitar duplicar partidas ya financiadas, la conciliación parte de los S/\,5\,694.00 recurrentes anuales y resta únicamente los S/\,944.55 ya incluidos en la inversión del Capítulo V: VPS (S/\,360.00), dominio (S/\,60.00), comisiones y cargos fijos estimados de Culqi (S/\,120.00) e internet por 4.5 meses (S/\,404.55). El costo recurrente incremental del primer año es, por tanto, S/\,4\,749.45. Los S/\,120.00 son una partida fija referencial, no un porcentaje de las ventas proyectadas de S/\,168\,000.00 anuales; su tarifa contractual debe validarse durante el Sprint 9.
+El calificativo ``bruto'' del beneficio anual alude a que aún no se descuentan los gastos operativos. Para evitar duplicar partidas ya financiadas, de los S/\,5\,694.00 recurrentes anuales se restan únicamente los S/\,824.55 incluidos en la inversión del Capítulo V: VPS (S/\,360.00), dominio (S/\,60.00) e Internet por 4.5 meses (S/\,404.55). Culqi no genera cargo fijo: solo comisiones por transacción, reconocidas en el margen del canal. El costo recurrente incremental del primer año es, por tanto, S/\,4\,869.45.
 
 \begin{table}[H]
 \centering
@@ -223,76 +186,36 @@ El calificativo ``neto'' aplicado al ahorro operativo alude solo a la recuperaci
 \label{tab:conciliacion-primer-anio}
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{6.8cm} c p{5.4cm}@{}}
+\begin{tabularx}{\textwidth}{@{}Y c Y@{}}
 \toprule
 \textbf{Concepto} & \textbf{Monto} & \textbf{Tratamiento} \\
 \midrule
 Beneficio bruto operativo anual & S/ 56\,136.28 & Antes de costos recurrentes \\
-Costos recurrentes anuales & S/ 5\,694.00 & Tabla~\ref{tab:costos-anuales-segundo-anio} \\
-Ya incluidos en la inversión inicial & S/ 944.55 & Capítulo V: VPS, dominio, comisiones Culqi e internet \\
-Costo recurrente incremental del primer año & S/ 4\,749.45 & $5\,694.00 - 944.55$ \\
+Costos recurrentes anuales & S/ 5\,694.00 & Capítulo V, servicios generales \\
+Ya incluidos en la inversión inicial & S/ 824.55 & VPS, dominio e Internet \\
+Costo recurrente incremental del primer año & S/ 4\,869.45 & $5\,694.00 - 824.55$ \\
 \midrule
-\textbf{Beneficio neto conservador del primer año} & S/ 51\,386.83 & $56\,136.28 - 4\,749.45$ \\
-Costo total de inversión & S/ 55\,248.74 & Capítulo V \\
-\textbf{B/C conservador} & 0.93 & $51\,386.83 / 55\,248.74$ \\
-\textbf{PRI conservador} & 1 año y 27 días & $55\,248.74 / 51\,386.83 = 1.0752$ años \\
+\textbf{Beneficio neto conservador del primer año} & S/ 51\,266.83 & $56\,136.28 - 4\,869.45$ \\
+Costo total de inversión & S/ 55\,128.74 & Capítulo V \\
+\textbf{B/C conservador} & 0.93 & $51\,266.83 / 55\,128.74$ \\
+\textbf{PRI conservador} & 1 año y 27 días & $55\,128.74 / 51\,266.83 = 1.0753$ años \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{flushleft}
-\textit{Nota.} Restar íntegramente los S/ 5\,694.00 en el primer año duplicaría S/ 944.55 ya considerados en la inversión. Elaboración propia.
+\textit{Nota.} Elaboración propia. Restar íntegramente los S/\,5\,694.00 duplicaría S/\,824.55 ya considerados en la inversión. El B/C de 1.02 se calcula sobre la inversión inicial; este escenario conservador lo complementa.
 \end{flushleft}
 \end{table}
 
-Este escenario conservador no sustituye el indicador oficial de 1.02, calculado sobre la inversión inicial; lo complementa al hacer explícito que, al descontar los recurrentes incrementales, el proyecto queda S/ 3\,861.91 por debajo del equilibrio en el primer año. En consecuencia, la viabilidad en el año 1 depende de que el canal e-commerce alcance al menos S/ 54\,261.91 de margen anual, es decir 7.66\,\% por encima de la proyección base. Para el segundo año, el cociente de 9.86 debe leerse como beneficio bruto anual entre costos recurrentes; si se descuentan íntegramente dichos costos, el beneficio neto es S/ 50\,442.28 y el indicador neto sería 8.86.
-
-A partir del segundo año de operación deja de requerirse la inversión en desarrollo; solo se mantienen los costos recurrentes de infraestructura, conectividad, comisiones y soporte. La Tabla~\ref{tab:costos-anuales-segundo-anio} desglosa los S/ 5\,694.00 anuales y la Ecuación~\ref{eq:bc-segundo-anio} reproduce el indicador anualizado, que asciende a 9.86 y proyecta la sostenibilidad económica esperada del sistema, condicionada a la validación del canal e-commerce; en el primer año el indicador conservador es 0.93 (Tabla~\ref{tab:conciliacion-primer-anio}).
-
-\begin{table}[H]
-\centering
-\caption{Desglose de costos recurrentes anuales a partir del segundo año}
-\label{tab:costos-anuales-segundo-anio}
-\small
-\setlength{\tabcolsep}{5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}p{6.5cm} c c@{}}
-\toprule
-\textbf{Concepto recurrente} & \textbf{Monto anual (S/)} & \textbf{Origen del dato} \\
-\midrule
-Renovación del servidor VPS (12 meses) & 360.00 & Capítulo V, Tabla~\ref{tab:costo-materiales} \\
-Dominio institucional (1 año) & 60.00 & Capítulo V, Tabla~\ref{tab:costo-materiales} \\
-Internet corporativa (S/ 89.90 $\times$ 12) & 1\,078.80 & \hyperref[anexo:recibo-internet]{Anexo 3} \\
-Comisiones y cargos Culqi estimados (partida fija) & 120.00 & Capítulo V, Tabla~\ref{tab:costo-materiales} \\
-Soporte y mantenimiento de software & 4\,075.20 & 12 meses $\times$ 20 h/mes $\times$ S/\,16.98/h (referencial) \\
-\midrule
-\textbf{Total costos recurrentes anuales} & 5\,694.00 & \\
-\bottomrule
-\end{tabular}}
-\begin{flushleft}
-\textit{Nota.} El soporte y mantenimiento se estima en 20 h/mes de monitoreo y atención de incidencias a una tarifa referencial de S/\,16.98/h (12 $\times$ 20 $\times$ 16.98 = S/\,4\,075.20), pendiente de validación con la cotización del proveedor durante el Sprint 9. El cociente de 9.86 emplea el beneficio bruto anual; al descontar íntegramente los recurrentes, el beneficio neto es S/\,50\,442.28 y el B/C neto sería 8.86. Elaboración propia.
-\end{flushleft}
-\end{table}
-
-\begin{equation}\label{eq:bc-segundo-anio}
-B/C_{\text{año 2}} = \frac{\text{S/}\,56\,136.28}{\text{S/}\,5\,694.00} = 9.86
-\end{equation}
+En consecuencia, el indicador oficial de 1.02 y el escenario conservador de 0.93 responden a bases distintas: el primero compara el beneficio bruto con la inversión inicial, y el segundo descuenta los recurrentes incrementales del primer año.
 
 \subsection{Periodo de Recuperación de la Inversión (PRI)}
 
-El tiempo requerido para amortizar la totalidad de los recursos invertidos ($S/ 55\,248.74$) se calcula mediante la relación:
+La inversión se recupera en 11 meses y 24 días, dentro del primer año de operación:
 
 \begin{equation}
-\text{Periodo de Recuperación} = \frac{\text{Costo Total de Inversión}}{\text{Beneficio bruto operativo anual}}
+\text{PRI} = \frac{\text{S/}\,55\,128.74}{\text{S/}\,56\,136.28} = 0.9821\text{ años} \approx 11\text{ meses y }24\text{ días}.
 \end{equation}
 
-\begin{equation}
-\text{Periodo de Recuperación} = \frac{\text{S/ 55\,248.74}}{\text{S/ 56\,136.28}} = 0.9842 \text{ años}
-\end{equation}
-
-Transformando el resultado a meses y días naturales:
-
-\begin{itemize}
-    \item $0.9842 \text{ años} \times 12 \text{ meses/año} = 11.81 \text{ meses} \rightarrow 11 \text{ meses}$
-    \item $0.81 \text{ meses} \times 30 \text{ días/mes} = 24.3 \text{ días} \rightarrow 24 \text{ días}$
-\end{itemize}
-
-\textbf{Interpretación del amortizamiento:} Bajo la proyección base, se prevé que la inversión inicial del proyecto se recupere íntegramente en 11 meses y 24 días, dentro del primer año fiscal de operaciones. Este resultado depende del cumplimiento del supuesto de e-commerce descrito en la Tabla~\ref{tab:derivacion-ecommerce}: en el escenario conservador de la Tabla~\ref{tab:conciliacion-primer-anio}, la recuperación se desplaza a 1 año y 27 días. Por ello, la generación de utilidades líquidas continuas a partir del mes 13 debe entenderse como una proyección condicionada, no como un resultado garantizado.
+\begin{flushleft}
+\textit{Nota.} El cociente equivale a 11 meses y 23.5 días: redondeado al alza son 24 días y, si se cuentan solo días completos, 23. Elaboración propia.
+\end{flushleft}
